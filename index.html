@@ -199,6 +199,7 @@ body{
 .ftpim-r{margin-top:3px;color:var(--ink-soft)}.ftpim-r code{font-size:11.5px;color:var(--ink)}.ftpim-more{margin-top:4px;color:var(--ink-faint)}
 .ftpim-opts{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--ink-soft);padding:10px;border-radius:10px;background:#F8FAFC}
 .ftpim-opts label{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:8px;margin:0;font-weight:400;cursor:pointer}.ftpim-opts input{width:auto!important;min-height:0!important;margin:2px 0 0;flex:none}
+.awh-box{width:min(440px,100%)}.awh-l{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;color:var(--ink-soft)}.awh-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ftpim-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
 .ftpim-go{background:#4F46E5;color:#fff}.ftpim-go:disabled{opacity:.45;cursor:not-allowed}
 @media (max-width:560px){ .ftpim-row{grid-template-columns:1fr} .ftpim-meta{padding-top:0} }
@@ -3954,6 +3955,16 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
 .dl-del{border:0;background:transparent;color:#9CA3AF;cursor:pointer;font-size:14px;border-radius:6px;height:26px}
 .dl-del:hover{background:#FEE2E2;color:#B91C1C}
 .dl-add{align-self:flex-start}
+.cc-card{padding-top:14px}
+.tcc-card{padding:12px 14px}.tcc-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}.tcc-head b{font-size:13px}
+.tcc-box{min-height:40px}
+.cc-box{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;border:1.5px solid var(--line);border-radius:12px;background:#fff;min-height:44px}
+.cc-box:focus-within{border-color:#A5B4FC;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+.cc-box input{flex:1;min-width:200px;border:0!important;outline:0;box-shadow:none!important;min-height:30px!important;padding:2px 6px!important;background:transparent}
+#ccChips{display:contents}
+.cc-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-radius:99px;background:#EEF2FF;color:#3730A3;font-size:12.5px;font-weight:700}
+.cc-chip small{font-weight:500;color:#6366F1;font-size:11px}
+.cc-chip button{border:0;background:#fff;color:#6366F1;border-radius:50%;width:18px;height:18px;line-height:18px;padding:0;font-size:10px;cursor:pointer}
 .bt-lrow .deliver-input.invalid{border-color:#DC2626!important;background:#FEF2F2}
 @media (max-width:560px){ .bt-lrow{grid-template-columns:22px 1fr 26px} .bt-lrow .bt-llbl{grid-column:2/3} }
 @media(max-width:640px){.dl-row{grid-template-columns:22px 1fr 26px}.dl-lbl{grid-column:2}}
@@ -6237,6 +6248,101 @@ async function submitQueueAdjustmentRequests(assignee, dateStr){
 // Deadline-extension approver (Krissha, 2026-11: "ขอเลื่อนวันส่งงาน ให้ เจ้าของงาน หรือ Lead เป็นคนพรูฟ"):
 // the Brief Owner (project_owner_email) OR any Lead Designer can approve / reject a PENDING request.
 // Nobody approves their own request — a Brief Owner who filed it (e.g. via Edit Brief) still needs a Lead.
+// ===== CC (Krissha: "เพิ่มระบบ CC ได้มั้ย บางทีอาจต้องให้ดูมากกว่าแค่เจ้าของบรีฟ") =====
+// t.cc_emails = [email]. CC people SEE the brief (Project Owner "My Briefs" / board tag "👀 CC ถึงฉัน") and get a copy of
+// every notification that goes to the Brief Owner (title prefixed "CC:"). They can't approve / edit — those stay
+// Brief Owner + Lead only.
+function taskCcList(t){ return Array.isArray(t?.cc_emails) ? t.cc_emails.filter(Boolean) : []; }
+function isTaskCcMe(t){
+  const me = [STATE.auth.user?.email, STATE.auth.identity].filter(Boolean);
+  return taskCcList(t).some(e=>me.some(m=>sameEmail(e, m)));
+}
+function ccNormalizeList(arr, ownerEmail){
+  const out = [];
+  (arr||[]).forEach(x=>{ const e = String(x||'').trim().toLowerCase(); if(!e || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return;
+    if(ownerEmail && sameEmail(e, ownerEmail)) return; if(!out.includes(e)) out.push(e); });
+  return out;
+}
+function ccChipsHTML(list){
+  return list.map(e=>{ const u = (typeof findUserByEmail==='function') ? findUserByEmail(e) : null;
+    return `<span class="cc-chip" title="${escAttr(e)}">${escAttr(u?.name || e)}${u?.name?`<small>${escAttr(e)}</small>`:''}<button type="button" data-ccdel="${escAttr(e)}" aria-label="เอาออก">✕</button></span>`; }).join('');
+}
+function renderBriefCcCard(pf){
+  if(!Array.isArray(BRIEF_DRAFT.cc)) BRIEF_DRAFT.cc = ccNormalizeList((pf && pf.cc) || []);
+  return `<div class="section-card cc-card">
+    <div class="plabel" style="margin-bottom:6px">CC <span class="bt-optional">(ไม่บังคับ)</span></div>
+    <div class="hint" style="margin:0 0 8px">คนที่ต้องเห็นบรีฟนี้ด้วย นอกจากเจ้าของบรีฟ — ดูงานได้และได้รับแจ้งเตือนเหมือนเจ้าของบรีฟ (อนุมัติ / แก้บรีฟไม่ได้)</div>
+    <div class="cc-box"><span id="ccChips">${ccChipsHTML(BRIEF_DRAFT.cc)}</span>
+      <input type="text" id="f_cc_input" list="briefCcList" autocomplete="off" placeholder="พิมพ์อีเมลแล้วกด Enter (ใส่ได้หลายคน)"></div>
+    <datalist id="briefCcList">${(STATE.users||[]).filter(u=>u.status==='active' && u.email).map(u=>`<option value="${escAttr(u.email)}" label="${escAttr(u.name)} — ${escAttr(ROLE_LABEL[u.role]||u.role)}">`).join('')}</datalist>
+  </div>`;
+}
+function ccAddFromInput(){
+  const inp = document.getElementById('f_cc_input'); if(!inp) return;
+  const raw = inp.value.split(/[\s,;]+/).filter(Boolean); if(!raw.length) return;
+  const owner = document.getElementById('f_owner')?.value || '';
+  const bad = raw.filter(x=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+  BRIEF_DRAFT.cc = ccNormalizeList([...(BRIEF_DRAFT.cc||[]), ...raw], owner);
+  inp.value = bad.join(' ');
+  const box = document.getElementById('ccChips'); if(box) box.innerHTML = ccChipsHTML(BRIEF_DRAFT.cc);
+  if(bad.length) toast('อีเมลไม่ถูกต้อง: ' + bad.join(', '));
+}
+(function bindBriefCcOnce(){
+  if(window.__ccBound) return; window.__ccBound = true;
+  document.addEventListener('keydown', e=>{ if(e.target && e.target.id==='f_cc_input' && (e.key==='Enter' || e.key===',')){ e.preventDefault(); ccAddFromInput(); } }, true);
+  document.addEventListener('change', e=>{ if(e.target && e.target.id==='f_cc_input' && /@.+\./.test(e.target.value)) ccAddFromInput(); }, true);
+  document.addEventListener('focusout', e=>{ if(e.target && e.target.id==='f_cc_input') ccAddFromInput(); }, true);
+  document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-ccdel]'); if(!b) return; e.preventDefault();
+    BRIEF_DRAFT.cc = (BRIEF_DRAFT.cc||[]).filter(x=>x!==b.dataset.ccdel); const box = document.getElementById('ccChips'); if(box) box.innerHTML = ccChipsHTML(BRIEF_DRAFT.cc); }, true);
+})();
+// เพิ่ม / เอา CC ออกหลังสร้างบรีฟแล้ว — straight from Task Detail, no Edit Brief round-trip (which would also
+// re-run the brief's change checks). Brief Owner, creator, assigned Designer or Lead can manage it.
+function canManageTaskCc(t){
+  if(!STATE.auth.loggedIn || !t || t.deleted_at) return false;
+  const me = [STATE.auth.user?.email, STATE.auth.identity].filter(Boolean);
+  return isLead() || extIsBriefOwner(t) || me.some(m=>sameEmail(t.created_by_email, m)) || t.assigned_user_name===STATE.auth.identity;
+}
+function renderTaskCcCard(t){
+  const list = taskCcList(t), can = canManageTaskCc(t);
+  if(!list.length && !can) return '';
+  return `<div class="taskws-card tcc-card">
+    <div class="tcc-head"><b>CC</b><span class="hint" style="margin:0">ดูงานได้ + รับแจ้งเตือนเหมือนเจ้าของบรีฟ</span></div>
+    <div class="cc-box tcc-box">
+      ${list.map(e=>{ const u = findUserByEmail(e); return `<span class="cc-chip" title="${escAttr(e)}">${escAttr(u?.name||e)}${u?.name?`<small>${escAttr(e)}</small>`:''}${can?`<button type="button" data-tccdel="${t.task_id}|${escAttr(e)}" aria-label="เอาออก">✕</button>`:''}</span>`; }).join('')}
+      ${can ? `<input type="text" data-tccinput="${t.task_id}" list="tccUsers" autocomplete="off" placeholder="${list.length?'+ เพิ่ม CC':'พิมพ์อีเมลแล้วกด Enter เพื่อเพิ่ม CC'}">` : (list.length?'':'<span class="hint">—</span>')}
+    </div>
+    ${can ? `<datalist id="tccUsers">${(STATE.users||[]).filter(u=>u.status==='active' && u.email).map(u=>`<option value="${escAttr(u.email)}" label="${escAttr(u.name)}">`).join('')}</datalist>` : ''}
+  </div>`;
+}
+async function taskCcUpdate(t, next, added, removed){
+  const prev = taskCcList(t).slice();
+  t.cc_emails = next;
+  const by = STATE.auth.user?.name || STATE.auth.identity || 'system';
+  (t.review_history=t.review_history||[]).push({timestamp:new Date().toISOString(), action:'CC_CHANGED', comment:`CC: ${prev.join(', ')||'—'} → ${next.join(', ')||'—'}`, by});
+  const ok = await saveTasks();
+  if(ok===false){ t.cc_emails = prev; t.review_history.pop(); toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'); render(); return; }
+  added.forEach(e=>{ try{ notify(e, 'คุณถูก CC ในบรีฟ', `${taskDisplayName(t)} (${t.task_id}) — โดย ${by} · ติดตามงานนี้ได้ที่ My Briefs / บอร์ดงาน`, t.task_id); }catch(x){} });
+  toast(added.length ? `เพิ่ม CC ${added.length} คนแล้ว` : removed.length ? 'เอา CC ออกแล้ว' : 'บันทึกแล้ว'); render();
+}
+(function bindTaskCcOnce(){
+  if(window.__tccBound) return; window.__tccBound = true;
+  const addFrom = inp=>{
+    const t = (STATE.tasks||[]).find(x=>x.task_id===inp.dataset.tccinput); if(!t || !canManageTaskCc(t)) return;
+    const raw = inp.value.split(/[\s,;]+/).filter(Boolean); if(!raw.length) return;
+    const bad = raw.filter(x=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+    if(bad.length){ toast('อีเมลไม่ถูกต้อง: '+bad.join(', ')); return; }
+    const cur = taskCcList(t), next = ccNormalizeList([...cur, ...raw], t.project_owner_email);
+    const added = next.filter(e=>!cur.some(c=>sameEmail(c, e)));
+    inp.value = '';
+    if(!added.length){ toast(raw.some(x=>sameEmail(x, t.project_owner_email)) ? 'คนนี้เป็นเจ้าของบรีฟอยู่แล้ว' : 'มีใน CC อยู่แล้ว'); return; }
+    taskCcUpdate(t, next, added, []);
+  };
+  document.addEventListener('keydown', e=>{ const i = e.target && e.target.closest && e.target.closest('[data-tccinput]'); if(i && (e.key==='Enter' || e.key===',')){ e.preventDefault(); addFrom(i); } }, true);
+  document.addEventListener('change', e=>{ const i = e.target && e.target.closest && e.target.closest('[data-tccinput]'); if(i && /@.+\./.test(i.value)) addFrom(i); }, true);
+  document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-tccdel]'); if(!b) return; e.preventDefault(); e.stopPropagation();
+    const [id, em] = b.dataset.tccdel.split('|'), t = (STATE.tasks||[]).find(x=>x.task_id===id); if(!t || !canManageTaskCc(t)) return;
+    const next = taskCcList(t).filter(x=>!sameEmail(x, em)); taskCcUpdate(t, next, [], [em]); }, true);
+})();
 function extIsBriefOwner(t){
   const o = String(t?.project_owner_email||'').toLowerCase(); if(!o) return false;
   return o===String(STATE.auth.user?.email||'').toLowerCase() || o===String(STATE.auth.identity||'').toLowerCase();
@@ -6247,6 +6353,7 @@ function boardRelation(t){
   if(!t) return null;
   const me = String(STATE.auth.identity||'').toLowerCase(), email = String(STATE.auth.user?.email||'').toLowerCase(), name = String(STATE.auth.user?.name||'').toLowerCase();
   if(extIsBriefOwner(t)) return 'owner';
+  if(isTaskCcMe(t)) return 'cc';
   const cb = String(t.created_by_email||'').toLowerCase(); if(cb && (cb===email || cb===me)) return 'creator';
   const rb = String(t.deadline_extension_request?.status==='PENDING' ? (t.deadline_extension_request.requested_by||'') : '').toLowerCase();
   if(rb && (rb===me || rb===name)) return 'requester';
@@ -6328,6 +6435,41 @@ function awPiecesOf(t, person){
   let helped = 0, mine = 0;
   awActiveList(t).forEach((a,i)=>{ const h = awHelperOf(t, i); if(!h) return; const n = 1 + (Number(a.resize_count)||0); helped += n; if(h===person) mine += n; });
   return t.assigned_user_name===person ? Math.max(0, tot - helped) : mine;
+}
+// Hours popup for an AW that has a helper: who did it (helper preselected) · hours · day. Resolves null on cancel.
+function awAskHoursModal(o){
+  return new Promise(resolve=>{
+    document.getElementById('awHrsModal')?.remove();
+    const m = document.createElement('div'); m.id = 'awHrsModal'; m.className = 'ftpim-overlay';
+    const people = [...new Set([o.helper, o.owner].filter(Boolean))];
+    m.innerHTML = `<div class="ftpim-box awh-box" role="dialog" aria-label="ลงเวลาที่ทำ AW">
+      <div class="ftpim-head"><div><div class="ftpim-title">⏱ ลงเวลาที่ทำ ${escAttr(o.lbl)}</div>
+        <div class="ftpim-sub">AW นี้มีผู้ช่วยทำ — ชั่วโมงจะลงใน My To-do ของคนที่ทำจริง</div></div>
+        <button type="button" class="ftpim-x" data-awh="x" aria-label="ปิด">✕</button></div>
+      <div class="ftpim-body">
+        <label class="awh-l">ใครทำ AW นี้<select class="ftp-select" data-awh="who">${people.map(p=>`<option value="${escAttr(p)}" ${p===o.helper?'selected':''}>${escAttr(p)}${p===o.helper?' (ผู้ช่วย)':' (เจ้าของงาน)'}</option>`).join('')}</select></label>
+        <div class="awh-row">
+          <label class="awh-l">ชั่วโมงที่ทำ<input type="number" class="ft-input" data-awh="hrs" min="0" step="0.25" value="${o.est||''}" placeholder="เช่น 1.5"></label>
+          <label class="awh-l">วันที่ทำ<input type="date" class="ft-input" data-awh="day" value="${todayISO()}" max="${todayISO()}"></label>
+        </div>
+        <div class="hint" style="margin:0">ค่าเริ่มต้น = ชั่วโมงมาตรฐานของ AW นี้ (${cxFmtH ? cxFmtH(o.est||0) : (o.est||0)} ชม.) · ใส่ 0 = ไม่ลงเวลา</div>
+      </div>
+      <div class="ftpim-foot"><button type="button" class="ft-btn ft-btn-secondary" data-awh="x">ยกเลิก</button>
+        <button type="button" class="ft-btn ftpim-go" data-awh="ok">ส่ง AW + ลงเวลา</button></div></div>`;
+    const done = v=>{ m.remove(); resolve(v); };
+    m.addEventListener('click', e=>{
+      if(e.target===m || e.target.closest('[data-awh="x"]')) return done(null);
+      if(e.target.closest('[data-awh="ok"]')){
+        const h = Number(m.querySelector('[data-awh="hrs"]').value||0), d = m.querySelector('[data-awh="day"]').value || todayISO();
+        if(isNaN(h) || h<0) return toast('ใส่ชั่วโมงเป็นตัวเลข');
+        if(d>todayISO()) return toast('วันที่ทำต้องไม่เกินวันนี้');
+        done({hrs:Math.round(h*100)/100, person:m.querySelector('[data-awh="who"]').value, day:d});
+      }
+    });
+    m.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); m.querySelector('[data-awh="ok"]').click(); } if(e.key==='Escape') done(null); });
+    document.body.appendChild(m);
+    setTimeout(()=>{ const i = m.querySelector('[data-awh="hrs"]'); i?.focus(); i?.select(); }, 30);
+  });
 }
 function awCanSetHelper(t){
   if(!STATE.auth.loggedIn || !t || isBoardTaskTerminal(t) || t.cancelled) return false;
@@ -6610,7 +6752,7 @@ function bindAwParts(){
   document.addEventListener('change', e=>{ const el = e.target.closest && e.target.closest('[data-awhelper]'); if(!el) return;
     const [id, i] = el.dataset.awhelper.split('|'); awSetHelper(id, Number(i), el.value); }, true);
   document.addEventListener('click', e=>{ if(e.target.closest && e.target.closest('.aw-rs,.aw-hp')) e.stopPropagation(); }, true);
-  document.addEventListener('click', e=>{
+  document.addEventListener('click', async e=>{
     const ad = e.target.closest('[data-awadd]');
     if(ad){ e.preventDefault(); e.stopPropagation(); awAddOne(ad.dataset.awadd); return; }
     const dl = e.target.closest('[data-awdel]');
@@ -6637,13 +6779,23 @@ function bindAwParts(){
       // Log the time into today's My To-do (Krissha: "เอาไปลงเวลาที่ทำวันนี้ด้วยได้มั้ย") — asked once per AW,
       // default = that AW's share of the task estimate; re-sending a fixed AW asks again (time spent on the fix).
       const est = awPartHours(t, i);
-      const ans = prompt(`ใช้เวลาทำ ${lbl} วันนี้กี่ ชม.? (ลงเวลาใน My To-do วันนี้ · เว้นว่าง = ไม่ลง)`, String(est||''));
-      const hrs = ans===null ? null : Math.max(0, Math.round(Number(String(ans).trim()||0)*100)/100);
-      if(ans!==null && isNaN(hrs)) return toast('ใส่ชั่วโมงเป็นตัวเลข');
+      // Krissha: "กรณีให้ Designer คนอื่นช่วย ตอนกดส่งลิงก์ ให้เด้งใส่ชม.ที่ทำด้วย" — an AW with a helper always asks
+      // who did it + hours (+ day), and the hours go into THAT person's My To-do (not whoever pressed the button).
+      let hrs = null, logPerson = STATE.auth.identity, logDay = todayISO();
+      const helper = (typeof awHelperOf==='function') ? awHelperOf(t, i) : '';
+      if(helper){
+        const r = await awAskHoursModal({lbl, est, helper, owner:t.assigned_user_name, me:STATE.auth.identity});
+        if(!r) return; // cancelled → nothing sent
+        hrs = r.hrs; logPerson = r.person; logDay = r.day;
+      } else {
+        const ans = prompt(`ใช้เวลาทำ ${lbl} วันนี้กี่ ชม.? (ลงเวลาใน My To-do วันนี้ · เว้นว่าง = ไม่ลง)`, String(est||''));
+        hrs = ans===null ? null : Math.max(0, Math.round(Number(String(ans).trim()||0)*100)/100);
+        if(ans!==null && isNaN(hrs)) return toast('ใส่ชั่วโมงเป็นตัวเลข');
+      }
       if(hrs>0){
-        const day = todayISO(), rid = todoRecId(STATE.auth.identity, day, t.task_id);
+        const day = logDay, rid = todoRecId(logPerson, day, t.task_id);
         let rec = (STATE.dailyTodos||[]).find(r=>r.id===rid);
-        if(!rec){ rec = {id:rid, person:STATE.auth.identity, date:day, source:'assigned', taskId:t.task_id, taskName:taskDisplayName(t), pointsSnapshot:appliedPoints(t), deadlineSnapshot:t.prefer_delivery_date||null,
+        if(!rec){ rec = {id:rid, person:logPerson, date:day, source:'assigned', taskId:t.task_id, taskName:taskDisplayName(t), pointsSnapshot:appliedPoints(t), deadlineSnapshot:t.prefer_delivery_date||null,
           projectSnapshot:t.project_name||'', platformSnapshot:(t.platform||[]).join(', '), planned:'planned', priority:'Normal', estimateHours:null, actualHours:0, status:null, waitReason:'', note:'',
           originalPlannedDate:day, carriedFromDate:null, createdAt:now, updatedAt:now, completedAt:null}; (STATE.dailyTodos=STATE.dailyTodos||[]).push(rec); }
         rec.actualHours = Math.round(((Number(rec.actualHours)||0) + hrs)*100)/100;
@@ -6653,7 +6805,7 @@ function bindAwParts(){
         saveDailyTodos(todoYM(day));
       }
       const wasFix = awParts(t)[i]?.status==='revision', inReview = designerHandoff(t);
-      awPartsSave(t, ()=>{ t.aw_parts = Object.assign({}, awParts(t), {[i]:Object.assign({status:'submitted', url, at:now, by, hours:hrs||0}, wasFix?{fixed:true}:{})});
+      awPartsSave(t, ()=>{ t.aw_parts = Object.assign({}, awParts(t), {[i]:Object.assign({status:'submitted', url, at:now, by, hours:hrs||0, hours_by:logPerson, hours_day:logDay}, wasFix?{fixed:true}:{})});
         if(inReview){
           // whole task already in review → swap this AW's link in the hand-in list, and give the reviewer a fresh window
           const lk = Array.isArray(t.aw_links) ? t.aw_links.slice() : (t.aw_link ? [{url:t.aw_link, label:''}] : []);
@@ -6665,7 +6817,7 @@ function bindAwParts(){
         }
         (t.review_history=t.review_history||[]).push({timestamp:now, action:'AW_PART_SUBMIT', comment:`${wasFix?'ส่งแก้':'ส่ง'} ${lbl}${inReview?' (ระหว่างรอตรวจ)':' ก่อน'} — ${url}`, by});
         notifyUsers([...leadNames(), t.project_owner_email, t.assigned_user_name], 'ส่ง AW บางส่วนแล้ว', `${by} ส่ง ${lbl} ของ "${t.task_name}" ให้ตรวจก่อน (${awPartsStats(t).sub}/${awPartsCount(t)})`, t.task_id, {excludeActor:true});
-      }, `📦 ส่ง ${lbl} แล้ว${hrs>0?` · ลงเวลา ${hrs} ชม. ใน My To-do วันนี้`:''}`);
+      }, `📦 ส่ง ${lbl} แล้ว${hrs>0?` · ลงเวลา ${hrs} ชม. ใน My To-do ${logPerson!==STATE.auth.identity?`ของ ${logPerson} `:''}${logDay===todayISO()?'วันนี้':fmtDate(logDay)}`:''}`);
     } else if(b.dataset.awpok){
       if(!awCanReview(t)) return;
       awPartsSave(t, ()=>{ const x = Object.assign({}, awParts(t)[i], {status:'approved', rv_by:by, rv_at:now}); t.aw_parts = Object.assign({}, awParts(t), {[i]:x});
@@ -10626,8 +10778,20 @@ function toast(msg){
 // above + renderAdminPanel()'s toggle). `!== false` so it reads as ON for anyone who loaded this before the
 // field existed (undefined) — only an explicit `false` (Admin actually flipped it off) suppresses anything.
 function notificationsAreOn(){ return STATE.gdriveConfig?.notificationsEnabled !== false; }
+let __NOTIFY_CC_GUARD = false;
 function notify(to, title, message, taskId, eventType, extra, role){
-  if(!notificationsAreOn()) return; // test-mode: no in-app notification AND no email leg below — see caller
+  if(!notificationsAreOn()) return;
+  // CC: whatever reaches the Brief Owner of a task also reaches its CC list (once, never the person acting)
+  if(taskId && !__NOTIFY_CC_GUARD){
+    try{
+      const ct = (STATE.tasks||[]).find(x=>x.task_id===taskId), cc = taskCcList(ct);
+      if(cc.length && ct.project_owner_email && (sameEmail(to, ct.project_owner_email) || String(to||'')===String(ct.project_owner_email))){
+        const me = STATE.auth.user?.email || STATE.auth.identity || '';
+        __NOTIFY_CC_GUARD = true;
+        cc.forEach(e=>{ if(!sameEmail(e, me) && !sameEmail(e, ct.project_owner_email)) notify(e, 'CC: '+title, message, taskId, eventType, extra, role); });
+      }
+    }catch(e){} finally{ __NOTIFY_CC_GUARD = false; }
+  } // test-mode: no in-app notification AND no email leg below — see caller
   STATE.notifications.push({id:'n_'+Math.random().toString(36).slice(2,9), to, title, message, timestamp:new Date().toISOString(), read:false, taskId: taskId||null, ev: eventType||null});
   saveNotifs();
   // Email Notifications — Krissha's Email Master Spec (eventType → Email Template): Email used to mirror
@@ -17374,7 +17538,7 @@ function loadBriefDraftFromTask(t, startArtworkIndex){
     // Seeding the exact same shape resetBriefDraft() uses fixes it for both Edit Brief and Resume Draft.
     capacityFlow: null, overrideForm: {reason:'', reasonOther:'', note:'', ack:false},
     prefill: {
-      owner: t.project_owner_email||'', department: t.department_other ? OTHER_CATEGORY : (t.department||''),
+      owner: t.project_owner_email||'', cc: taskCcList(t), department: t.department_other ? OTHER_CATEGORY : (t.department||''),
       project: t.project_name||'', taskname: t.task_name||'', category: t.task_category||'',
       type: t.task_type_other ? 'อื่นๆ ระบุ' : (t.task_type||''), deliverables: t.deliverables||1, resize: t.resize_quantity||0,
       kvlink: t.kv_asset_link||'',
@@ -17393,7 +17557,7 @@ function loadBriefDraftFromTask(t, startArtworkIndex){
    loadBriefDraftFromTask() used for "Edit Brief" — no separate parsing/restore code path to maintain.
    Drafts never touch STATE.tasks, so they never appear on the Process Board and never count toward
    Capacity — that guarantee falls out for free from submitBrief() being the only place a task is created. ---------- */
-function myOwnedTasks(){ return STATE.tasks.filter(t=>sameEmail(t.project_owner_email, STATE.auth.identity)); }
+function myOwnedTasks(){ return STATE.tasks.filter(t=>sameEmail(t.project_owner_email, STATE.auth.identity) || isTaskCcMe(t)); } // + briefs I'm CC'd on (view only)
 function myDrafts(){ return STATE.drafts.filter(d=>sameEmail(d.owner_email, STATE.auth.identity)); }
 function buildDraftSnapshot(){
   const platforms = Array.from(BRIEF_DRAFT.platforms).map(p=>p==='อื่นๆ ระบุ' ? (BRIEF_DRAFT.customPlatform.trim()||'อื่นๆ') : p);
@@ -18026,6 +18190,7 @@ function renderBriefForm(){
         <div id="ownerAutoPreview" style="margin-top:10px">${renderOwnerAutoPreviewHTML(prefillEmail)}</div>
 
       </div>`}
+      ${renderBriefCcCard(pf)}
       <div class="section-card" id="step-basic">
         <div class="step-title"><span class="step-num">01</span>Basic Information</div>
         <div class="row2">
@@ -22650,7 +22815,7 @@ function taskCardHTML(t){
         const tags = [];
         if(isMineT && !STATE.board?.proofMarks) tags.push(`<span class="pb3-mine"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg>งานของฉัน</span>`);
         if(k) tags.push(`<span class="pb3-proof k-${k}">${({approve:'✅ รอคุณอนุมัติ Brief', ext:'📅 รอคุณอนุมัติเลื่อนวันส่ง', revcap:'⚠ รอคุณอนุมัติ Revision เกิน Capacity', check:'🔍 รอคุณตรวจงาน', owner:'✅ รอคุณอนุมัติงาน', aw:`🔍 รอคุณตรวจ AW (${awPartsStats(t).waiting})`})[k]}</span>`);
-        else if(rel && !isMineT) tags.push(`<span class="pb3-rel">${({owner:'📝 บรีฟของฉัน', creator:'📝 ฉันเป็นคนสร้าง', requester:'📨 ฉันขอเลื่อนวันส่ง'})[rel]}</span>`);
+        else if(rel && !isMineT) tags.push(`<span class="pb3-rel">${({owner:'📝 บรีฟของฉัน', cc:'👀 CC ถึงฉัน', creator:'📝 ฉันเป็นคนสร้าง', requester:'📨 ฉันขอเลื่อนวันส่ง'})[rel]}</span>`);
         return tags.length ? `<div class="pb3-tags">${tags.join('')}</div>` : '';
       })(boardProofKind(t))}
     ${hotPri ? `<div class="pb3-pri">${t.priority==='CRITICAL'?'● วิกฤต':'● ด่วน'}</div>` : ''}
@@ -23846,6 +24011,7 @@ function renderTaskWsInfoCard(t, hideRequesterOverlap){
     {label:'Task ID', val: t.task_id},
     {label:'Task Name', val: taskDisplayName(t)},
     {label:'Brief Owner', val: (!hideRequesterOverlap && requesterName) ? `${requesterName}${t.department?' · '+t.department:''}` : ''},
+    {label:'CC', val: taskCcList(t).map(e=>findUserByEmail(e)?.name || e).join(', ')},
     {label:'Category', val: t.task_category},
     {label:'Artwork / Task Type', val: t.task_type},
     // DEV P0 — Platform is real saved Task data (submitBrief()/submitBackdatedTask() both write t.platform)
@@ -24523,6 +24689,7 @@ function renderTaskWorkspacePage(t){
           </div>
         </div>` : ''}
         ${renderCollapsibleSection('taskinfo', 'Task Info', renderTaskWsInfoCard(t, isPOView), {defaultOpen:true, badge: t.is_backdated ? '<span style="color:#a15c00;font-weight:800;letter-spacing:.03em">BACKDATED</span>' : null})}
+        ${renderTaskCcCard(t)}
         <!-- DEV FIX — Backdated Preview = Normal Task Preview: the ONLY Backdated-only section — everything
              else on this page below is the exact same shared cards/order Normal Task uses. -->
         ${t.is_backdated ? renderCollapsibleSection('backdatedhistory', 'Backdated / Historical Record', renderBackdatedHistoryCard(t), {defaultOpen:true}) : ''}
@@ -33148,8 +33315,14 @@ async function submitBriefInner(){
     const dateNeedsLead = !isLead() && date !== existing.prefer_delivery_date && !wasRejected && existing.review_status!=='pending_lead_approval';
     const keepDate = existing.prefer_delivery_date, keepAlloc = existing.capacity_allocation;
 
+    ccAddFromInput();
+    const ccBefore = taskCcList(existing), ccAfter = ccNormalizeList(BRIEF_DRAFT.cc||[], newOwnerEmail);
+    const ccAdded = ccAfter.filter(e=>!ccBefore.some(b=>sameEmail(b, e)));
+    if(JSON.stringify(ccBefore)!==JSON.stringify(ccAfter)) (existing.review_history=existing.review_history||[]).push({timestamp:new Date().toISOString(), action:'CC_CHANGED', comment:`CC: ${ccBefore.join(', ')||'—'} → ${ccAfter.join(', ')||'—'}`, by:STATE.auth.user?.name||STATE.auth.identity||'system'});
+    ccAdded.forEach(e=>{ try{ notify(e, 'คุณถูก CC ในบรีฟ', `${taskName} (${existing.task_id}) — ติดตามงานนี้ได้ที่ My Briefs / บอร์ดงาน`, existing.task_id); }catch(x){} });
     Object.assign(existing, {
       project_owner_email: newOwnerEmail,
+      cc_emails: ccAfter,
       department, department_other: deptSel===OTHER_CATEGORY ? department : null,
       project_name: after.project_name,
       task_name: taskName, priority, needsApproval, platform: platforms,
@@ -33291,6 +33464,7 @@ async function submitBriefInner(){
     created_by_name: STATE.auth.user?.name || STATE.auth.identity,
     created_by_role: STATE.auth.user?.role || STATE.auth.role,
     project_owner_email: document.getElementById('f_owner').value,
+    cc_emails: (ccAddFromInput(), ccNormalizeList(BRIEF_DRAFT.cc||[], document.getElementById('f_owner').value)),
     department, department_other: deptSel===OTHER_CATEGORY ? department : null,
     project_name: document.getElementById('f_project').value.trim(),
     task_name: taskName,
