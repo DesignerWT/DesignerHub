@@ -132,6 +132,76 @@ body{
    tree (appended once to document.body) and is positioned on top of the placeholder's own rect every render,
    so it survives re-renders untouched instead of being torn down and reloaded each time. */
 .ft-off-blk{margin-top:10px;min-width:0}
+.ftp-pimg{margin-top:6px;padding:7px 9px;border-radius:9px;background:#ECFDF5;color:#047857;font-size:10.5px;font-weight:600;line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ftp-grouprow{background:#FAF8FF}
+.ftp-gfb{display:block;font-size:10px;font-weight:600;color:#7C3AED;margin-top:2px}
+.ftg-scoperow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.ftg-scopelbl{font-size:12px;font-weight:800;color:#5B21B6}
+.ftg-scope em{font-style:normal;margin-left:3px;opacity:.75}
+.ftg-scope.active{background:#7C3AED!important;color:#fff!important;border-color:#7C3AED!important}
+.asset-pin{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:14px 16px;border:1.5px solid #A7F3D0;border-radius:14px;background:linear-gradient(180deg,#F0FDF4,#ECFDF5);text-decoration:none;color:inherit}
+.asset-pin:hover{border-color:#34D399;box-shadow:0 6px 18px rgba(16,185,129,.15)}
+.asset-pin-ico{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid #A7F3D0}
+.asset-pin-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.asset-pin-body>b{font-size:15px;color:#065F46}
+.asset-pin-body>span{font-size:12.5px;color:#047857;line-height:1.55}
+.asset-pin-go{flex:none;padding:8px 14px;border-radius:10px;background:#059669;color:#fff;font-weight:700;font-size:13px}
+@media (max-width:640px){ .asset-pin{flex-wrap:wrap} .asset-pin-go{width:100%;text-align:center} }
+.ftpr-folder{display:block;margin-top:6px;font-size:10.5px;font-weight:700;color:#047857;text-decoration:none}.ftpr-folder:hover{text-decoration:underline}
+.ftp-pimg-exp{flex-basis:100%;font-weight:500;color:#059669;font-size:10px}
+.ftp-pimg-clear{margin-left:auto;border:1px solid #A7F3D0;background:#fff;color:#B91C1C;border-radius:7px;padding:2px 8px;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
+.ftpr-modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:8px}
+.ftpr-mode{min-height:34px;padding:4px 6px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:10.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;line-height:1.25}
+.ftpr-mode.on{border-color:#6366F1;background:#EEF2FF;color:#4338CA}
+.ftpr-blk{margin-top:8px;padding:9px;border:1px solid #E0E7FF;border-radius:10px;background:#F8F9FF}
+.ftpr-lbl{font-size:11px;font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ftpr-count{font-size:10px;padding:1px 7px;border-radius:99px;background:#E0E7FF;color:#4338CA}
+.ftpr-miss{font-size:10px;padding:1px 7px;border-radius:99px;background:#FEF3C7;color:#B45309}
+.ftpr-ok{font-size:10px;padding:1px 7px;border-radius:99px;background:#D1FAE5;color:#047857}
+.ftpr-warn{margin-top:6px;font-size:10.5px;font-weight:700;color:#B91C1C}
+.ftpr-paste{width:100%;box-sizing:border-box;min-height:62px;padding:7px 9px;font-family:ui-monospace,Menlo,monospace;resize:vertical}
+.ftpr-acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.ftpr-grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ftpr-grid2 label,.ftpr-grid label{display:flex;flex-direction:column;gap:3px;font-size:10.5px;font-weight:700;color:var(--ink-soft)}
+.ftpr-grid{display:grid;grid-template-columns:52px 1fr 1fr;gap:6px;margin-top:8px;align-items:end}
+.ftpr-grid input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ftpr-grid .ftp-select{height:34px;margin:0;font-size:11px}
+.ftpr-pos{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.ftpr-pos-h{font-size:11px;font-weight:800;color:#4338CA;cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:4px 0}
+.ftpr-pos-h::-webkit-details-marker{display:none}
+.ftpr-pos-h>span:first-child::before{content:'▸ ';color:#94A3B8}.ftpr-pos[open]>.ftpr-pos-h>span:first-child::before{content:'▾ '}
+.ftpr-pos-sum{font-size:10px;font-weight:600;color:var(--ink-faint);letter-spacing:0;text-transform:none}
+.ftpr-more{margin-top:8px}.ftpr-more>summary{cursor:pointer;font-size:10.5px;font-weight:700;color:var(--ink-soft)}
+.ft-colbtn{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:7px;padding:2px 8px;font:inherit;font-size:10px;font-weight:700;letter-spacing:0;text-transform:none;color:#4F46E5;cursor:pointer;flex:none}
+.ft-colbtn:hover{background:#EEF2FF}
+.ft-colsum{font-weight:600;letter-spacing:0;text-transform:none;color:#4F46E5}
+.ft-sec.is-collapsed>.ft-sec-title{margin-bottom:0}
+.ft-sec.is-collapsed>:not(.ft-sec-title){display:none!important}
+.ppl-pricen{font-style:normal;margin-left:4px;padding:0 6px;border-radius:99px;background:#D1FAE5;color:#047857;font-size:10.5px}
+.ftpim-overlay{position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.45);display:flex;align-items:flex-start;justify-content:center;padding:40px 14px;overflow:auto}
+.ftpim-box{width:min(640px,100%);background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.3);display:flex;flex-direction:column;max-height:calc(100vh - 80px)}
+.ftpim-head{display:flex;justify-content:space-between;gap:10px;padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.ftpim-title{font-size:16px;font-weight:800;color:var(--ink)}.ftpim-sub{font-size:12px;color:var(--ink-soft);margin-top:2px}
+.ftpim-x{border:0;background:#F1F5F9;border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:13px}
+.ftpim-body{padding:14px 18px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.ftpim-row{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:start}
+.ftpim-lbl{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.ftpim-meta{font-size:12px;color:var(--ink-soft);line-height:1.6;padding-top:18px}
+.ftpim-link{border:0;background:none;padding:0;color:#4F46E5;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.ftpim-drop{display:flex;align-items:center;justify-content:center;min-height:64px;border:2px dashed #A5B4FC;border-radius:12px;background:#F7F8FF;color:#4338CA;font-weight:800;font-size:13.5px;cursor:pointer}
+.ftpim-drop:hover{background:#EEF2FF}
+.ftpim-sum{cursor:pointer;font-size:12px;font-weight:700;color:var(--ink-soft)}
+.ftpim-err{padding:10px 12px;border-radius:10px;background:#FEF2F2;color:#B91C1C;font-size:12.5px;font-weight:700}
+.ftpim-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ftpim-chip{font-size:12px;padding:4px 10px;border-radius:99px;background:#F1F5F9;color:#475569}
+.ftpim-chip.ok{background:#D1FAE5;color:#047857}.ftpim-chip.bad{background:#FEE2E2;color:#B91C1C}.ftpim-chip.warn{background:#FEF3C7;color:#B45309}
+.ftpim-sec{border:1px solid #FECACA;background:#FFF7F7;border-radius:10px;padding:8px 10px;font-size:12px}
+.ftpim-sec.warn{border-color:#FDE68A;background:#FFFBEB}
+.ftpim-r{margin-top:3px;color:var(--ink-soft)}.ftpim-r code{font-size:11.5px;color:var(--ink)}.ftpim-more{margin-top:4px;color:var(--ink-faint)}
+.ftpim-opts{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--ink-soft);padding:10px;border-radius:10px;background:#F8FAFC}
+.ftpim-opts label{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:8px;margin:0;font-weight:400;cursor:pointer}.ftpim-opts input{width:auto!important;min-height:0!important;margin:2px 0 0;flex:none}
+.ftpim-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
+.ftpim-go{background:#4F46E5;color:#fff}.ftpim-go:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:560px){ .ftpim-row{grid-template-columns:1fr} .ftpim-meta{padding-top:0} }
 .ft-off-lbl{font-size:11px;font-weight:700;color:#334155;margin-bottom:4px}.ft-off-lbl small{font-weight:500;color:#94A3B8}
 .ft-off-row{display:flex;align-items:center;gap:5px;min-width:0}
 .ft-off-row input[type=range]{flex:1;min-width:40px;width:auto}
@@ -3032,6 +3102,26 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
 .pr-kpis{grid-template-columns:1.6fr repeat(3,1fr)}
 .pr-tablewrap{overflow-x:auto;margin:0 -20px -18px}
 .pr-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:880px}
+.to-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.to-ctrls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.to-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.to-seg button{border:0;background:none;padding:7px 11px;font:inherit;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer}.to-seg button.on{background:#EEF2FF;color:#4338CA}
+.to-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:1100px){ .to-kpis{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:600px){ .to-kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.to-table{min-width:0}.to-table td,.to-table th{text-align:center}.to-table td:first-child,.to-table th:first-child,.to-table td.tl{text-align:left}
+.to-total td{font-weight:800;background:#F8FAFC}
+.to-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}.to-grid .cx-card{margin:0}
+.to-split{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.to-pill{font-size:11.5px;padding:3px 9px;border-radius:99px;background:#F1F5F9;color:#475569}.to-pill b{margin-left:3px}
+.to-pill.m{background:#EEF2FF;color:#4338CA}.to-pill.r{background:#FEF3C7;color:#B45309}.to-pill.s{background:#ECFDF5;color:#047857}.to-pill.v{background:#FEE2E2;color:#B91C1C}
+.to-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:520px){ .to-cols{grid-template-columns:1fr} }
+.to-bar{display:grid;grid-template-columns:minmax(0,90px) 1fr 28px;gap:6px;align-items:center;font-size:11.5px;margin-top:5px}
+.to-bar-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-soft)}
+.to-bar-t{height:8px;border-radius:99px;background:#F1F5F9;overflow:hidden}.to-bar-t i{display:block;height:100%;border-radius:99px;background:#6366F1}
+.to-bar b{text-align:right}
+.to-types{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.to-type{font-size:11px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);border-left:3px solid var(--c);background:#fff;color:var(--ink)}.to-type b{margin-left:3px;color:var(--c)}
 .pr-table th{font-size:10.5px;font-weight:700;color:var(--ink-faint);text-align:center;padding:10px 8px;border-bottom:1px solid var(--line);background:#FAFBFC;white-space:nowrap}
 .pr-table th:first-child,.pr-table td:first-child{text-align:left;padding-left:20px}
 .pr-table td{padding:12px 8px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -3597,6 +3687,10 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
 .sks-savebar.is-dirty{background:#1B76FF;color:#fff;box-shadow:0 6px 20px -6px rgba(27,118,255,.6)}
 .ppl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .ppl-links{display:flex;gap:6px;flex-wrap:wrap}
+.ppl-dl{position:relative}.ppl-dl>summary{list-style:none;display:inline-flex;align-items:center}.ppl-dl>summary::-webkit-details-marker{display:none}
+.ppl-dl-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;width:290px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.16);padding:6px}
+.ppl-dl-menu button{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:9px 10px;font:inherit;cursor:pointer}
+.ppl-dl-menu button:hover{background:#F5F7FF}.ppl-dl-menu b{font-size:12.5px;color:#111827}.ppl-dl-menu span{font-size:11px;color:#6B7280}
 .ppl-links a.sks-sbtn{text-decoration:none;display:inline-flex;align-items:center}
 .ppl-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #E6E9EF;margin-bottom:10px}
 .ppl-tab{display:flex;align-items:center;gap:7px;border:none;background:none;font:inherit;font-size:13px;font-weight:700;color:#64748B;padding:9px 14px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;border-radius:8px 8px 0 0}
@@ -3860,6 +3954,8 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
 .dl-del{border:0;background:transparent;color:#9CA3AF;cursor:pointer;font-size:14px;border-radius:6px;height:26px}
 .dl-del:hover{background:#FEE2E2;color:#B91C1C}
 .dl-add{align-self:flex-start}
+.bt-lrow .deliver-input.invalid{border-color:#DC2626!important;background:#FEF2F2}
+@media (max-width:560px){ .bt-lrow{grid-template-columns:22px 1fr 26px} .bt-lrow .bt-llbl{grid-column:2/3} }
 @media(max-width:640px){.dl-row{grid-template-columns:22px 1fr 26px}.dl-lbl{grid-column:2}}
 .awl-multi{border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px}
 .awl-multi-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;margin-bottom:6px}
@@ -4295,6 +4391,10 @@ select.ss-xrole-add{width:auto!important;min-height:0;padding:3px 24px 3px 9px!i
 .aw-rs{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap;margin:0}
 .aw-rs input{width:58px!important;min-height:30px!important;padding:3px 6px!important;font-size:13px;text-align:center}
 .aw-rs.ro b{color:var(--ink)}
+.aw-hp{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap;margin:0}
+.aw-hp select{min-height:30px!important;padding:3px 6px!important;font-size:12.5px;max-width:170px;border-radius:8px}
+.aw-hp.on select,.aw-hp.on.ro{color:#4F46E5;font-weight:800}.aw-hp.on select{border-color:#A5B4FC;background:#EEF2FF}
+.aw-hp.ro{padding:4px 8px;border-radius:8px;background:#EEF2FF}.aw-hp.ro b{color:#4338CA}
 .aw-rs-sum{font-size:11.5px;color:var(--ink-soft)}.aw-rs-sum b{color:var(--ink)}
 .qc-aws{margin-top:12px;border:1px solid #E0E7FF;border-radius:12px;background:#F8F9FF;padding:10px 12px;max-height:220px;overflow:auto}
 .qc-aws-h{font-size:12px;color:var(--ink-soft);margin-bottom:6px;line-height:1.5}
@@ -6178,6 +6278,100 @@ function awPartWeights(t){
   return mw.map((w,i)=>w + (rsSum ? rsEach[i]*0.25 : (rsTot ? resizePoints(rsTot)/n : 0))); // not split → total (rounded up) shared evenly
 }
 function awPartHours(t, i){ return Math.round((awPartWeights(t)[i]||0)*100)/100; }
+// ===== ผู้ช่วยทำ AW (Krissha: "อยากให้งานแต่ละชิ้น Add designer คนอื่นเพิ่มให้ช่วยได้ แล้ว capacity งานชิ้นนั้นจะไปอยู่ที่
+// Designer คนนั้น"). Data: t.artworks[k].helper = designer name. The task OWNER stays assigned_user_name (เจ้าของงาน /
+// ส่งตรวจทั้งงาน); each helped AW's hours (its awPartWeights share) leave the owner's Capacity and load the helper's.
+// i below = index among ACTIVE AWs (same numbering as aw_parts / AW01, AW02 …).
+function awActiveList(t){ return Array.isArray(t?.artworks) ? t.artworks.filter(a=>a.status!=='cancelled') : []; }
+function awValidHelper(t, h){ return !!h && h!==t.assigned_user_name && !!PEOPLE[h]; }
+function awHelperOf(t, i){ const a = awActiveList(t)[i]; return (a && awValidHelper(t, a.helper)) ? a.helper : ''; }
+function awHasHelpers(t){ return !!t && !!t.assigned_user_name && awActiveList(t).some(a=>awValidHelper(t, a.helper)) && awPartsCount(t)>=2; }
+function awDoerOf(t, i){ return awHelperOf(t, i) || t.assigned_user_name; }
+function awHelpersOf(t){ if(!awHasHelpers(t)) return []; const s = new Set(); awActiveList(t).forEach(a=>{ if(awValidHelper(t, a.helper)) s.add(a.helper); }); return [...s]; }
+function awWorksOn(t, person){ return !!t && !!person && (t.assigned_user_name===person || awHelpersOf(t).includes(person)); }
+function awIsHandedIn(t, i){ const x = awParts(t)[i]; return !!x && (x.status==='submitted'||x.status==='approved'); }
+// Share of the task's hours that belong to `person`. mode 'all' = every AW; 'remaining' = AWs not handed in yet.
+function awShareOf(t, person, mode){
+  if(!awHasHelpers(t)) return t.assigned_user_name===person ? 1 : 0;
+  const n = awPartsCount(t), w = awPartWeights(t); let tot = 0, mine = 0;
+  for(let i=0;i<n;i++){
+    if(mode==='remaining' && !designerHandoff(t) && awIsHandedIn(t, i)) continue;
+    const wi = w[i]||0; tot += wi; if(awDoerOf(t, i)===person) mine += wi;
+  }
+  if(tot<=0) return mode==='remaining' ? awShareOf(t, person, 'all') : (t.assigned_user_name===person ? 1 : 0);
+  return mine/tot;
+}
+// awDoneOnDate() split per person — an AW handed in counts on the day it was sent for whoever did it.
+function awDoneOnDateFor(t, dateStr, person){
+  if(!awHasHelpers(t)) return t.assigned_user_name===person ? awDoneOnDate(t, dateStr) : 0;
+  if(!awDoneFraction(t)) return 0;
+  const n = awPartsCount(t), w = awPartWeights(t), p = awParts(t); let s = 0;
+  for(let i=0;i<n;i++){ const x = p[i]; if(x && (x.status==='submitted'||x.status==='approved') && x.at && toLocalISODate(new Date(x.at))===dateStr && awDoerOf(t, i)===person) s += w[i]||0; }
+  return Math.round(s*100)/100;
+}
+// effectiveLoadOnDate() split per person (owner / helpers). No helpers → exactly the old number for the owner.
+function effectiveLoadOnDateFor(t, dateStr, fromToday, person){
+  if(!awHasHelpers(t)) return t.assigned_user_name===person ? effectiveLoadOnDate(t, dateStr, fromToday) : 0;
+  if(fromToday && !AUTO_PLAN_BUILD && !activeRevision(t) && autoPlanCandidate(t)){
+    const plan = autoPlanAll().get(t.task_id+'|'+person), e = plan && plan.find(a=>a.date===dateStr);
+    return (e ? e.pt*autoPlanEff(t) : 0) + awDoneOnDateFor(t, dateStr, person);
+  }
+  const all = taskLoadOnDate(t, dateStr);
+  if(!fromToday || activeRevision(t)) return all * awShareOf(t, person, 'all');
+  const done = awDoneOnDate(t, dateStr);
+  return Math.max(0, all - done) * planRemainingFactor(t) * awShareOf(t, person, 'remaining') + awDoneOnDateFor(t, dateStr, person);
+}
+// Artwork pieces (AW + Resize/Adapt) credited to `person` — helpers get the AWs they did, the owner the rest.
+function awPiecesOf(t, person){
+  const tot = (Number(t.deliverables)||0) + (Number(t.resize_quantity)||0);
+  if(!awHasHelpers(t)) return t.assigned_user_name===person ? tot : 0;
+  let helped = 0, mine = 0;
+  awActiveList(t).forEach((a,i)=>{ const h = awHelperOf(t, i); if(!h) return; const n = 1 + (Number(a.resize_count)||0); helped += n; if(h===person) mine += n; });
+  return t.assigned_user_name===person ? Math.max(0, tot - helped) : mine;
+}
+function awCanSetHelper(t){
+  if(!STATE.auth.loggedIn || !t || isBoardTaskTerminal(t) || t.cancelled) return false;
+  return isLead() || extIsBriefOwner(t) || (STATE.auth.role==='designer' && t.assigned_user_name===STATE.auth.identity);
+}
+function awCanSubmitPart(t, i){ return awCanSubmit(t) || (STATE.auth.role==='designer' && !!STATE.auth.identity && awHelperOf(t, i)===STATE.auth.identity); }
+function awHelperCellHTML(t, aw, rawIdx, i){
+  const cur = awHelperOf(t, i), hrs = awPartHours(t, i), approved = awParts(t)[i]?.status==='approved';
+  if(awCanSetHelper(t) && !approved){
+    const opts = Object.keys(PEOPLE_T).filter(n=>n!==t.assigned_user_name).sort((a,b)=>a.localeCompare(b));
+    return `<label class="aw-hp${cur?' on':''}" title="ให้ Designer คนอื่นช่วยทำ AW นี้ — ${hrs} ชม. ของ AW นี้จะย้ายไปนับใน Capacity ของคนนั้น">👤<select data-awhelper="${t.task_id}|${rawIdx}">
+      <option value="">${escAttr(t.assigned_user_name||'เจ้าของงาน')} (เจ้าของ)</option>
+      ${opts.map(n=>`<option value="${escAttr(n)}" ${n===cur?'selected':''}>ช่วยโดย ${escAttr(n)}</option>`).join('')}</select></label>`;
+  }
+  return cur ? `<span class="aw-hp on ro" title="${hrs} ชม. ของ AW นี้นับใน Capacity ของ ${escAttr(cur)}">👤 ช่วยโดย <b>${escAttr(cur)}</b></span>` : '';
+}
+async function awSetHelper(id, rawIdx, name){
+  const t = STATE.tasks.find(x=>x.task_id===id); if(!t || !awCanSetHelper(t)) return;
+  const aw = (t.artworks||[])[rawIdx]; if(!aw || aw.status==='cancelled') return;
+  const i = (t.artworks||[]).slice(0, rawIdx).filter(a=>a.status!=='cancelled').length;
+  if(awParts(t)[i]?.status==='approved') return toast('AW นี้ผ่านแล้ว เปลี่ยนผู้ช่วยไม่ได้');
+  const old = awValidHelper(t, aw.helper) ? aw.helper : '', nv = awValidHelper(t, name) ? name : '';
+  if(old===nv){ render(); return; }
+  const by = STATE.auth.user?.name || STATE.auth.identity || 'system', lbl = awPartLabel(t, i), hrs = awPartHours(t, i), owner = t.assigned_user_name;
+  // Heads-up when the helper is already full on the deadline (never blocks — Lead decides).
+  if(nv && t.prefer_delivery_date){
+    try{ const L = dayLoadFor(nv, t.prefer_delivery_date);
+      if(L.taskLoad + hrs > L.cap + 0.005 && !confirm(`${nv} มีงาน ${L.taskLoad.toFixed(2)}/${L.cap.toFixed(2)} ชม. ในวันที่ ${fmtDate(t.prefer_delivery_date)}\nเพิ่ม ${lbl} (${hrs} ชม.) จะเกิน Capacity — ยืนยันให้ช่วย?`)){ render(); return; }
+    }catch(e){}
+  }
+  const prev = aw.helper;
+  if(nv) aw.helper = nv; else delete aw.helper;
+  (t.review_history=t.review_history||[]).push({timestamp:new Date().toISOString(), action:'AW_HELPER',
+    comment: nv ? `${lbl}: ให้ ${nv} ช่วยทำ${old?` (แทน ${old})`:''} — ${hrs} ชม. ย้ายไปนับใน Capacity ของ ${nv}` : `${lbl}: ยกเลิกผู้ช่วย ${old} — ${hrs} ชม. กลับไปที่ ${owner}`, by});
+  try{ autoPlanInvalidate(); }catch(e){}
+  const ok = await saveTasks();
+  if(ok===false){ if(prev) aw.helper = prev; else delete aw.helper; t.review_history.pop(); toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'); render(); return; }
+  try{
+    if(nv) notify(nv, 'ได้รับมอบหมายให้ช่วยทำ AW', `${by} ให้คุณช่วยทำ ${lbl} ของ "${t.task_name}" (${hrs} ชม.) — ส่งลิงก์ AW นี้ได้ที่แถวของ AW ในงานนี้`, t.task_id);
+    if(old) notify(old, 'ยกเลิกการช่วยทำ AW', `${lbl} ของ "${t.task_name}" ไม่ต้องช่วยทำแล้ว (โดย ${by})`, t.task_id);
+    if(owner && owner!==STATE.auth.identity) notify(owner, 'เปลี่ยนผู้ช่วยทำ AW', nv ? `${lbl} ของ "${t.task_name}" — ${nv} จะช่วยทำ (${hrs} ชม.)` : `${lbl} ของ "${t.task_name}" — กลับมาเป็นของคุณ (${hrs} ชม.)`, t.task_id);
+  }catch(e){}
+  toast(nv ? `👤 ${lbl} → ${nv} ช่วยทำ · ${hrs} ชม. ย้ายไป Capacity ของ ${nv}` : `${lbl} กลับมาเป็นของ ${owner}`); render();
+}
 function awPartsCount(t){
   const act = Array.isArray(t?.artworks) ? t.artworks.filter(a=>a.status!=='cancelled').length : 0;
   let n = act; try{ n = n || currentScopeFor(t).artwork_count; }catch(e){}
@@ -6209,10 +6403,10 @@ function awPartChipHTML(x){
 }
 // Krissha — "โดนสั่งแก้ แล้วจะส่งงานยังไง": an AW sent back with "ขอแก้" after the whole task was handed in can be
 // re-sent on its own row (the rest of the task stays in review).
-function awRowCanSend(t, s2){ return awCanSubmit(t) && (['new','in_progress','revision'].includes(t.review_status) || (s2==='revision' && designerHandoff(t))); }
+function awRowCanSend(t, s2, i){ return (i===undefined ? awCanSubmit(t) : awCanSubmitPart(t, i)) && (['new','in_progress','revision'].includes(t.review_status) || (s2==='revision' && designerHandoff(t))); }
 function awPartActionsHTML(t, i){
   const x = awParts(t)[i]||{}, s2 = x.status||'todo';
-  const canSub = awRowCanSend(t, s2), canRv = awCanReview(t);
+  const canSub = awRowCanSend(t, s2, i), canRv = awCanReview(t);
   return `${x.url ? `<a class="btn btn-sm btn-ghost" href="${escAttr(x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">เปิดลิงก์ ↗</a>` : ''}
     ${canRv && s2==='submitted' ? `<button type="button" class="btn btn-sm awp-ok" data-awpok="${t.task_id}|${i}">✓ ผ่าน</button><button type="button" class="btn btn-sm awp-fix" data-awpfix="${t.task_id}|${i}">✎ ขอแก้</button>` : ''}
     ${awCanUndoFix(t) && s2==='revision' ? `<button type="button" class="btn btn-sm btn-ghost awp-undo" data-awpundo="${t.task_id}|${i}" title="กดผิด / ไม่ต้องแก้แล้ว? ย้อนกลับเป็น &quot;ส่งแล้ว · รอตรวจ&quot; (เจ้าของงาน ดีไซน์เนอร์ หรือ Lead)">↩ ยกเลิกขอแก้</button>` : ''}
@@ -6413,7 +6607,9 @@ function bindAwParts(){
   document.addEventListener('click', e=>{ const b = e.target.closest('[data-awpsubmitall]'); if(!b) return; e.preventDefault(); e.stopPropagation(); awSubmitAll(b.dataset.awpsubmitall); }, true);
   document.addEventListener('change', e=>{ const el = e.target.closest && e.target.closest('[data-awrs]'); if(!el) return;
     const [id, i] = el.dataset.awrs.split('|'); awSetResize(id, Number(i), el.value); }, true);
-  document.addEventListener('click', e=>{ if(e.target.closest && e.target.closest('.aw-rs')) e.stopPropagation(); }, true);
+  document.addEventListener('change', e=>{ const el = e.target.closest && e.target.closest('[data-awhelper]'); if(!el) return;
+    const [id, i] = el.dataset.awhelper.split('|'); awSetHelper(id, Number(i), el.value); }, true);
+  document.addEventListener('click', e=>{ if(e.target.closest && e.target.closest('.aw-rs,.aw-hp')) e.stopPropagation(); }, true);
   document.addEventListener('click', e=>{
     const ad = e.target.closest('[data-awadd]');
     if(ad){ e.preventDefault(); e.stopPropagation(); awAddOne(ad.dataset.awadd); return; }
@@ -6435,7 +6631,7 @@ function bindAwParts(){
     const t = STATE.tasks.find(x=>x.task_id===id); if(!t) return;
     const by = STATE.auth.user?.name || STATE.auth.identity || 'system', now = new Date().toISOString(), lbl = awPartLabel(t,i);
     if(b.dataset.awpsend){
-      if(!awCanSubmit(t)) return toast('ส่งได้เฉพาะดีไซเนอร์เจ้าของงาน');
+      if(!awCanSubmitPart(t, i)) return toast('ส่งได้เฉพาะดีไซเนอร์เจ้าของงาน หรือผู้ช่วยของ AW นี้');
       const url = String(document.getElementById(`awp_${id}_${i}`)?.value||'').trim();
       if(!/^https?:\/\//i.test(url)) return toast('วางลิงก์ (https://…) ของ AW นี้ก่อน');
       // Log the time into today's My To-do (Krissha: "เอาไปลงเวลาที่ทำวันนี้ด้วยได้มั้ย") — asked once per AW,
@@ -6468,13 +6664,14 @@ function bindAwParts(){
           if(t.review_status==='pending_client_review') startApprovalWaitingTimer(t);
         }
         (t.review_history=t.review_history||[]).push({timestamp:now, action:'AW_PART_SUBMIT', comment:`${wasFix?'ส่งแก้':'ส่ง'} ${lbl}${inReview?' (ระหว่างรอตรวจ)':' ก่อน'} — ${url}`, by});
-        notifyUsers([...leadNames(), t.project_owner_email], 'ส่ง AW บางส่วนแล้ว', `${by} ส่ง ${lbl} ของ "${t.task_name}" ให้ตรวจก่อน (${awPartsStats(t).sub}/${awPartsCount(t)})`, t.task_id, {excludeActor:true});
+        notifyUsers([...leadNames(), t.project_owner_email, t.assigned_user_name], 'ส่ง AW บางส่วนแล้ว', `${by} ส่ง ${lbl} ของ "${t.task_name}" ให้ตรวจก่อน (${awPartsStats(t).sub}/${awPartsCount(t)})`, t.task_id, {excludeActor:true});
       }, `📦 ส่ง ${lbl} แล้ว${hrs>0?` · ลงเวลา ${hrs} ชม. ใน My To-do วันนี้`:''}`);
     } else if(b.dataset.awpok){
       if(!awCanReview(t)) return;
       awPartsSave(t, ()=>{ const x = Object.assign({}, awParts(t)[i], {status:'approved', rv_by:by, rv_at:now}); t.aw_parts = Object.assign({}, awParts(t), {[i]:x});
         (t.review_history=t.review_history||[]).push({timestamp:now, action:'AW_PART_APPROVE', comment:`${lbl} ผ่าน`, by});
         notify(t.assigned_user_name, 'AW ผ่านแล้ว', `${lbl} ของ "${t.task_name}" ผ่านแล้ว — โดย ${by}`, t.task_id);
+        if(awHelperOf(t, i)) notify(awHelperOf(t, i), 'AW ผ่านแล้ว', `${lbl} ของ "${t.task_name}" ผ่านแล้ว — โดย ${by}`, t.task_id);
       }, `✓ ${lbl} ผ่านแล้ว`);
     } else if(b.dataset.awpundo){
       // Undo a mistaken "ขอแก้" (ทีมกดพรูฟแล้วไปโดนขอแก้): only the reviewer who sent it back, and only while the
@@ -6494,6 +6691,7 @@ function bindAwParts(){
       awPartsSave(t, ()=>{ const x = Object.assign({}, awParts(t)[i], {status:'revision', rv_by:by, rv_at:now, comment:c}); t.aw_parts = Object.assign({}, awParts(t), {[i]:x});
         (t.review_history=t.review_history||[]).push({timestamp:now, action:'AW_PART_REVISION', comment:`${lbl} ขอแก้: ${c}`, by});
         notify(t.assigned_user_name, 'AW ต้องแก้', `${lbl} ของ "${t.task_name}" — ${c}`, t.task_id);
+        if(awHelperOf(t, i)) notify(awHelperOf(t, i), 'AW ต้องแก้', `${lbl} ของ "${t.task_name}" — ${c}`, t.task_id);
       }, `✎ ส่ง ${lbl} กลับไปแก้แล้ว`);
     }
   }, true);
@@ -6986,6 +7184,9 @@ let STATE = {
     campaignFolderName:'All Warranty Campaign',
     wbgFolderUrl:'https://drive.google.com/drive/u/0/folders/1CljWMtT8i1Q-HmMn4hC0lt2d00WagXfm',
     wbgFolderName:'ALL SKUs in SHOP',
+    // Krissha: "ใส่ลิงก์นี้ไว้ใน Assets ให้รู้ว่า ราคาต้องมาทำที่นี่ หรือ มาเอาที่นี่" — the team's price-sheet folder.
+    priceFolderUrl:'https://drive.google.com/drive/u/2/folders/1Q9c_jrBy896XcKj1zFtWPAqKNT0J7woA',
+    priceFolderName:'ชีทราคาแคมเปญ',
   },
   // Ephemeral view-state for the 3 new pages (SKU Manager / Platform Product List / Frame Profile admin).
   // Final SKU Manager Simplification: platformFilterId picks which Platform's filename column shows in
@@ -7052,6 +7253,8 @@ const DEFAULT_FRAME_PROFILE_KEYS = [
   {key:'WARRANTY_1Y_COMP3Y', label:'Warranty 1 Year + Compressor 3 Years'},
   {key:'WARRANTY_1Y_MOTOR3Y', label:'Warranty 1 Year + Motor 3 Years'},
   {key:'SPECIAL', label:'Special / Other'},
+  {key:'WARRANTY_GROUP_1Y', label:'Group Warranty 1 Year'},
+  {key:'WARRANTY_GROUP_3Y', label:'Group Warranty 3 Years'},
 ];
 // §27 per-product Match Status for a Platform Run. MATCHED is an internal file-matching result (see
 // skuMatchProduct); READY is the final status shown to the Designer only once status/image/frame-profile
@@ -7475,11 +7678,53 @@ function ftResolveFrameForProduct(product, mgr, platform){
   // (e.g. Lazada: "1Y + Motor 3Y" → use the 1Y frame). Default = its own frame.
   const tgt = ftFrameRouteTarget(platform, fp.id);
   const use = tgt!==fp.id ? (skuFindFrameProfile(tgt) || fp) : fp;
-  return {source:'warranty', profile:{id:use.id, label:use.label, frameUrl:(mgr.warrantyFrames||{})[use.id]||'', via: use!==fp ? fp.label : ''}};
+  const url = (mgr.warrantyFrames||{})[use.id]||'';
+  // Special (1Y + Compressor / Motor) or Group Warranty without its own frame in this campaign → the normal Warranty
+  // frame of the same duration (Frame Rules of that Warranty still apply).
+  if(!url && (ftIsGroupWarranty(use) || ftIsSpecialWarranty(use))){
+    const base = ftWarrantyFallback(use);
+    if(base){
+      const bt = ftFrameRouteTarget(platform, base.id), bu = bt!==base.id ? (skuFindFrameProfile(bt) || base) : base;
+      return {source:'warranty', groupFallback:true, profile:{id:bu.id, label:bu.label, frameUrl:(mgr.warrantyFrames||{})[bu.id]||'', via: fp.label}};
+    }
+  }
+  return {source:'warranty', profile:{id:use.id, label:use.label, frameUrl:url, via: use!==fp ? fp.label : ''}};
 }
 // Krissha: "แต่ละแพลตฟอร์ม เวลา Apply เฟรม จะใช้เงื่อนไขไม่เหมือนกัน" — platform.frameRoute = {warrantyId: frameOfWarrantyId}.
 // Missing/self entry = the Warranty uses its own frame. Persisted with the Platform Master (wt_sku_platforms).
 function ftIsSpecialWarranty(f){ return /(\+|comp|motor|มอเตอร์|คอม)/i.test(String(f&&f.label||'')); }
+// ===== สินค้าประเภทกรุ๊ป (Krissha: "ทำให้เป็นระบบเดียวกันเลย … แพลตฟอร์มอื่นๆ อาจใช้ระบบเดียวกันได้ในบางแคมเปญ · ถ้าแคมเปญนั้น
+// ไม่มีเฟรมที่เป็นกรุ๊ป ให้กลับไปใช้วารันตีปกติ"). A group product is simply a SKU whose Warranty is a Group Warranty
+// (Warranty Master: "Group Warranty 1 Year", "Group Warranty 3 Years", any label/key containing Group/กรุ๊ป). In Warranty
+// Routing it uses the Group frame when this campaign uploaded one; otherwise it falls back to the normal Warranty of
+// the same duration (Group 1 Year → Warranty 1 Year), on every Platform.
+// Krissha: "ถ้าไม่มีเฟรม 1Y + Compressor / 1Y + Motor / Group 1 Year → ไป Warranty 1Y · Group 3 Years → Warranty 3Y".
+// The normal Warranty a special or group Warranty falls back to when this campaign has no frame for it (null = none).
+function ftWarrantyFallback(f){
+  if(!f) return null;
+  if(ftIsGroupWarranty(f)) return ftGroupWarrantyBase(f);
+  if(!ftIsSpecialWarranty(f)) return null;
+  const head = String(f.label||'').split('+')[0].trim();
+  const m = head.match(/(\d+)\s*(y|year|ปี|m|month|เดือน)/i); if(!m) return null;
+  const unit = /^(m|month|เดือน)/i.test(m[2]) ? 'm' : 'y';
+  const stds = STATE.frameProfiles.filter(x=>!ftIsSpecialWarranty(x) && !ftIsGroupWarranty(x));
+  const hit = arr=>arr.find(x=>{ const mm = String(x.label).match(/(\d+)\s*(y|year|ปี|m|month|เดือน)/i); return mm && mm[1]===m[1] && ((/^(m|month|เดือน)/i.test(mm[2])?'m':'y')===unit); });
+  return hit(stds.filter(x=>x.status!=='ARCHIVED')) || hit(stds) || null;
+}
+function ftIsGroupWarranty(f){ return !!f && (/^WARRANTY_GROUP/i.test(String(f.key||'')) || /group|กรุ๊ป|กลุ่ม/i.test(String(f.label||''))); }
+function ftGroupWarrantyBase(f){
+  if(!ftIsGroupWarranty(f)) return null;
+  const clean = {label:String(f.label||'').replace(/group|กรุ๊ป|กลุ่ม/ig,'').replace(/\s+/g,' ').trim()};
+  const pool = STATE.frameProfiles.filter(x=>!ftIsGroupWarranty(x));
+  const stds = pool.filter(x=>x.status!=='ARCHIVED');
+  const want = clean.label.toLowerCase();
+  const exact = stds.find(x=>String(x.label).trim().toLowerCase()===want) || pool.find(x=>String(x.label).trim().toLowerCase()===want);
+  if(exact) return exact;
+  if(!/(\d+)\s*(y|year|ปี|m|month|เดือน)/i.test(clean.label)) return null;
+  const nonSpecial = stds.filter(x=>!ftIsSpecialWarranty(x));
+  const b = ftWarrantyBase(clean, ftIsSpecialWarranty(clean) ? stds : nonSpecial);
+  return b && !ftIsGroupWarranty(b) ? b : null;
+}
 // "Warranty 1 Year + Motor 3 Years" → the standard "Warranty 1 Year" (matched by the first duration).
 function ftWarrantyBase(f, stds){
   const head = String(f.label||'').split('+')[0].trim().toLowerCase();
@@ -8727,6 +8972,9 @@ async function loadData(){
   // refresh), keyed by frameId (see ftFrameIdFor/ftFrameSettingsFor).
   try{ const r = await window.storage.get('wt_ft_frame_settings', true); STATE.ftFrameSettings = r ? JSON.parse(r.value) : {}; }
   catch(e){ STATE.ftFrameSettings = {}; }
+  // Frame Tool — ราคาบนเฟรม (price list + per-frame price positions), shared like Frame Settings.
+  try{ const r = await window.storage.get('wt_ft_price', true); STATE.ftPrice = r ? JSON.parse(r.value) : null; }
+  catch(e){ STATE.ftPrice = null; }
   // Frame Tool — Google Drive Import (Krissha, request): Admin-set Apps Script Proxy URL that lets
   // "โหลดจาก Drive" actually list/download real files without hitting Drive's CORS wall (see
   // renderAdminPanel()'s "Google Drive Integration" card + gdriveFetchImageViaProxy()). Shared across
@@ -8878,6 +9126,20 @@ async function loadData(){
     STATE.frameProfiles = DEFAULT_FRAME_PROFILE_KEYS.map(p=>({id:uidShort('fp'), key:p.key, label:p.label, frameUrl:'', status:'ACTIVE', updatedAt:now, updatedBy:null}));
     await saveKey('wt_frame_profiles', STATE.frameProfiles);
   }
+  // สินค้าประเภทกรุ๊ป (Krissha): add "Group Warranty 1 Year / 3 Years" to an existing Warranty Master ONCE — a marker
+  // makes sure a group warranty the team later archives/renames is never re-added.
+  try{
+    const mk = await window.storage.get('wt_frame_profiles_group_seeded', true);
+    if(!mk){
+      const now = new Date().toISOString(); let added = false;
+      [{key:'WARRANTY_GROUP_1Y', label:'Group Warranty 1 Year'}, {key:'WARRANTY_GROUP_3Y', label:'Group Warranty 3 Years'}].forEach(d=>{
+        if(!STATE.frameProfiles.some(f=>f.key===d.key || String(f.label||'').trim().toLowerCase()===d.label.toLowerCase())){
+          STATE.frameProfiles.push({id:uidShort('fp'), key:d.key, label:d.label, frameUrl:'', status:'ACTIVE', updatedAt:now, updatedBy:null}); added = true; }
+      });
+      if(added) await saveKey('wt_frame_profiles', STATE.frameProfiles);
+      await saveKey('wt_frame_profiles_group_seeded', true);
+    }
+  }catch(e){}
   try{
     const r = await window.storage.get('wt_sku_run_config', true);
     const cfg = r ? JSON.parse(r.value) : null;
@@ -10033,12 +10295,18 @@ function autoPlanAll(){
   AUTO_PLAN_BUILD = true;
   try{
     const byP = {};
-    (STATE.tasks||[]).forEach(t=>{ if(autoPlanCandidate(t) && autoPlanEff(t)>0) (byP[t.assigned_user_name]=byP[t.assigned_user_name]||[]).push(t); });
+    // ผู้ช่วยทำ AW: a task with helpers is planned as one slice per person (owner + each helper), each slice on
+    // that person's OWN free days — so a helper's AW lands on a day the helper actually has room, not the owner's.
+    (STATE.tasks||[]).forEach(t=>{ if(!(autoPlanCandidate(t) && autoPlanEff(t)>0)) return;
+      if(awHasHelpers(t)){
+        [t.assigned_user_name, ...awHelpersOf(t)].forEach(p=>{ const sh = awShareOf(t, p, 'remaining'); if(sh>0.0001) (byP[p]=byP[p]||[]).push({t, sh, split:true}); });
+      } else (byP[t.assigned_user_name]=byP[t.assigned_user_name]||[]).push({t, sh:1, split:false});
+    });
     const prio = t=>({URGENT:0,HIGH:1}[String(t.priority||'').toUpperCase()] ?? 2);
     Object.entries(byP).forEach(([person, list])=>{
       const edl = t=>t.prefer_delivery_date<today ? today : t.prefer_delivery_date; // overdue → due today
-      list.sort((x,y)=>edl(x).localeCompare(edl(y)) || prio(x)-prio(y) || String(x.brief_timestamp||'').localeCompare(String(y.brief_timestamp||'')));
-      const horizon = edl(list[list.length-1]);
+      list.sort((a,b)=>{ const x=a.t, y=b.t; return edl(x).localeCompare(edl(y)) || prio(x)-prio(y) || String(x.brief_timestamp||'').localeCompare(String(y.brief_timestamp||'')); });
+      const horizon = edl(list[list.length-1].t);
       const days = [], free = {};
       for(let d=today, g=0; d<=horizon && g<120; d=addDaysISO(d,1), g++){
         if(!capIsWorkDay(person, d)) continue;
@@ -10049,8 +10317,8 @@ function autoPlanAll(){
         const capFull = d===today ? Math.max(0, DAILY_CAP - (L.leaveDeduct||0)) : L.cap; // AWs handed in today use up today's 8 ชม.
         days.push(d); free[d] = Math.max(0, capFull - L.taskLoad);
       }
-      list.forEach(t=>{
-        const total = Number(t.base_points)||0, eff = autoPlanEff(t), dl = edl(t);
+      list.forEach(({t, sh, split})=>{
+        const total = (Number(t.base_points)||0)*sh, eff = autoPlanEff(t), dl = edl(t);
         let needH = total*eff; const out = [];
         for(const d of days){
           if(d>dl || needH<=0.005) break;
@@ -10061,7 +10329,13 @@ function autoPlanAll(){
         out.forEach(a=>a.pt=Math.round(a.pt*100)/100);
         const diff = Math.round((total - out.reduce((s,a)=>s+a.pt,0))*100)/100;
         if(out.length && diff) out[out.length-1].pt = Math.round((out[out.length-1].pt+diff)*100)/100;
-        res.set(t.task_id, out);
+        if(!split){ res.set(t.task_id, out); return; }
+        res.set(t.task_id+'|'+person, out);
+        // the task's own plan (Kanban / day breakdown) = every person's slice added up by date
+        const all = res.get(t.task_id) || [];
+        out.forEach(a=>{ const e = all.find(x=>x.date===a.date); if(e) e.pt = Math.round((e.pt+a.pt)*100)/100; else all.push({date:a.date, pt:a.pt}); });
+        all.sort((x,y)=>x.date.localeCompare(y.date));
+        res.set(t.task_id, all);
       });
     });
   } finally { AUTO_PLAN_BUILD = false; }
@@ -10117,9 +10391,9 @@ function dayLoadFor(person, dateStr, excludeId){
   // days keep the original plan untouched for history.
   const fromToday = dateStr >= todayISO();
   const scheduledLoad = STATE.tasks
-    .filter(t=>t.assigned_user_name===person && t.task_id!==excludeId
+    .filter(t=>awWorksOn(t,person) && t.task_id!==excludeId
       && !["rejected","closed_max_revision","delivered"].includes(t.review_status))
-    .reduce((s,t)=>s+effectiveLoadOnDate(t,dateStr,fromToday),0);
+    .reduce((s,t)=>s+effectiveLoadOnDateFor(t,dateStr,fromToday,person),0); // ผู้ช่วยทำ AW: each person loads only their own AWs' share
   // MASTER REQUIREMENT §2 — Overdue Rollover: on TODAY only, every still-open task's points that were
   // scheduled on a day that has already passed land here too (Effective Workload Date = MAX(Deadline,
   // Today)). Nothing is written back — prefer_delivery_date/capacity_allocation stay the original plan, so
@@ -10146,15 +10420,15 @@ function dayLoadFor(person, dateStr, excludeId){
   // AWs handed in TODAY are work already done in today's elapsed hours (or before) — they show in the day's
   // total, but must not eat the office hours still left today, so today's ceiling grows by the same amount
   // (free time today = office hours left − what's still planned today, same as before).
-  const doneToday = dateStr===todayISO() ? STATE.tasks.filter(t=>t.assigned_user_name===person && t.task_id!==excludeId
-      && !["rejected","closed_max_revision","delivered"].includes(t.review_status) && !activeRevision(t)).reduce((s,t)=>s+awDoneOnDate(t,dateStr),0) : 0;
+  const doneToday = dateStr===todayISO() ? STATE.tasks.filter(t=>awWorksOn(t,person) && t.task_id!==excludeId
+      && !["rejected","closed_max_revision","delivered"].includes(t.review_status) && !activeRevision(t)).reduce((s,t)=>s+awDoneOnDateFor(t,dateStr,person),0) : 0;
   const capAfterLeave = r2(Math.min(DAILY_CAP - leaveDeduct, dateStr===todayISO() ? remainingOfficeHours(dateStr) : DAILY_CAP) + doneToday);
   // Today's ceiling also stretches to fit what the auto-plan put on today (a full day's work), so planned work
   // reads "Full", not "over" — extra room for NEW work is still limited to the office hours left.
   let capOut = capAfterLeave;
   if(dateStr===todayISO() && !AUTO_PLAN_BUILD){
-    const autoToday = STATE.tasks.filter(t=>t.assigned_user_name===person && t.task_id!==excludeId && autoPlanCandidate(t))
-      .reduce((s,t)=>s+Math.max(0, effectiveLoadOnDate(t,dateStr,true) - awDoneOnDate(t,dateStr)),0);
+    const autoToday = STATE.tasks.filter(t=>awWorksOn(t,person) && t.task_id!==excludeId && autoPlanCandidate(t))
+      .reduce((s,t)=>s+Math.max(0, effectiveLoadOnDateFor(t,dateStr,true,person) - awDoneOnDateFor(t,dateStr,person)),0);
     capOut = r2(Math.max(capAfterLeave, Math.min(DAILY_CAP - leaveDeduct, autoToday + doneToday)));
   }
   return {taskLoad: r2(taskLoad + internalDeduct), leaveDeduct, internalDeduct, doneToday,
@@ -10181,8 +10455,8 @@ function overdueCarryLoadFor(t, today){
 }
 function overdueLoadFor(person, today, excludeId){
   return STATE.tasks
-    .filter(t=>t.assigned_user_name===person && t.task_id!==excludeId && isTaskOpenForDesigner(t))
-    .reduce((s,t)=>s+overdueCarryLoadFor(t,today)*taskRemainingRatio(t),0);
+    .filter(t=>awWorksOn(t,person) && t.task_id!==excludeId && isTaskOpenForDesigner(t))
+    .reduce((s,t)=>s+overdueCarryLoadFor(t,today)*taskRemainingRatio(t)*awShareOf(t,person,'remaining'),0);
 }
 // Hours logged against a Production Task in My To-do (Actual, every day loaded), optionally only BEFORE a
 // date. Cached; invalidated whenever the daily log changes (see todoLogChanged()).
@@ -10258,14 +10532,14 @@ function capacityStatusKey(points, cap){
 // share) on every day it was allocated to, not just its prefer_delivery_date, so this always adds up
 // to the same total dayLoadFor() reports for that day.
 function taskBreakdownFor(person, dateStr){
-  const tasks = STATE.tasks.filter(t=>t.assigned_user_name===person
+  const tasks = STATE.tasks.filter(t=>awWorksOn(t,person)
     && !["rejected","closed_max_revision"].includes(t.review_status)
     && taskLoadOnDate(t, dateStr) > 0);
   // A task can appear in both lists on the same day (its Master share + a Revision round requested that day).
   const master = tasks.filter(t=>masterLoadOnDate(t,dateStr)>0);
   const revision = tasks.filter(t=>revisionLoadOnDate(t,dateStr)>0);
-  const masterPts = Math.round(master.reduce((s,t)=>s+masterLoadOnDate(t,dateStr),0)*100)/100;
-  const revisionPts = Math.round(revision.reduce((s,t)=>s+revisionLoadOnDate(t,dateStr),0)*100)/100;
+  const masterPts = Math.round(master.reduce((s,t)=>s+masterLoadOnDate(t,dateStr)*awShareOf(t,person,'all'),0)*100)/100;
+  const revisionPts = Math.round(revision.reduce((s,t)=>s+revisionLoadOnDate(t,dateStr)*awShareOf(t,person,'all'),0)*100)/100;
   return {master, revision, masterPts, revisionPts, total: Math.round((masterPts+revisionPts)*100)/100, tasks};
 }
 // DEV UPDATE — Weekend / OFF Day Data Logic: which dates a task has REAL, timestamped activity on — never
@@ -12523,6 +12797,7 @@ function renderKpiProfileTabs(){
   const myPending = (kpiTabAvailable() && !kpiCanViewAll()) ? (STATE.kpiEvals||[]).filter(e=>e.person===STATE.auth.identity && e.status==='published').length
     : isLead() ? kpiMissingFor(kpiDefaultYm()).length : 0;
   const tabs = [['profile','My Profile','<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>'],['leave','Leave Calendar','<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>']];
+  if(isLead()) tabs.push(['teamov','ภาพรวมทีม','<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M15 15.5c3 0 6 1.3 6 4.5"/></svg>']);
   if(isLead()) tabs.push(['perfreport','Performance Report','<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>']);
   if(kpiTabAvailable()) tabs.push(['kpi','Team KPI','<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 17v-5M11 17V7M16 17v-8M21 17V4"/></svg>']);
   return `<div class="kpi-tabs" role="tablist">${tabs.map(([id,label,ico])=>`
@@ -13589,12 +13864,13 @@ function renderProfileSecurity(){
   if(!STATE.kpiUI.ym) STATE.kpiUI.ym = kpiDefaultYm();
   let tab = STATE.kpiUI.tab==='account' ? 'profile' : STATE.kpiUI.tab;
   if(tab==='kpi' && !kpiTabAvailable()) tab = 'profile';
-  if(tab==='perfreport' && !isLead()) tab = 'profile';
-  if(!['profile','leave','kpi','perfreport'].includes(tab)) tab = 'profile';
+  if((tab==='perfreport' || tab==='teamov') && !isLead()) tab = 'profile';
+  if(!['profile','leave','kpi','perfreport','teamov'].includes(tab)) tab = 'profile';
   STATE.kpiUI.tab = tab;
   let body = '';
   if(tab==='leave') body = renderLeave({embedded:true});
   else if(tab==='perfreport') body = renderPerformanceReportPage({embedded:true});
+  else if(tab==='teamov') body = renderTeamOverview();
   else if(tab==='kpi') body = `<div class="pf-tabhead"><div><div class="pf-tabtitle">${isLead() ? 'Team KPI — ประเมินรายเดือน' : kpiCanViewAll() ? 'Team KPI' : 'KPI ของฉัน'}</div>
       <div class="hint" style="margin:0">${isLead() ? 'ประเมิน KPI ของ Designer ทุกเดือน — แต่ละคนเห็นเฉพาะผลของตัวเองหลังเผยแพร่' : kpiCanViewAll() ? 'ดูผลประเมิน KPI ของทีม (Read-only)' : 'ผลประเมิน KPI ของคุณ — เห็นได้เฉพาะคุณและ Lead Designer'}</div></div></div>
     ${renderKpiSection()}`;
@@ -14058,6 +14334,12 @@ function renderDesignAssetsCenter(){
   return `
   <h1 class="pagetitle">Design Assets Center</h1>
   <p class="pagesub">Google Drive shortcuts for shared design assets and resources · รวม Shortcut สำหรับเข้าถึงโฟลเดอร์ Google Drive ที่ใช้ร่วมกันของทีม Design</p>
+  ${(()=>{ const c = STATE.skuRunConfig||{}; if(!c.priceFolderUrl) return '';
+    return `<a class="asset-pin" href="${escAttr(c.priceFolderUrl)}" target="_blank" rel="noopener">
+      <span class="asset-pin-ico">💲</span>
+      <span class="asset-pin-body"><b>${escAttr(c.priceFolderName||'ชีทราคาแคมเปญ')}</b>
+        <span>ราคาสินค้าทุกแคมเปญอยู่ที่นี่ — <b>ทำราคา</b>: วางชีทราคาที่ดาวน์โหลดจากระบบให้ทีม E-Commerce กรอก · <b>เอาราคา</b>: โหลดชีทที่กรอกแล้วไปนำเข้าใน Frame Tool → ราคาบนเฟรม</span></span>
+      <span class="asset-pin-go">Open Drive →</span></a>`; })()}
   ${canManage ? `<button type="button" class="btn btn-primary" id="addAssetBtn" style="margin-bottom:16px">+ Add Design Asset</button>` : ''}
   ${STATE.designAssets.length===0 ? `<div class="card placeholder" style="padding-top:22px">
       ยังไม่มี Design Asset
@@ -15100,7 +15382,7 @@ function todoIsResponsible(t, person){
   if(t.review_status==='pending_lead_approval'){
     return todoIsLeadPerson(person) || (t.suggested_designer||t.assigned_user_name)===person;
   }
-  return t.assigned_user_name===person;
+  return awWorksOn(t, person); // owner + designers helping on one of its AWs
 }
 function todoTaskGroup(t, person, today){
   if(TODO_COMPLETED_STATUSES.includes(t.review_status) || designerHandoff(t) || !todoIsResponsible(t, person)) return null;
@@ -18689,9 +18971,13 @@ function renderBackdatedTaskForm(){
              right next to the status/dates (it is required once Status = ส่งแล้วรอตรวจ / เสร็จสมบูรณ์). -->
         <div class="field" id="btWorkFolderSection" style="margin:12px 0 0">
           <label for="bt_workfolder">ลิงก์งาน <span id="btWorkFolderReq" class="bt-optional">(จำเป็นเมื่อส่งแล้ว / เสร็จสมบูรณ์)</span></label>
-          <div style="display:flex;gap:8px">
-            <input type="url" id="bt_workfolder" placeholder="วางลิงก์งาน เช่น Google Drive folder / Canva / Figma" style="flex:1;min-width:0">
-            <button type="button" class="btn btn-ghost" id="btOpenWorkFolderBtn">เปิดลิงก์</button>
+          <!-- Krissha: "ระบบแอดงานย้อนหลัง ขอแบบใส่ลิงก์ได้หลายลิงก์ เหมือนบรีฟหลัก" — same rows as 📤 ส่งมอบงาน
+               (link + optional name, "+ เพิ่มลิงก์ (อีกโฟลเดอร์)", paste several links at once). Row 1 keeps id
+               bt_workfolder so every existing check on the first link still works. -->
+          <div class="dl-rows" id="btLinkRows">${btLinkRowHTML(0, true)}</div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-sm btn-ghost dl-add" id="btLinkAdd">+ เพิ่มลิงก์ (อีกโฟลเดอร์)</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btOpenWorkFolderBtn">เปิดลิงก์แรก ↗</button>
           </div>
         </div>
 
@@ -18787,7 +19073,44 @@ function currentBackdatedPoints(){
     deliverables: document.getElementById('f_deliverables')?.value || 1,
   }) + resizePts;
 }
+function btLinkRowHTML(i, first, val, lbl){
+  return `<div class="dl-row bt-lrow">
+    <span class="dl-num">${i+1}</span>
+    <input type="url" class="deliver-input bt-lurl" ${first?'id="bt_workfolder"':''} value="${escAttr(val||'')}" placeholder="วางลิงก์งาน เช่น Google Drive folder / Canva / Figma">
+    <input type="text" class="deliver-input bt-llbl" value="${escAttr(lbl||'')}" placeholder="ชื่อ (ไม่บังคับ) เช่น Master, Resize">
+    <button type="button" class="dl-del bt-ldel" title="ลบช่องนี้" ${first?'style="visibility:hidden"':''}>✕</button>
+  </div>`;
+}
+function btLinkRenumber(){
+  const box = document.getElementById('btLinkRows'); if(!box) return;
+  const rows = [...box.querySelectorAll('.bt-lrow')];
+  rows.forEach((r,i)=>{ r.querySelector('.dl-num').textContent = i+1; const u = r.querySelector('.bt-lurl'); if(i===0) u.id = 'bt_workfolder'; else u.removeAttribute('id');
+    r.querySelector('.bt-ldel').style.visibility = rows.length>1 ? 'visible' : 'hidden'; });
+}
+function btLinkAdd(val, lbl){
+  const box = document.getElementById('btLinkRows'); if(!box) return null;
+  box.insertAdjacentHTML('beforeend', btLinkRowHTML(box.children.length, false, val, lbl));
+  btLinkRenumber(); return box.lastElementChild;
+}
+// [{url, label}] of every filled row, in order
+function btCollectLinks(){
+  return [...document.querySelectorAll('#btLinkRows .bt-lrow')].map(r=>({url:(r.querySelector('.bt-lurl')?.value||'').trim(), label:(r.querySelector('.bt-llbl')?.value||'').trim(), el:r.querySelector('.bt-lurl')})).filter(x=>x.url);
+}
+function bindBtLinkRows(){
+  const box = document.getElementById('btLinkRows'); if(!box || box.__bound) return; box.__bound = true;
+  document.getElementById('btLinkAdd')?.addEventListener('click', ()=>{ btLinkAdd('', '')?.querySelector('.bt-lurl')?.focus(); });
+  box.addEventListener('click', e=>{ const d = e.target.closest('.bt-ldel'); if(!d) return; if(box.children.length>1){ d.closest('.bt-lrow').remove(); btLinkRenumber(); } });
+  box.addEventListener('paste', e=>{
+    const inp = e.target.closest && e.target.closest('.bt-lurl'); if(!inp) return;
+    const urls = ((e.clipboardData||window.clipboardData)?.getData('text')||'').match(/https?:\/\/[^\s"'<>]+/g)||[];
+    if(urls.length<2) return;
+    e.preventDefault(); inp.value = urls[0];
+    urls.slice(1).forEach(u=>btLinkAdd(u, ''));
+    toast(`แยกเป็น ${urls.length} ลิงก์แล้ว`);
+  });
+}
 function bindBackdatedTaskForm(){
+  bindBtLinkRows();
   if(!document.getElementById('backdatedForm')) return;
   BACKDATED_DRAFT = { kv:'', prod:PRODUCTION_TYPE_DEFAULT };
   // DEV FIX — Backdated Preview = Normal Task Preview: Artwork Name / Brief / Content / Images / Reference
@@ -18968,7 +19291,8 @@ async function submitBackdatedTask(e){
   const actualWorkMs = 0; // Standard points are calculated below; no manual timer hours for historical records
   const assigneeEl = document.getElementById('bt_assignee');
   const assignedDesigner = assigneeEl?.value || (STATE.auth.user?.name || STATE.auth.identity);
-  const workFolderUrl = document.getElementById('bt_workfolder')?.value?.trim() || '';
+  const btLinks = btCollectLinks();
+  const workFolderUrl = btLinks.length ? btLinks[0].url : '';
   const reason = document.getElementById('bt_reason')?.value?.trim() || '';
   const lead = isLead();
   const overrideActive = lead && !!document.getElementById('bt_override_toggle')?.checked;
@@ -19007,6 +19331,8 @@ async function submitBackdatedTask(e){
   if(isDelivered && !workFolderUrl){ toast('กรุณาระบุ Work Folder Link เมื่อ Status = Completed'); markBtFieldInvalid('bt_workfolder'); return; }
   if(statusMeta.review_status==='pending_client_review' && !workFolderUrl){ toast('กรุณาใส่ Work Folder Link (ลิงก์งานให้ Owner พรูฟ)'); markBtFieldInvalid('bt_workfolder'); return; }
   if(statusMeta.review_status==='pending_client_review' && !isValidHttpUrl(workFolderUrl)){ toast('Work Folder Link ไม่ถูกต้อง กรุณาวางลิงก์ URL ที่ถูกต้อง'); markBtFieldInvalid('bt_workfolder'); return; }
+  { const badLink = btLinks.find(l=>!isValidHttpUrl(l.url));
+    if(badLink){ toast(`ลิงก์งานไม่ถูกต้อง: ${badLink.url.slice(0,60)}`); badLink.el?.classList.add('invalid'); try{ badLink.el?.focus(); }catch(e){} return; } }
   if(isCompleted && workFolderUrl && !isValidHttpUrl(workFolderUrl)){ toast('Work Folder Link ไม่ถูกต้อง กรุณาวางลิงก์ URL ที่ถูกต้อง'); markBtFieldInvalid('bt_workfolder'); return; }
   if(!isCompleted && !assignedDesigner){ toast('กรุณาระบุ Assigned Designer'); markBtFieldInvalid('bt_assignee'); return; }
   if(!reason){ toast('กรุณาระบุเหตุผล (บังคับกรอก)'); markBtFieldInvalid('bt_reason'); return; }
@@ -19122,10 +19448,14 @@ async function submitBackdatedTask(e){
       comment: `Calculated: ${priorityOverride.calculated} → Override: ${priorityOverride.value} — เหตุผล: ${priorityOverride.reason}`,
       by: priorityOverride.changed_by});
   }
+  // หลายลิงก์ (เหมือนบรีฟหลัก): every link is kept the same way a normal hand-in keeps them (aw_links + aw_link = first),
+  // so Task Detail / Finished Work show all of them; completedWorkFolderUrl stays the first link as before.
+  const linksClean = btLinks.map(l=>({url:l.url, label:l.label}));
+  if(isDelivered && linksClean.length){ task.aw_links = linksClean; task.aw_link = linksClean[0].url; }
   if(task.review_status==='pending_client_review'){
     // The proof link goes where a normal delivered-for-review task keeps it (aw_link), so the Artwork Link
     // Hero shows it to the Owner, and the 2-business-day Auto Complete clock starts from now.
-    recordAwLink(task, workFolderUrl); task.aw_link = workFolderUrl; task.aw_delivery_timestamp = new Date(deliveryDateTime).toISOString();
+    linksClean.forEach(l=>{ try{ recordAwLink(task, l.url); }catch(e){} }); task.aw_links = linksClean; task.aw_link = workFolderUrl; task.aw_delivery_timestamp = new Date(deliveryDateTime).toISOString();
     startApprovalWaitingTimer(task);
     notifyUsers([task.project_owner_email], 'งานรอพรูฟ', `${task.task_name} (${task.task_id}) — กรุณา Approve หรือ Request Revision`, task.task_id, {excludeActor:true, eventType:'AWAITING_APPROVAL'});
   }
@@ -23601,7 +23931,7 @@ function renderArtworkChecklistCard(t){
   if(!arr.length) return '<div class="hint">ไม่มีข้อมูล Artwork</div>';
   const perArtwork = taskWsUsesPerArtworkCanvas(t);
   const activeIdx = perArtwork ? activeTaskWsArtworkIndex(t) : -1;
-  const parts = awPartsActive(t) && (awPartsStats(t).sub || awPartsStats(t).fix || (awCanSubmit(t) && ['new','in_progress','revision'].includes(t.review_status)) || awCanReview(t));
+  const parts = awPartsActive(t) && (awPartsStats(t).sub || awPartsStats(t).fix || (awCanSubmit(t) && ['new','in_progress','revision'].includes(t.review_status)) || awCanReview(t) || awCanSetHelper(t) || awHelpersOf(t).includes(STATE.auth.identity));
   let pi = -1;
   return `${parts ? awPartsSummaryHTML(t) : ''}<div class="aw-list${parts?' aw-compact':''}" style="margin-bottom:0">
     ${arr.map((aw,i)=>{
@@ -23629,6 +23959,7 @@ function renderArtworkChecklistCard(t){
           ${px&&px.status==='revision'&&px.comment ? `<span class="awp-note">ต้องแก้: ${escAttr(px.comment)}</span>` : ''}
           ${px&&px.at ? `<span class="awp-meta">${px.status==='approved'&&px.rv_by?`ผ่านโดย ${escAttr(px.rv_by)} · `:''}ส่ง ${escAttr(fmtDateTime(px.at))}</span>` : ''}
           ${awResizeCellHTML(t, aw, i)}
+          ${awHelperCellHTML(t, aw, i, pIdx)}
           <span class="awp-acts">${awPartActionsHTML(t, pIdx)}</span></div>` : ''}
       </div>`;
     }).join('')}
@@ -25406,6 +25737,164 @@ function prCycle(ym){
     closed: today>to, upto: today<to ? today : to};
 }
 function prDefaultYm(){ return kpiYmNow(); }
+/* ===================== ภาพรวมทีม (Lead) =====================
+   Krissha: "หน้าสรุปภาพรวมทีม สำหรับ Lead ในหน้าโปรไฟล์ — ดีไซน์แต่ละคนทำงานไปกี่ชิ้น master กี่ชิ้น resize กี่ชิ้น revised
+   กี่ชิ้น งานแพลตฟอร์มไหนบ้าง ประเภทงานอะไรบ้าง ของแพลตฟอร์ม โปรดัก หรือ คอนเทน · เวลาทำงานรวมเท่าไหร่".
+   Counts work HANDED IN inside the chosen period (same "ส่งแล้ว" rule as Performance Report: designerHandoff / delivered,
+   dated by deliveredDateOf). AWs done by a helper (ผู้ช่วยทำ AW) are credited to the helper.
+   ชิ้น: Master / Revised = AW pieces by the task's Production Type · Resize/Adapt = pieces · รอบแก้ = revision rounds
+   requested in the period (pieces). ชม.: มาตรฐาน = Point hours of the work handed in (person's share) ·
+   ลงเวลาจริง = hours logged in My To-do in the period. */
+const TO_CAT_ORDER = ['E-Commerce','Content','Product','Offline Artwork'];
+function toPeriod(){
+  const ui = STATE.teamOv || (STATE.teamOv = {mode:'cycle', ym:kpiYmNow(), person:'ALL'});
+  if(ui.mode==='month'){
+    const [y,m] = ui.ym.split('-').map(Number), last = new Date(y, m, 0).getDate();
+    const from = `${ui.ym}-01`, to = `${ui.ym}-${String(last).padStart(2,'0')}`;
+    return {ui, from, to, label:kpiYmLabel(ui.ym), range:`${fmtDate(from)} – ${fmtDate(to)}`};
+  }
+  const c = prCycle(ui.ym); return {ui, from:c.from, to:c.to, label:c.label, range:c.range};
+}
+function toProdType(t){ return t.production_type || legacyProductionTypeFromKv(t.kv_status_check) || 'MASTER'; }
+// AW + Resize pieces of a task credited to `person` (helpers get their own AWs)
+function toPieces(t, person){
+  const act = Array.isArray(t.artworks) ? t.artworks.filter(a=>a.status!=='cancelled') : [];
+  const totAw = Number(t.deliverables) || act.length || 1;
+  const perAwRs = act.some(a=>Number(a.resize_count)>0);
+  const totRs = perAwRs ? act.reduce((n,a)=>n+(Number(a.resize_count)||0),0) : (Number(t.resize_quantity)||0);
+  const hasH = typeof awHasHelpers==='function' && awHasHelpers(t);
+  if(!hasH) return t.assigned_user_name===person ? {aw:totAw, rs:totRs} : {aw:0, rs:0};
+  let aw = 0, rs = 0, hAw = 0, hRs = 0;
+  act.forEach((a,i)=>{ const h = awHelperOf(t, i); if(!h) return; const r = perAwRs ? (Number(a.resize_count)||0) : 0; hAw++; hRs += r; if(h===person){ aw++; rs += r; } });
+  if(t.assigned_user_name===person) return {aw:Math.max(0, totAw-hAw), rs:Math.max(0, totRs-hRs)};
+  return {aw, rs};
+}
+function toShare(t, person){ return (typeof awShareOf==='function') ? awShareOf(t, person, 'all') : (t.assigned_user_name===person ? 1 : 0); }
+function toWorksOn(t, person){ return (typeof awWorksOn==='function') ? awWorksOn(t, person) : t.assigned_user_name===person; }
+function toStatsFor(person, P){
+  const inP = d=>{ d = String(d||'').slice(0,10); return !!d && d>=P.from && d<=P.to; };
+  const live = (STATE.tasks||[]).filter(t=>!t.deleted_at && !['rejected'].includes(t.review_status) && toWorksOn(t, person));
+  const done = live.filter(t=>(designerHandoff(t) || t.review_status==='delivered') && inP(deliveredDateOf(t)));
+  const S = {person, tasks:done, nTasks:done.length, master:0, revised:0, resize:0, revRounds:0, revPieces:0, stdH:0, loggedH:0, prodLoggedH:0,
+    byCat:{}, byPlat:{}, byType:{}, wip:0, onTime:0, late:0};
+  done.forEach(t=>{
+    const pc = toPieces(t, person), pt = toProdType(t);
+    if(pt==='MASTER') S.master += pc.aw; else S.revised += pc.aw;
+    S.resize += pc.rs;
+    S.stdH += (Number(appliedPoints(t))||0) * toShare(t, person);
+    const cat = t.task_category || 'อื่นๆ';
+    const c = S.byCat[cat] || (S.byCat[cat] = {tasks:0, aw:0, rs:0}); c.tasks++; c.aw += pc.aw; c.rs += pc.rs;
+    const plats = (Array.isArray(t.platform) ? t.platform : (t.platform ? [t.platform] : [])).filter(Boolean);
+    (plats.length ? plats : ['ไม่ระบุ']).forEach(pl=>{ const x = S.byPlat[pl] || (S.byPlat[pl] = {tasks:0, aw:0}); x.tasks++; x.aw += pc.aw; });
+    const ty = `${t.task_type||'—'}`; const y = S.byType[ty] || (S.byType[ty] = {cat, tasks:0, aw:0}); y.tasks++; y.aw += pc.aw;
+  });
+  // revision rounds requested in the period on this person's work (owner)
+  live.filter(t=>t.assigned_user_name===person).forEach(t=>taskRevisions(t).forEach(r=>{ if(inP(r.at||r.date)){ S.revRounds++; S.revPieces += Number(r.pieces)||0; } }));
+  (STATE.dailyTodos||[]).forEach(r=>{ if(r.person===person && inP(r.date)){ const h = Number(r.actualHours)||0; S.loggedH += h; if(r.source==='assigned') S.prodLoggedH += h; } });
+  S.wip = live.filter(t=>t.assigned_user_name===person && !designerHandoff(t) && !isBoardTaskTerminal(t) && t.review_status!=='pending_lead_approval').length;
+  S.stdH = Math.round(S.stdH*100)/100; S.loggedH = Math.round(S.loggedH*100)/100; S.prodLoggedH = Math.round(S.prodLoggedH*100)/100;
+  S.pieces = S.master + S.revised + S.resize;
+  return S;
+}
+function toBarRows(obj, key, total, max, colorOf){
+  const rows = Object.entries(obj).sort((a,b)=>b[1][key]-a[1][key]).slice(0, max||8);
+  if(!rows.length) return '<div class="cx-muted">—</div>';
+  const top = Math.max(1, ...rows.map(r=>r[1][key]));
+  return rows.map(([k,v])=>`<div class="to-bar"><span class="to-bar-l" title="${escAttr(k)}">${escAttr(k)}</span><span class="to-bar-t"><i style="width:${Math.max(4, v[key]/top*100)}%;${colorOf?`background:${colorOf(k)}`:''}"></i></span><b>${v[key]}</b></div>`).join('');
+}
+const TO_CAT_COLOR = {'E-Commerce':'#6366F1','Content':'#EC4899','Product':'#10B981','Offline Artwork':'#F59E0B'};
+function renderTeamOverview(){
+  const P = toPeriod(), ui = P.ui;
+  const people = Object.keys(PEOPLE_T);
+  const stats = people.map(p=>toStatsFor(p, P));
+  const T = k=>stats.reduce((n,x)=>n+(Number(x[k])||0),0);
+  const teamCat = {}, teamPlat = {};
+  stats.forEach(x=>{ Object.entries(x.byCat).forEach(([k,v])=>{ const c = teamCat[k] || (teamCat[k]={tasks:0,aw:0,rs:0}); c.tasks+=v.tasks; c.aw+=v.aw; c.rs+=v.rs; });
+    Object.entries(x.byPlat).forEach(([k,v])=>{ const c = teamPlat[k] || (teamPlat[k]={tasks:0,aw:0}); c.tasks+=v.tasks; c.aw+=v.aw; }); });
+  const plats = Object.keys(teamPlat).sort((a,b)=>teamPlat[b].aw-teamPlat[a].aw);
+  const cats = [...TO_CAT_ORDER.filter(c=>c!=='Offline Artwork' || teamCat[c]), ...Object.keys(teamCat).filter(c=>!TO_CAT_ORDER.includes(c))]; // E-Commerce / Content / Product always shown
+  const focus = ui.person!=='ALL' ? stats.find(x=>x.person===ui.person) : null;
+  const H = n=>cxFmtH(n);
+  const kpi = (lbl, val, sub, hero)=>`<div class="cx-kpi ${hero?'cx-kpi-hero':''}"><div class="cx-kpi-top">${lbl}</div><div class="cx-kpi-num">${val}</div>${sub?`<div class="cx-kpi-sub">${sub}</div>`:''}</div>`;
+  const src = focus ? [focus] : stats;
+  const S = k=>src.reduce((n,x)=>n+(Number(x[k])||0),0);
+  return `<div class="to-page">
+    <div class="pf-tabhead to-head"><div><div class="pf-tabtitle">ภาพรวมทีม</div>
+      <div class="hint" style="margin:0">งานที่ส่งแล้วในช่วงที่เลือก · นับชิ้นตาม AW (งานที่มีผู้ช่วย นับให้คนที่ทำ AW นั้นจริง)</div></div>
+      <div class="to-ctrls">
+        <div class="to-seg"><button type="button" class="${ui.mode==='cycle'?'on':''}" data-tomode="cycle" title="ตัดรอบวันที่ ${PR_CUT_DAY} — ตรงกับ Performance Report / KPI">รอบ KPI</button><button type="button" class="${ui.mode==='month'?'on':''}" data-tomode="month">เดือนปฏิทิน</button></div>
+        <div class="cx-datenav"><button type="button" class="cx-navbtn" data-tonav="-1" aria-label="ก่อนหน้า">‹</button>
+          <div class="pr-cyc"><strong>${escAttr(P.label)}</strong><span>${escAttr(P.range)}</span></div>
+          <button type="button" class="cx-navbtn" data-tonav="1" aria-label="ถัดไป">›</button></div>
+        <button type="button" class="cx-todaybtn" data-tocsv>⬇ CSV</button>
+      </div></div>
+    <div class="pr-tabs">
+      <button type="button" class="pr-tab ${!focus?'active':''}" data-toperson="ALL">ทั้งทีม</button>
+      ${stats.map(x=>`<button type="button" class="pr-tab ${focus&&focus.person===x.person?'active':''}" data-toperson="${escAttr(x.person)}"><span class="cx-av">${escAttr(x.person[0])}</span>${escAttr(x.person)}</button>`).join('')}
+    </div>
+    <div class="cx-kpis to-kpis">
+      ${kpi('งานที่ส่ง', `${S('nTasks')}<span> งาน</span>`, `${S('pieces')} ชิ้น (AW + Resize)`, true)}
+      ${kpi('Master', `${S('master')}<span> ชิ้น</span>`, 'งานใหม่')}
+      ${kpi('Revised', `${S('revised')}<span> ชิ้น</span>`, 'ปรับจากงานเก่า')}
+      ${kpi('Resize / Adapt', `${S('resize')}<span> ชิ้น</span>`, '')}
+      ${kpi('รอบแก้', `${S('revRounds')}<span> รอบ</span>`, `${S('revPieces')} ชิ้นที่ถูกขอแก้`)}
+      ${kpi('เวลาทำงานรวม', `${H(S('stdH'))}<span> ชม.</span>`, `ชม.มาตรฐานของงานที่ส่ง · ลงเวลาจริง ${H(S('loggedH'))} ชม.`)}
+    </div>
+    ${focus ? '' : `<div class="cx-card"><div class="cx-ctitle">รายคน</div>
+      <div class="pr-tablewrap"><table class="pr-table to-table">
+        <thead><tr><th>Designer</th><th>งาน</th><th>Master</th><th>Revised</th><th>Resize</th><th>รวมชิ้น</th><th>รอบแก้</th>${cats.map(c=>`<th>${escAttr(c)}</th>`).join('')}<th>ชม.มาตรฐาน</th><th>ลงเวลาจริง</th><th>กำลังทำ</th></tr></thead>
+        <tbody>${stats.map(x=>`<tr data-toperson="${escAttr(x.person)}" style="cursor:pointer">
+          <td><div class="cx-who"><span class="cx-av">${escAttr(x.person[0])}</span><div><strong>${escAttr(x.person)}</strong><div class="cx-role">${escAttr((PEOPLE[x.person]||{}).role||'')}</div></div></div></td>
+          <td><b>${x.nTasks}</b></td><td>${x.master}</td><td>${x.revised}</td><td>${x.resize}</td><td><b>${x.pieces}</b></td><td>${x.revRounds}${x.revPieces?`<div class="cx-muted">${x.revPieces} ชิ้น</div>`:''}</td>
+          ${cats.map(c=>{ const v = x.byCat[c]; return `<td>${v?`${v.tasks} งาน<div class="cx-muted">${v.aw+v.rs} ชิ้น</div>`:'<span class="cx-muted">—</span>'}</td>`; }).join('')}
+          <td><b>${H(x.stdH)}</b></td><td>${H(x.loggedH)}${x.loggedH?`<div class="cx-muted">งาน ${H(x.prodLoggedH)}</div>`:''}</td><td>${x.wip}</td>
+        </tr>`).join('')}
+        <tr class="to-total"><td>รวมทีม</td><td>${T('nTasks')}</td><td>${T('master')}</td><td>${T('revised')}</td><td>${T('resize')}</td><td>${T('pieces')}</td><td>${T('revRounds')}</td>
+          ${cats.map(c=>`<td>${teamCat[c]?`${teamCat[c].tasks} งาน<div class="cx-muted">${teamCat[c].aw+teamCat[c].rs} ชิ้น</div>`:'—'}</td>`).join('')}<td>${H(T('stdH'))}</td><td>${H(T('loggedH'))}</td><td>${T('wip')}</td></tr>
+        </tbody></table></div></div>
+      ${plats.length ? `<div class="cx-card"><div class="cx-ctitle">Platform × Designer <span class="cx-muted" style="font-weight:500">(ชิ้น AW)</span></div>
+        <div class="pr-tablewrap"><table class="pr-table to-table to-matrix"><thead><tr><th>Designer</th>${plats.map(p=>`<th>${escAttr(p)}</th>`).join('')}</tr></thead>
+        <tbody>${stats.map(x=>`<tr><td><strong>${escAttr(x.person)}</strong></td>${plats.map(p=>{ const v = x.byPlat[p]; return `<td>${v?`<b>${v.aw}</b><div class="cx-muted">${v.tasks} งาน</div>`:'<span class="cx-muted">—</span>'}</td>`; }).join('')}</tr>`).join('')}
+        <tr class="to-total"><td>รวม</td>${plats.map(p=>`<td>${teamPlat[p].aw}<div class="cx-muted">${teamPlat[p].tasks} งาน</div></td>`).join('')}</tr></tbody></table></div></div>` : ''}`}
+    <div class="to-grid">${src.map(x=>`<div class="cx-card to-card">
+        <div class="cx-who"><span class="cx-av cx-av-lg">${escAttr(x.person[0])}</span><div><strong>${escAttr(x.person)}</strong><div class="cx-role">${x.nTasks} งาน · ${x.pieces} ชิ้น · ${H(x.stdH)} ชม.</div></div></div>
+        <div class="to-split">
+          <span class="to-pill m">Master <b>${x.master}</b></span><span class="to-pill r">Revised <b>${x.revised}</b></span><span class="to-pill s">Resize <b>${x.resize}</b></span><span class="to-pill v">รอบแก้ <b>${x.revRounds}</b></span>
+        </div>
+        <div class="to-cols">
+          <div><div class="cx-eyebrow">หมวดงาน (งาน)</div>${toBarRows(x.byCat, 'tasks', x.nTasks, 6, k=>TO_CAT_COLOR[k]||'#94A3B8')}</div>
+          <div><div class="cx-eyebrow">Platform (ชิ้น AW)</div>${toBarRows(x.byPlat, 'aw', x.pieces, 8)}</div>
+        </div>
+        <div class="cx-eyebrow" style="margin-top:10px">ประเภทงาน</div>
+        <div class="to-types">${Object.entries(x.byType).sort((a,b)=>b[1].tasks-a[1].tasks).slice(0, focus?40:10).map(([k,v])=>`<span class="to-type" style="--c:${TO_CAT_COLOR[v.cat]||'#94A3B8'}" title="${escAttr(v.cat)}">${escAttr(k)} <b>${v.tasks}</b></span>`).join('') || '<span class="cx-muted">—</span>'}</div>
+        ${focus ? `<div class="cx-eyebrow" style="margin-top:12px">งานที่ส่งในช่วงนี้</div>
+          <div class="pr-tablewrap"><table class="pr-table to-table"><thead><tr><th>ส่งเมื่อ</th><th>งาน</th><th>หมวด / ประเภท</th><th>Platform</th><th>แบบงาน</th><th>AW</th><th>Resize</th><th>ชม.</th></tr></thead>
+          <tbody>${x.tasks.slice().sort((a,b)=>deliveredDateOf(a).localeCompare(deliveredDateOf(b))).map(t=>{ const pc = toPieces(t, x.person);
+            return `<tr data-opentask="${t.task_id}" style="cursor:pointer"><td class="nw">${fmtDateShort(deliveredDateOf(t))}</td><td class="tl"><b>${escAttr(taskDisplayName(t))}</b>${t.assigned_user_name!==x.person?'<div class="cx-muted">👤 ช่วยทำ</div>':''}</td>
+              <td>${escAttr(t.task_category||'—')}<div class="cx-muted">${escAttr(t.task_type||'')}</div></td><td>${escAttr((t.platform||[]).join?.(', ')||t.platform||'—')}</td>
+              <td>${escAttr(PRODUCTION_TYPE_LABEL[toProdType(t)]||'Master')}</td><td>${pc.aw}</td><td>${pc.rs}</td><td>${H((Number(appliedPoints(t))||0)*toShare(t, x.person))}</td></tr>`; }).join('') || `<tr><td colspan="8" class="cx-muted">ยังไม่มีงานที่ส่งในช่วงนี้</td></tr>`}</tbody></table></div>` : ''}
+      </div>`).join('')}</div>
+  </div>`;
+}
+function toCsv(){
+  const P = toPeriod(), people = Object.keys(PEOPLE_T), stats = people.map(p=>toStatsFor(p, P));
+  const cats = [...new Set(stats.flatMap(x=>Object.keys(x.byCat)))], plats = [...new Set(stats.flatMap(x=>Object.keys(x.byPlat)))];
+  const head = ['Designer','งาน','Master','Revised','Resize/Adapt','รวมชิ้น','รอบแก้','ชิ้นที่ถูกขอแก้', ...cats.map(c=>c+' (งาน)'), ...plats.map(p=>p+' (ชิ้น AW)'), 'ชม.มาตรฐาน','ชม.ลงเวลาจริง','กำลังทำ'];
+  const rows = stats.map(x=>[x.person, x.nTasks, x.master, x.revised, x.resize, x.pieces, x.revRounds, x.revPieces, ...cats.map(c=>(x.byCat[c]||{}).tasks||0), ...plats.map(p=>(x.byPlat[p]||{}).aw||0), x.stdH, x.loggedH, x.wip]);
+  ftDownloadCsv([[`ภาพรวมทีม ${P.label} (${P.range})`], head, ...rows], `ภาพรวมทีม_${P.from}_${P.to}.csv`);
+}
+(function bindTeamOverviewOnce(){
+  if(window.__toBound) return; window.__toBound = true;
+  document.addEventListener('click', e=>{
+    if(!e.target.closest) return;
+    const ui = STATE.teamOv || (STATE.teamOv = {mode:'cycle', ym:kpiYmNow(), person:'ALL'});
+    const nav = e.target.closest('[data-tonav]'); if(nav){ ui.ym = kpiAddMonth(ui.ym, Number(nav.dataset.tonav)); render(); return; }
+    const md = e.target.closest('[data-tomode]'); if(md){ ui.mode = md.dataset.tomode; render(); return; }
+    if(e.target.closest('[data-tocsv]')){ toCsv(); return; }
+    const pp = e.target.closest('[data-toperson]'); if(pp && pp.closest('.to-page')){ ui.person = pp.dataset.toperson; render(); window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+})();
+
 // Lead waiver on a late record: r.waiver = {type:'link'|'full', note, by, at}.
 //   link → not late for ข้อ 1, counted as "แนบลิงก์ช้า" under ข้อ 5 · full → excused entirely (e.g. system issue).
 // The original record is never deleted, so the history and audit trail stay intact.
@@ -25634,7 +26123,10 @@ function prStats(person, c){
   const filed = closed.filter(t=>t.completedWorkFolderUrl || t.aw_link).length; // files are overwritten in place → the hand-off link is the archive
   const filedOk = Math.max(0, filed - linkLate.length);
   const filedPct = closed.length ? Math.round(filedOk/closed.length*1000)/10 : null;
-  const pieces = done.reduce((s,t)=>s+(Number(t.deliverables)||0)+(Number(t.resize_quantity)||0),0);
+  // ผู้ช่วยทำ AW: the owner keeps only the AWs they did; AWs done as a helper on someone else's task count here.
+  const helped = (STATE.tasks||[]).filter(t=>t.assigned_user_name!==person && !['rejected'].includes(t.review_status)
+    && awHelpersOf(t).includes(person) && designerHandoff(t) && prIn(deliveredDateOf(t), c));
+  const pieces = done.reduce((s,t)=>s+awPiecesOf(t, person),0) + helped.reduce((s,t)=>s+awPiecesOf(t, person),0);
   // Same basis as Monthly Overview: every day of the cycle counts its real hours (weekends/holidays included —
   // work done on them is real work), Brief + Internal Task, against full-day capacity. So for the same date range
   // the two pages always show the same number.
@@ -25665,7 +26157,7 @@ function prStats(person, c){
   let pts = 0, max = 0;
   cat.criteria.forEach(k=>{ if(s[k.id]!=null){ pts += s[k.id]/10*k.weight; max += k.weight; } });
   return {person, c, p2, mine, assigned, done, subs, late, lateCounted, linkLate, filedOk, closedCount: closed.length, onTimePct, revs, avgRounds, firstPass, dataErr, dataErrRate,
-    completion, filed, filedPct, pieces, perf, capUsed, leaves, leaveDays, daily,
+    completion, filed, filedPct, pieces, helped, perf, capUsed, leaves, leaveDays, daily,
     byCat: count(done, t=>t.task_type||t.task_category), byPri: count(done, t=>t.priority),
     scores: s, perfPts: Math.round(pts*10)/10, perfMax: cat.weight, perfCoverage: max, weights: cat.criteria};
 }
@@ -25742,7 +26234,7 @@ function renderPerformanceReportPage(opts){
       <tbody>${stats.map(x=>{ const sc = (id,v)=>`<div class="pr-cellv">${v}</div><span class="pr-sc t-${prScoreTier(x.scores[id])}">${x.scores[id]??'—'}</span>`;
         return `<tr data-prperson="${x.person}">
         <td><div class="cx-who"><span class="cx-av">${x.person[0]}</span><div><strong>${x.person}</strong><div class="cx-role">${PEOPLE[x.person].role}</div></div></div></td>
-        <td><b>${x.done.length}</b><div class="cx-muted">${x.pieces} AW</div></td>
+        <td><b>${x.done.length}</b><div class="cx-muted">${x.pieces} AW${x.helped.length?` · ช่วย ${x.helped.length} งาน`:''}</div></td>
         <td>${sc('perf_1', x.onTimePct==null?'—':x.onTimePct+'%')}</td>
         <td>${sc('perf_2', x.p2.lead==null?'<span class="pr-waitsm">รอ Lead</span>':`Lead ${x.p2.lead}`)}</td>
         <td><div class="pr-cellv">${x.firstPass==null?'—':x.firstPass+'%'}</div></td>
@@ -25813,14 +26305,14 @@ function prTaskStatus(t){
 }
 function renderPrTaskList(c, people){
   const ui = STATE.perfReport.list || (STATE.perfReport.list = {designer:'ALL', status:'ALL', q:''});
-  const rows = (STATE.tasks||[]).filter(t=>people.includes(t.assigned_user_name) && !['rejected'].includes(t.review_status)
+  const rows = (STATE.tasks||[]).filter(t=>people.some(p=>awWorksOn(t,p)) && !['rejected'].includes(t.review_status)
       && (prIn(prDueDate(t), c) || (designerHandoff(t) && prIn(deliveredDateOf(t), c))))
     .map(t=>({t, st:prTaskStatus(t)}))
     .sort((a,b)=>(a.t.prefer_delivery_date||'').localeCompare(b.t.prefer_delivery_date||''));
   const counts = {}; rows.forEach(r=>{ counts[r.st.key] = (counts[r.st.key]||0)+1; });
   const labels = {ontime:'ตรงเวลา', moved:'ทันกำหนด (ถูกเลื่อน)', late:'ส่งช้า', wip:'กำลังทำ', paused:'พักงาน', overdue:'เลยกำหนด', new:'ยังไม่เริ่ม'};
   const q = (ui.q||'').trim().toLowerCase();
-  const shown = rows.filter(({t,st})=>(ui.designer==='ALL'||t.assigned_user_name===ui.designer) && (ui.status==='ALL'||st.key===ui.status)
+  const shown = rows.filter(({t,st})=>(ui.designer==='ALL'||awWorksOn(t,ui.designer)) && (ui.status==='ALL'||st.key===ui.status)
     && (!q || [taskDisplayName(t), t.project_name, t.task_type, ...(t.platform||[])].join(' ').toLowerCase().includes(q)));
   const opt = (v,cur,l)=>`<option value="${escAttr(v)}" ${v===cur?'selected':''}>${escAttr(l)}</option>`;
   return `<div class="cx-card pr-list">
@@ -25842,9 +26334,12 @@ function renderPrTaskList(c, people){
           const to = ex?.original_date && ex.original_date!==t.prefer_delivery_date ? t.prefer_delivery_date : st.moved;
           return from ? `<span class="pr-old">${fmtDateShort(from)}</span> → <b>${fmtDateShort(to)}</b>` : fmtDateShort(t.prefer_delivery_date); })()}</td>
         <td class="tl"><b>${escAttr(taskDisplayName(t))}</b><div class="cx-muted">${escAttr(t.task_type||t.task_category||'')}</div></td>
-        ${people.length>1?`<td>${escAttr(t.assigned_user_name||'—')}</td>`:''}
+        ${people.length>1?`<td>${escAttr(t.assigned_user_name||'—')}${awHelpersOf(t).length?`<div class="cx-muted">👤 ช่วย: ${escAttr(awHelpersOf(t).join(', '))}</div>`:''}</td>`:''}
         <td class="nw">${designerHandoff(t) ? fmtDateShort(deliveredDateOf(t)) : '—'}</td>
-        <td>${cxFmtH(appliedPoints(t))}</td>
+        <td>${(()=>{ const who = people.length===1 ? people[0] : (ui.designer!=='ALL' ? ui.designer : null);
+          if(!who || !awHasHelpers(t)) return cxFmtH(appliedPoints(t));
+          const mine = Math.round(appliedPoints(t)*awShareOf(t, who, 'all')*100)/100;
+          return `${cxFmtH(mine)}<div class="cx-muted">${t.assigned_user_name===who?'ส่วนของตัวเอง':'ส่วนที่ช่วย'} / ${cxFmtH(appliedPoints(t))}</div>`; })()}</td>
         <td>${taskRevisions(t).length}</td>
         <td><span class="cx-chip ${st.cls}">${st.label}</span></td>
         <td>${escAttr(t.project_name||'—')}</td>
@@ -25860,6 +26355,7 @@ function renderPrDesigner(x){
     <div class="pr-hero-stats">
       <div><b>${x.done.length}</b><span>งานส่ง</span></div>
       <div><b>${x.pieces}</b><span>Artwork</span></div>
+      ${x.helped.length ? `<div><b>${x.helped.length}</b><span>งานที่ช่วยทำ</span></div>` : ''}
       <div><b>${cxFmtH(x.perf.output)}</b><span>ชม. งาน (${x.capUsed}%)</span></div>
       <div><b>${x.revs.length}</b><span>รอบแก้</span></div>
       <div><b>${x.leaveDays}</b><span>วันลา</span></div>
@@ -34930,6 +35426,7 @@ function ftCsvBuild(){
     if(!img || !frame) return;
     items.push({
       id: 'ftcsv_'+i+'_'+Math.random().toString(36).slice(2,7),
+      sku: row.model,
       name: img.name,
       previewUrl: img.url,
       frameName: frame.name,
@@ -35158,7 +35655,7 @@ function ftComputeProductBounds(w, h, opts, item){
 
 // Shared compositing routine — used identically for the live on-screen preview canvas AND the
 // offscreen export canvas, so what the user sees is exactly what gets exported (no drift).
-function ftDrawComposite(ctx, w, h, opts){
+function ftDrawCompositeBase(ctx, w, h, opts){
   const mode = opts.mode;
   ctx.clearRect(0,0,w,h);
 
@@ -35272,6 +35769,515 @@ function ftDrawComposite(ctx, w, h, opts){
   }
 }
 
+
+/* ============ ราคาบนเฟรม (Krissha: "อยากจะเพิ่มราคา และราคาปกติลงในเฟรมด้วย · ทำ 2 แบบ แบบมีราคาปกติ และไม่มี ·
+   จะรันแค่เลขราคา อยากให้ปรับตำแหน่งได้เหมือนตัว SKU") ============
+   The frame artwork already carries the labels ("ลดเหลือเพียง" / "ราคาปกติ") — the system only types the NUMBERS.
+   STATE.ftPrice = {mode:'off'|'sale'|'both', list:{normKey:{sale,regular}}, strike, layouts:{frameId:{sale:{…}, both:{…}}}}
+   Positions are in Frame Canvas px (2000×2000), saved per Frame AND per แบบ (มี/ไม่มีราคาปกติ), shared by every
+   Designer (persisted with saveKey like Frame Settings). Every preview/export path goes through ftDrawComposite,
+   so Live Preview, Export, Preview Sample, Run All and Retry Failed all print the same numbers. */
+function ftPriceState(){
+  if(!STATE.ftPrice || typeof STATE.ftPrice!=='object') STATE.ftPrice = {};
+  const p = STATE.ftPrice;
+  if(!['off','sale','both'].includes(p.mode)) p.mode = 'off';
+  if(!p.list || typeof p.list!=='object') p.list = {};
+  if(!p.layouts || typeof p.layouts!=='object') p.layouts = {};
+  return p;
+}
+let __ftPriceSaveT = null;
+function saveFtPrice(){ clearTimeout(__ftPriceSaveT); __ftPriceSaveT = setTimeout(()=>{ saveKey('wt_ft_price', ftPriceState()); }, 400); }
+function ftPriceDefaultLayout(kind){
+  // Seeded from the PAYDAY frame: big red box bottom-right (ลดเหลือเพียง) + small bar below it (ราคาปกติ).
+  if(kind==='sale') return {sale:{x:1656, y:1690, size:270, maxW:640, color:'#FFFFFF', align:'center', weight:800}};
+  return {sale:{x:1656, y:1660, size:250, maxW:640, color:'#FFFFFF', align:'center', weight:800},
+          regular:{x:1800, y:1885, size:80, maxW:300, color:'#FFFFFF', align:'center', weight:600}};
+}
+function ftPriceLayoutFor(frameId, kind){
+  const P = ftPriceState(), k = kind==='sale' ? 'sale' : 'both';
+  const byFrame = P.layouts[frameId] || (P.layouts[frameId] = {});
+  if(!byFrame[k]) byFrame[k] = ftPriceDefaultLayout(k);
+  return byFrame[k];
+}
+function ftPriceKeysOf(item){
+  if(!item) return [];
+  return [item.sku, item.name, item.id].filter(Boolean).map(v=>ftNorm(String(v)));
+}
+function ftPriceEditKey(item){ return item ? ftNorm(String(item.sku || item.name || item.id || '')) : ''; }
+// ===== ราคาแยกตาม Platform (Krissha: "สร้างชีทให้หน่อย และสร้างปุ่มนำเข้า CSV ราคา แบบเป็นชุดในระบบ") =====
+// STATE.ftPrice.byPlatform[platformId] = {prices:{productId:{sale,regular}}, meta:{at,by,file,count,mode}}
+// Prices are keyed by the SKU Manager product id, so a sheet the system generated always matches back 100%;
+// a free-form CSV is matched by SKU หลัก → Alias → ชื่อไฟล์รูปของ Platform นั้น.
+function ftPricePlat(platformId){
+  const P = ftPriceState(); if(!P.byPlatform || typeof P.byPlatform!=='object') P.byPlatform = {};
+  if(!platformId) return null;
+  const b = P.byPlatform[platformId] || (P.byPlatform[platformId] = {prices:{}, meta:null});
+  if(!b.prices) b.prices = {};
+  return b;
+}
+function ftPricePlatformFor(mode, st){
+  if(mode==='platform') return (st && st.platformId) || '';
+  try{ return ftPaPlatformId() || ''; }catch(e){ return ''; }
+}
+function ftPriceSkuKey(v){ return String(v||'').trim().toLowerCase().replace(/\.[a-z0-9]{2,5}$/,'').replace(/[\s_\-\.\/]+/g,''); }
+function ftPriceProductIndex(platformId){
+  const platform = platformId ? skuFindPlatform(platformId) : null, idx = new Map();
+  (STATE.skuMaster||[]).forEach(pr=>{
+    if(!pr || pr.status==='ARCHIVED') return;
+    const keys = [pr.primarySku, ...(pr.aliases||[])];
+    if(platform){ const fn = skuPlatformImageFilename(pr, platform); if(fn) keys.push(fn); }
+    // a key shared by 2+ products (e.g. Alias WTTVSM32HDR210000 on both A and B) is ambiguous → never auto-matched
+    [...new Set(keys.map(ftPriceSkuKey).filter(Boolean))].forEach(kk=>{ idx.set(kk, idx.has(kk) && idx.get(kk)!==pr.id ? '__AMBIG__' : pr.id); });
+  });
+  return idx;
+}
+function ftPriceProductIdFor(item, platformId){
+  if(!item) return '';
+  if(item.productId && skuFindProduct(item.productId)) return item.productId;
+  if(item.id && skuFindProduct(item.id)) return item.id;
+  const idx = ftPriceProductIndex(platformId);
+  for(const v of [item.sku, item.name]){ const id = idx.get(ftPriceSkuKey(v)); if(id && id!=='__AMBIG__') return id; }
+  return '';
+}
+function ftPriceFor(item, platformId){
+  if(platformId){
+    const b = ftPricePlat(platformId), pid = ftPriceProductIdFor(item, platformId);
+    if(pid && b.prices[pid] && b.prices[pid].sale!=null) return b.prices[pid];
+  }
+  const L = ftPriceState().list;
+  for(const k of ftPriceKeysOf(item)){ if(L[k]) return L[k]; }
+  return null;
+}
+function ftPriceNum(v){
+  const n = Number(String(v==null?'':v).replace(/[^\d.]/g,''));
+  return isFinite(n) && n>0 ? n : null;
+}
+function ftPriceFmt(n){ return n==null ? '' : Number(n).toLocaleString('en-US', {maximumFractionDigits:2}); }
+// "SKU <tab or comma> ราคาลด <tab or comma> ราคาปกติ" — pasted from Google Sheet / Excel / CSV. Header rows skipped.
+function ftPriceParse(text){
+  const out = {}; let rows = 0, bad = [];
+  String(text||'').split(/\r?\n/).forEach(line=>{
+    const raw = line.trim(); if(!raw) return;
+    const m = raw.match(/^([^\t,;]+)[\t,;]+(.*)$/); if(!m) return;
+    const sku = m[1].trim(), rest = m[2];
+    const nums = (rest.match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g)||[]).map(x=>ftPriceNum(x)).filter(x=>x!=null);
+    if(!nums.length){ return; } // header / blank price
+    const sale = nums[0], regular = nums.length>1 ? nums[1] : null;
+    if(regular!=null && regular<=sale) bad.push(sku);
+    out[ftNorm(sku)] = {sku, sale, regular};
+    rows++;
+  });
+  return {out, rows, bad};
+}
+function ftPriceCsvRows(text){
+  text = String(text||'').replace(/^﻿/,'');
+  const first = text.split(/\r?\n/)[0]||'';
+  const delim = first.includes('\t') ? '\t' : (first.split(';').length>first.split(',').length ? ';' : ',');
+  const rows = []; let row = [], cell = '', q = false;
+  for(let i=0;i<text.length;i++){
+    const c = text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else q = false; } else cell += c; continue; }
+    if(c==='"'){ q = true; continue; }
+    if(c===delim){ row.push(cell); cell=''; continue; }
+    if(c==='\n' || c==='\r'){ if(c==='\r' && text[i+1]==='\n') i++; row.push(cell); rows.push(row); row=[]; cell=''; continue; }
+    cell += c;
+  }
+  if(cell!=='' || row.length){ row.push(cell); rows.push(row); }
+  return rows.map(r=>r.map(x=>String(x).trim())).filter(r=>r.some(x=>x!==''));
+}
+function ftPriceCsvCell(v){ const s = String(v==null?'':v); return /[",\n\r]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; }
+// 📄 ดาวน์โหลดชีทราคา — the SKUs selected for this Platform in Platform Product List (all active SKUs if none
+// selected yet), with the prices already in the system pre-filled. UTF-8 BOM so Thai opens correctly in Excel;
+// opens as-is in Google Sheets (File → Import).
+function ftPriceDownloadSheet(platformId){
+  const platform = skuFindPlatform(platformId); if(!platform) return toast('เลือก Platform ก่อน');
+  const ui = STATE.platProdUI && STATE.platProdUI.pending ? STATE.platProdUI : null;
+  const isSel = pr=>ui ? pplSelOf(platformId, ui, pr) : isSkuSelectedForPlatform(platformId, pr.id); // incl. ticks not saved yet
+  let list = (STATE.skuMaster||[]).filter(pr=>pr.status!=='ARCHIVED' && isSel(pr));
+  const all = !list.length;
+  if(all) list = (STATE.skuMaster||[]).filter(pr=>pr.status!=='ARCHIVED');
+  list.sort((a,b)=>String(a.primarySku||'').localeCompare(String(b.primarySku||'')));
+  const b = ftPricePlat(platformId);
+  const head = ['รหัสระบบ (ห้ามแก้)','SKU','Alias',`ชื่อไฟล์รูป (${platform.name})`,'Warranty','ราคาลด','ราคาปกติ'];
+  const lines = [head].concat(list.map(pr=>{ const x = b.prices[pr.id]||{};
+    return [pr.id, pr.primarySku||'', (pr.aliases||[]).join(' | '), skuPlatformImageFilename(pr, platform), pr.warranty||'', x.sale!=null?x.sale:'', x.regular!=null?x.regular:'']; }));
+  const csv = '﻿' + lines.map(r=>r.map(ftPriceCsvCell).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = `ชีทราคา_${platform.name}_${todayISO()}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  toast(`ดาวน์โหลดชีทราคา ${platform.name} · ${list.length} SKU${all?' (ยังไม่ได้เลือก SKU ใน Platform Product List — ใส่ทุก SKU ให้ก่อน)':''}`);
+}
+function ftDownloadCsv(lines, name){
+  const csv = '\uFEFF' + lines.map(r=>r.map(ftPriceCsvCell).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url), 4000);
+}
+// 📋 รายการ SKU ทุก Platform — one up-to-date file after SKUs change: every active SKU, and per Platform whether
+// it's used, its image filename and current prices. The "<Platform> ราคาลด / ราคาปกติ" columns can be filled and
+// imported back per Platform with ⬆ นำเข้า CSV ราคา (the importer reads the chosen Platform's own columns).
+function ftSkuListDownload(){
+  const plats = activeSkuPlatforms()||[];
+  const ui = STATE.platProdUI && STATE.platProdUI.pending ? STATE.platProdUI : null;
+  const list = (STATE.skuMaster||[]).filter(pr=>pr.status!=='ARCHIVED').sort((a,b)=>String(a.primarySku||'').localeCompare(String(b.primarySku||'')));
+  const head = ['รหัสระบบ (ห้ามแก้)','SKU','Alias','Warranty'];
+  plats.forEach(pl=>head.push(`${pl.name} ใช้`, `${pl.name} ชื่อไฟล์รูป`, `${pl.name} ราคาลด`, `${pl.name} ราคาปกติ`));
+  const rows = list.map(pr=>{
+    const r = [pr.id, pr.primarySku||'', (pr.aliases||[]).join(' | '), pr.warranty||''];
+    plats.forEach(pl=>{ const on = ui ? pplSelOf(pl.id, ui, pr) : isSkuSelectedForPlatform(pl.id, pr.id); const x = ftPricePlat(pl.id).prices[pr.id]||{};
+      r.push(on?'✓':'', skuPlatformImageFilename(pr, pl), x.sale!=null?x.sale:'', x.regular!=null?x.regular:''); });
+    return r;
+  });
+  ftDownloadCsv([head].concat(rows), `รายการSKU_ทุกPlatform_${todayISO()}.csv`);
+  toast(`ดาวน์โหลดรายการ SKU ${list.length} รายการ · ${plats.length} Platform`);
+}
+// Reads a price CSV/TSV → preview result (nothing saved yet).
+function ftPriceAnalyze(text, platformId){
+  const rows = ftPriceCsvRows(text); if(!rows.length) return {error:'ไฟล์ว่าง'};
+  const h = rows[0].map(x=>x.toLowerCase());
+  const find = re=>h.findIndex(x=>re.test(x));
+  const pn = String((skuFindPlatform(platformId)||{}).name||'').trim().toLowerCase();
+  const pSale = pn ? h.findIndex(x=>x===pn+' ราคาลด') : -1, pReg = pn ? h.findIndex(x=>x===pn+' ราคาปกติ') : -1;
+  const multi = h.some(x=>/ ราคาลด$/.test(x) && x!=='ราคาลด');
+  if(multi && pSale<0) return {error:`ไฟล์นี้มีราคาหลาย Platform แต่ไม่มีคอลัมน์ “${(skuFindPlatform(platformId)||{}).name||''} ราคาลด” — เลือก Platform ให้ตรง`};
+  let cId = find(/รหัสระบบ|product\s*id|productid/), cSale = pSale>=0 ? pSale : find(/ราคาลด|ราคาขาย|ราคาโปร|sale|promo|discount/),
+      cReg = pSale>=0 ? pReg : find(/ราคาปกติ|ราคาเต็ม|regular|original|normal|full/), cSku = h.findIndex((x,i)=>/sku|รุ่น|model/.test(x) && !/alias/.test(x) && i!==cId);
+  let start = 1;
+  if(cSale<0 && cSku<0 && cId<0){ cSku = 0; cSale = 1; cReg = rows[0].length>2 ? 2 : -1; start = 0; } // no header → SKU, ราคาลด, ราคาปกติ
+  if(cSale<0) return {error:'ไม่พบคอลัมน์ "ราคาลด" — ใช้ชีทที่ดาวน์โหลดจากระบบ หรือตั้งหัวคอลัมน์ SKU / ราคาลด / ราคาปกติ'};
+  const idx = ftPriceProductIndex(platformId), seen = new Map(), out = {ok:[], empty:[], notfound:[], bad:[], warn:[], dup:[]};
+  for(let i=start;i<rows.length;i++){
+    const r = rows[i], line = i+1;
+    const rawId = cId>=0 ? r[cId] : '', rawSku = cSku>=0 ? r[cSku] : '', rawSale = r[cSale]||'', rawReg = cReg>=0 ? (r[cReg]||'') : '';
+    let pid = rawId && skuFindProduct(rawId) ? rawId : '';
+    let ambig = false;
+    if(!pid && rawSku){ pid = idx.get(ftPriceSkuKey(rawSku)) || ''; if(pid==='__AMBIG__'){ pid = ''; ambig = true; } }
+    const sale = ftPriceNum(rawSale), regular = ftPriceNum(rawReg);
+    const label = rawSku || (pid ? (skuFindProduct(pid)||{}).primarySku : rawId) || `แถว ${line}`;
+    if(!rawSale && !rawReg){ if(pid) out.empty.push({line, pid, label}); continue; }
+    if((rawSale && sale==null) || (rawReg && regular==null) || (sale==null && regular!=null)){ out.bad.push({line, label, why:`อ่านราคาไม่ได้ (${rawSale||'—'} / ${rawReg||'—'})`}); continue; }
+    if(!pid){ out.notfound.push({line, label, sale, regular, ambig}); continue; }
+    if(seen.has(pid)) out.dup.push({line, label, first:seen.get(pid)});
+    seen.set(pid, line);
+    const rec = {line, pid, label, sale, regular};
+    if(regular!=null && regular<=sale) out.warn.push(rec);
+    out.ok = out.ok.filter(x=>x.pid!==pid); out.ok.push(rec);
+  }
+  const sel = new Set(skuPlatformProductsFor(platformId).map(pp=>pp.productId));
+  out.noPrice = [...sel].filter(id=>!out.ok.some(x=>x.pid===id)).map(id=>(skuFindProduct(id)||{}).primarySku||id);
+  return out;
+}
+function ftPriceApplyImport(platformId, res, replaceAll, fileName){
+  const b = ftPricePlat(platformId);
+  const prev = JSON.stringify(b.prices);
+  if(replaceAll) b.prices = {};
+  res.ok.forEach(x=>{ b.prices[x.pid] = {sale:x.sale, regular:x.regular}; });
+  const by = STATE.auth.user?.name || STATE.auth.identity || 'system';
+  b.meta = {at:nowIso(), by, file:fileName||'วางข้อมูล', count:res.ok.length, mode:replaceAll?'replace':'update'};
+  const P = ftPriceState(); P.history = (P.history||[]).concat([{platformId, at:b.meta.at, by, file:b.meta.file, count:res.ok.length, mode:b.meta.mode, before:prev.length>20000?null:prev}]).slice(-30);
+  saveFtPrice();
+}
+// ⬆ นำเข้า CSV ราคา — one modal shared by Frame Tool and Platform Product List: choose file (or paste) →
+// preview (matched / empty / not found / invalid / regular ≤ sale / duplicates / SKUs still without price) → confirm.
+function openFtPriceImport(platformId, onDone){
+  const platforms = activeSkuPlatforms()||[];
+  if(!platforms.length) return toast('ยังไม่มี Platform — เพิ่มใน SKU Manager ก่อน');
+  if(!platforms.some(x=>x.id===platformId)) platformId = platforms[0].id;
+  document.getElementById('ftPimModal')?.remove();
+  const m = document.createElement('div'); m.id = 'ftPimModal'; m.className = 'ftpim-overlay';
+  const S = {platformId, text:'', file:'', res:null, replace:true};
+  const chip = (n, l, cls)=>`<span class="ftpim-chip ${cls}"><b>${n}</b> ${l}</span>`;
+  const rowsOf = (arr, f)=>arr.slice(0,40).map(f).join('') + (arr.length>40?`<div class="ftpim-more">…อีก ${arr.length-40} แถว</div>`:'');
+  const draw = ()=>{
+    const pl = skuFindPlatform(S.platformId), b = ftPricePlat(S.platformId), r = S.res;
+    m.innerHTML = `<div class="ftpim-box" role="dialog" aria-label="นำเข้าราคา">
+      <div class="ftpim-head"><div><div class="ftpim-title">⬆ นำเข้าราคา (CSV)</div>
+        <div class="ftpim-sub">ใช้ชีทที่ดาวน์โหลดจากระบบดีที่สุด — จับคู่ด้วยรหัสระบบ ตรง 100%</div></div>
+        <button type="button" class="ftpim-x" data-pim="close" aria-label="ปิด">✕</button></div>
+      <div class="ftpim-body">
+        <div class="ftpim-row">
+          <label class="ftpim-lbl">Platform<select class="ftp-select" data-pim="plat">${platforms.map(x=>`<option value="${x.id}" ${x.id===S.platformId?'selected':''}>${escAttr(x.name)}</option>`).join('')}</select></label>
+          <div class="ftpim-meta">${b.meta ? `นำเข้าล่าสุด ${escAttr(fmtDateTime(b.meta.at))} · ${escAttr(b.meta.by)} · ${b.meta.count} SKU` : 'ยังไม่เคยนำเข้าราคาของ Platform นี้'}<br>
+            <button type="button" class="ftpim-link" data-pim="sheet">📄 ดาวน์โหลดชีทราคา ${escAttr(pl?pl.name:'')}</button></div>
+        </div>
+        <label class="ftpim-drop"><input type="file" accept=".csv,.tsv,.txt,text/csv" data-pim="file" hidden>
+          <span>📎 ${S.file ? escAttr(S.file) + ' · เลือกไฟล์ใหม่' : 'เลือกไฟล์ CSV ราคา'}</span></label>
+        <details ${S.text && !S.file ? 'open' : ''}><summary class="ftpim-sum">หรือ วางข้อมูลจาก Google Sheet</summary>
+          <textarea class="ft-input ftpr-paste" rows="4" data-pim="paste" placeholder="ก๊อปทั้งชีท (รวมหัวคอลัมน์) มาวาง">${S.file?'':escAttr(S.text)}</textarea>
+          <button type="button" class="ft-btn ft-btn-secondary" data-pim="check" style="margin-top:6px">ตรวจข้อมูล</button></details>
+        ${r && r.error ? `<div class="ftpim-err">${escAttr(r.error)}</div>` : ''}
+        ${r && !r.error ? `<div class="ftpim-chips">
+            ${chip(r.ok.length,'SKU มีราคา','ok')}${chip(r.empty.length,'แถวเว้นว่าง','mute')}
+            ${r.notfound.length?chip(r.notfound.length,'หา SKU ไม่เจอ','bad'):''}${r.bad.length?chip(r.bad.length,'ราคาอ่านไม่ได้','bad'):''}
+            ${r.warn.length?chip(r.warn.length,'ราคาปกติ ≤ ราคาลด','warn'):''}${r.dup.length?chip(r.dup.length,'SKU ซ้ำ (ใช้แถวล่าสุด)','warn'):''}
+            ${r.noPrice.length?chip(r.noPrice.length,'SKU ใน Platform ยังไม่มีราคา','mute'):''}</div>
+          ${r.notfound.length ? `<div class="ftpim-sec"><b>หา SKU ไม่เจอ</b> — ไม่ถูกนำเข้า (เพิ่ม SKU/Alias ใน SKU Manager แล้วนำเข้าใหม่)${rowsOf(r.notfound, x=>`<div class="ftpim-r">แถว ${x.line} · <code>${escAttr(x.label)}</code> · ${ftPriceFmt(x.sale)}${x.regular!=null?' / '+ftPriceFmt(x.regular):''}${x.ambig?' · <b style="color:#B45309">ชื่อนี้ตรงกับหลายสินค้า — ใช้ SKU หลัก หรือรหัสระบบแทน</b>':''}</div>`)}</div>` : ''}
+          ${r.bad.length ? `<div class="ftpim-sec"><b>ราคาอ่านไม่ได้</b> — ไม่ถูกนำเข้า${rowsOf(r.bad, x=>`<div class="ftpim-r">แถว ${x.line} · <code>${escAttr(x.label)}</code> · ${escAttr(x.why)}</div>`)}</div>` : ''}
+          ${r.warn.length ? `<div class="ftpim-sec warn"><b>ราคาปกติไม่มากกว่าราคาลด</b> — นำเข้าได้ แต่ควรเช็ก${rowsOf(r.warn, x=>`<div class="ftpim-r">แถว ${x.line} · <code>${escAttr(x.label)}</code> · ลด ${ftPriceFmt(x.sale)} / ปกติ ${ftPriceFmt(x.regular)}</div>`)}</div>` : ''}
+          ${r.dup.length ? `<div class="ftpim-sec warn"><b>SKU ซ้ำ</b>${rowsOf(r.dup, x=>`<div class="ftpim-r">แถว ${x.line} ซ้ำกับแถว ${x.first} · <code>${escAttr(x.label)}</code></div>`)}</div>` : ''}
+          <div class="ftpim-opts">
+            <label><input type="radio" name="ftpimmode" data-pim="mode" value="replace" ${S.replace?'checked':''}> <b>แทนที่ราคาทั้งชุด</b> — SKU ที่ไม่มีราคาในไฟล์ = ไม่มีราคา (เหมาะกับเริ่มแคมเปญใหม่)</label>
+            <label><input type="radio" name="ftpimmode" data-pim="mode" value="update" ${S.replace?'':'checked'}> <b>อัปเดตเฉพาะแถวที่มีราคา</b> — ราคาเดิมของ SKU อื่นยังอยู่</label>
+          </div>` : ''}
+      </div>
+      <div class="ftpim-foot">
+        <button type="button" class="ft-btn ft-btn-secondary" data-pim="close">ยกเลิก</button>
+        <button type="button" class="ft-btn ftpim-go" data-pim="save" ${r && !r.error && r.ok.length ? '' : 'disabled'}>บันทึกราคา ${r && !r.error ? r.ok.length+' SKU' : ''}</button>
+      </div></div>`;
+  };
+  const analyze = ()=>{ S.res = S.text ? ftPriceAnalyze(S.text, S.platformId) : null; draw(); };
+  m.addEventListener('click', e=>{
+    if(e.target===m) return m.remove();
+    const a = e.target.closest('[data-pim]'); if(!a) return;
+    const k = a.dataset.pim;
+    if(k==='close') m.remove();
+    else if(k==='sheet') ftPriceDownloadSheet(S.platformId);
+    else if(k==='check'){ S.text = m.querySelector('[data-pim="paste"]').value; S.file = ''; analyze(); }
+    else if(k==='save'){
+      if(!S.res || S.res.error || !S.res.ok.length) return;
+      const pl = skuFindPlatform(S.platformId);
+      if(S.replace && !confirm(`แทนที่ราคาทั้งชุดของ ${pl?pl.name:''} ด้วย ${S.res.ok.length} SKU จากไฟล์นี้?`)) return;
+      ftPriceApplyImport(S.platformId, S.res, S.replace, S.file);
+      toast(`💲 บันทึกราคา ${pl?pl.name:''} แล้ว · ${S.res.ok.length} SKU`);
+      m.remove(); if(typeof onDone==='function') onDone(S.platformId);
+    }
+  });
+  m.addEventListener('change', e=>{
+    const a = e.target.closest('[data-pim]'); if(!a) return;
+    if(a.dataset.pim==='plat'){ S.platformId = a.value; if(S.text) analyze(); else draw(); }
+    else if(a.dataset.pim==='mode'){ S.replace = a.value==='replace'; draw(); }
+    else if(a.dataset.pim==='file'){
+      const f = a.files && a.files[0]; if(!f) return;
+      const rd = new FileReader();
+      rd.onload = ()=>{ S.text = String(rd.result||''); S.file = f.name; analyze(); };
+      rd.readAsText(f, 'utf-8');
+    }
+  });
+  document.body.appendChild(m); draw();
+}
+let FT_PRICE_BOXES = {}; // last drawn boxes (fractions of canvas) — used for click-and-drag on the preview
+function ftDrawPrice(ctx, w, h, opts){
+  const P = ftPriceState(); if(P.mode==='off') return;
+  const item = opts.productItem; if(!item) return;
+  const pr = ftPriceFor(item, opts.pricePlatformId); if(!pr || pr.sale==null) return;
+  const frameId = opts.priceFrameId || 'default';
+  const lay = ftPriceLayoutFor(frameId, P.mode);
+  const fs = ftFrameSettingsFor(frameId), ref = fs.canvasWidth || FT_CANVAS_SIZE, k = w/ref;
+  const fam = (getComputedStyle(document.body).fontFamily || 'sans-serif');
+  const boxes = {};
+  const draw = (key, value, strike)=>{
+    const L = lay[key]; if(!L || value==null) return;
+    const txt = ftPriceFmt(value);
+    let size = Math.max(4, (Number(L.size)||100)*k);
+    ctx.save();
+    ctx.font = `${L.weight||700} ${size}px ${fam}`;
+    let tw = ctx.measureText(txt).width; const maxW = (Number(L.maxW)||0)*k;
+    if(maxW>0 && tw>maxW){ size = size*maxW/tw; ctx.font = `${L.weight||700} ${size}px ${fam}`; tw = ctx.measureText(txt).width; } // ราคาหลักแสน → ย่อให้พอดีกล่อง
+    ctx.fillStyle = L.color || '#FFFFFF';
+    ctx.textAlign = L.align || 'center'; ctx.textBaseline = 'middle';
+    const x = (Number(L.x)||0)*k, y = (Number(L.y)||0)*k;
+    ctx.fillText(txt, x, y);
+    const left = L.align==='left' ? x : L.align==='right' ? x - tw : x - tw/2;
+    if(strike){ ctx.strokeStyle = L.color || '#FFFFFF'; ctx.lineWidth = Math.max(1, size*0.07); ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left+tw, y); ctx.stroke(); }
+    ctx.restore();
+    boxes[key] = {x:left/w, y:(y-size*0.6)/h, w:tw/w, h:(size*1.2)/h};
+  };
+  draw('sale', pr.sale, false);
+  if(P.mode==='both') draw('regular', pr.regular, !!P.strike);
+  FT_PRICE_BOXES = {frameId, kind:P.mode, boxes};
+}
+function ftDrawComposite(ctx, w, h, opts){
+  ftDrawCompositeBase(ctx, w, h, opts);
+  try{ ftDrawPrice(ctx, w, h, opts); }catch(e){ console.warn('ftDrawPrice', e); }
+}
+function ftOptsFor(mode, st, item){
+  const o = ftOptsForBase(mode, st, item);
+  if(o){ o.priceFrameId = ftFrameIdFor(mode, st, item); o.pricePlatformId = ftPricePlatformFor(mode, st); }
+  return o;
+}
+// ย่อ / ขยายเมนู (Krissha: "กล่องเครื่องมือ ปรับตำแหน่ง สามารถย่อ ขยาย เมนูได้มั้ย ตอนนี้ เมนูมันยาวเกินไป") —
+// remembered per browser so the sidebar stays the way the Designer left it.
+function ftCollapseState(){
+  if(!STATE.ftCollapse){ let v = null; try{ v = JSON.parse(localStorage.getItem('wt_ft_collapse')||'null'); }catch(e){}
+    STATE.ftCollapse = v && typeof v==='object' ? v : {pa:false, price:false, pos_sale:true, pos_regular:true, posmore:true}; }
+  return STATE.ftCollapse;
+}
+function ftCollapseSet(key, val){ ftCollapseState()[key] = !!val; try{ localStorage.setItem('wt_ft_collapse', JSON.stringify(STATE.ftCollapse)); }catch(e){} }
+function ftCollapseBtn(key){ const c = ftCollapseState()[key]; return `<button type="button" class="ft-colbtn" data-ftcollapse="${key}" aria-expanded="${c?'false':'true'}" title="${c?'ขยาย':'ย่อ'}">${c?'▸ ขยาย':'▾ ย่อ'}</button>`; }
+(function bindFtCollapseOnce(){
+  if(window.__ftColBound) return; window.__ftColBound = true;
+  document.addEventListener('click', e=>{
+    const b = e.target.closest && e.target.closest('[data-ftcollapse]'); if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const key = b.dataset.ftcollapse, sec = b.closest('.ft-sec'), now = !ftCollapseState()[key];
+    ftCollapseSet(key, now);
+    if(sec) sec.classList.toggle('is-collapsed', now);
+    b.textContent = now ? '▸ ขยาย' : '▾ ย่อ'; b.title = now ? 'ขยาย' : 'ย่อ'; b.setAttribute('aria-expanded', now?'false':'true');
+  }, true);
+  document.addEventListener('toggle', e=>{ const d = e.target; if(d && d.dataset && d.dataset.ftcolkey) ftCollapseSet(d.dataset.ftcolkey, !d.open); }, true);
+})();
+function renderFtPriceSection(mode){
+  const P = ftPriceState(), st = ftStateFor(mode), items = st.items||[], cur = items[st.currentIndex] || null;
+  const frameId = ftFrameIdFor(mode, st, cur);
+  const nList = Object.keys(P.list).length;
+  const platId = ftPricePlatformFor(mode, st), plat = platId ? skuFindPlatform(platId) : null, pb = plat ? ftPricePlat(platId) : null;
+  const missing = P.mode==='off' ? 0 : items.filter(it=>!ftPriceFor(it, platId)).length;
+  const pr = cur ? ftPriceFor(cur, platId) : null;
+  const nPlat = pb ? Object.values(pb.prices).filter(x=>x && x.sale!=null).length : 0;
+  const nSel = plat ? skuPlatformProductsFor(platId).length : 0;
+  const modeBtn = (v, l)=>`<button type="button" class="ftpr-mode ${P.mode===v?'on':''}" data-ftprmode="${v}">${l}</button>`;
+  const posBlock = (key, title)=>{
+    const L = ftPriceLayoutFor(frameId, P.mode)[key]; if(!L) return '';
+    const row = (lbl, f, min, max, minus, plus)=>`<div class="ft-off-blk"><div class="ft-off-lbl">${lbl}</div><div class="ft-off-row">
+      <button type="button" class="ft-nudge" data-ftprnudge="${key}:${f}:-5">${minus}</button>
+      <input type="range" min="${min}" max="${max}" value="${Math.round(Number(L[f])||0)}" data-ftprf="${key}:${f}">
+      <button type="button" class="ft-nudge" data-ftprnudge="${key}:${f}:5">${plus}</button>
+      <input type="number" class="ft-input ft-off-num" value="${Math.round(Number(L[f])||0)}" data-ftprf="${key}:${f}"></div></div>`;
+    const C = ftCollapseState();
+    return `<details class="ftpr-pos" data-ftcolkey="pos_${key}" ${C['pos_'+key]?'':'open'}><summary class="ftpr-pos-h"><span>${title}</span><span class="ftpr-pos-sum">ขึ้น-ลง ${Math.round(L.y)} · ซ้าย-ขวา ${Math.round(L.x)} · ขนาด ${Math.round(L.size)}</span></summary>
+      ${row('ขึ้น-ลง <small>(px)</small>', 'y', 0, FT_CANVAS_SIZE, '▲', '▼')}
+      ${row('ซ้าย-ขวา <small>(px)</small>', 'x', 0, FT_CANVAS_SIZE, '◀', '▶')}
+      ${row('ขนาดตัวเลข <small>(px)</small>', 'size', 20, 600, '−', '+')}
+      <details class="ftpr-more" data-ftcolkey="posmore" ${C.posmore?'':'open'}><summary>ตั้งค่าเพิ่มเติม (กว้างสุด · สี · จัดชิด · ความหนา)</summary>
+      ${row('กว้างสุด <small>(ย่ออัตโนมัติถ้าเกิน)</small>', 'maxW', 50, FT_CANVAS_SIZE, '−', '+')}
+      <div class="ftpr-grid">
+        <label>สี<input type="color" value="${escAttr(L.color||'#FFFFFF')}" data-ftprf="${key}:color"></label>
+        <label>จัดชิด<select class="ftp-select" data-ftprf="${key}:align">${['left','center','right'].map(a=>`<option value="${a}" ${L.align===a?'selected':''}>${{left:'ซ้าย',center:'กลาง',right:'ขวา'}[a]}</option>`).join('')}</select></label>
+        <label>ความหนา<select class="ftp-select" data-ftprf="${key}:weight">${[400,500,600,700,800,900].map(v=>`<option value="${v}" ${Number(L.weight)===v?'selected':''}>${v}</option>`).join('')}</select></label>
+      </div></details></details>`;
+  };
+  return `<div class="ft-sec ftpr ${ftCollapseState().price?'is-collapsed':''}" data-ftprice="${mode}">
+    <div class="ft-sec-title"><span>ราคาบนเฟรม <span class="ft-colsum">· ${{off:'ไม่ใส่ราคา', sale:'ราคาลดอย่างเดียว', both:'ราคาลด + ราคาปกติ'}[P.mode]}</span></span>${ftCollapseBtn('price')}</div>
+    <div class="ftpr-modes">${modeBtn('off','ไม่ใส่ราคา')}${modeBtn('sale','ราคาลดอย่างเดียว')}${modeBtn('both','ราคาลด + ราคาปกติ')}</div>
+    ${mode==='platform' && !(st.items||[]).length && P.mode!=='off' ? `<div class="ftpr-warn" style="color:#B45309;margin-bottom:6px">ยังไม่มีรูปใน Live Preview — Import รูปสินค้า (หรือดูแท็บ Issues / All) แล้วราคาจะขึ้นบนภาพ</div>` : ''}
+    ${P.mode==='off' ? `<div class="ft-hint">เลือกแบบเฟรม — ระบบพิมพ์เฉพาะ “ตัวเลขราคา” ลงบนเฟรม (คำว่า ลดเหลือเพียง / ราคาปกติ อยู่ในเฟรมอยู่แล้ว)</div>` : `
+    ${plat ? `<div class="ftpr-blk">
+      <div class="ftpr-lbl">ราคา ${escAttr(plat.name)} <span class="ftpr-count">${nPlat}${nSel?'/'+nSel:''} SKU</span>${missing?` <span class="ftpr-miss">ไม่มีราคา ${missing} รูป</span>`:''}</div>
+      <div class="ftpr-acts"><button type="button" class="ft-btn ft-btn-secondary" data-ftpraction="sheet">📄 ดาวน์โหลดชีทราคา</button><button type="button" class="ft-btn ft-btn-primary" data-ftpraction="csv">⬆ นำเข้า CSV ราคา</button></div>
+      ${STATE.skuRunConfig?.priceFolderUrl ? `<a class="ftpr-folder" href="${escAttr(STATE.skuRunConfig.priceFolderUrl)}" target="_blank" rel="noopener">📁 ${escAttr(STATE.skuRunConfig.priceFolderName||'ชีทราคาแคมเปญ')} — ที่เก็บชีทราคา ↗</a>` : ''}
+      <div class="ft-hint">${pb.meta ? `นำเข้าล่าสุด ${escAttr(fmtDateTime(pb.meta.at))} · ${escAttr(pb.meta.by)} · ${pb.meta.count} SKU` : 'ดาวน์โหลดชีท → ให้ทีม E-Commerce กรอกราคาลด / ราคาปกติ → นำเข้ากลับ'}${mode!=='platform'?' · ใช้ราคาของ Platform ที่เลือกใน PRODUCT AREA':''}</div>
+    </div>` : `<div class="ftpr-blk">
+      <div class="ftpr-lbl">รายการราคา <span class="ftpr-count">${nList} SKU</span>${missing?` <span class="ftpr-miss">ไม่มีราคา ${missing} รูป</span>`:''}</div>
+      <textarea id="ftPrPaste" class="ft-input ftpr-paste" rows="3" placeholder="วางจาก Google Sheet ได้เลย (SKU | ราคาลด | ราคาปกติ)&#10;WT-AC12000\t12212\t15525"></textarea>
+      <div class="ftpr-acts"><button type="button" class="ft-btn ft-btn-secondary" data-ftpraction="import">⬇ นำเข้า / อัปเดตราคา</button>${nList?`<button type="button" class="ft-btn ft-btn-secondary" data-ftpraction="clear">ล้างรายการ</button>`:''}</div>
+      <div class="ft-hint">1 บรรทัด = 1 SKU · คอลัมน์ 3 (ราคาปกติ) เว้นว่างได้ · SKU ต้องตรงกับชื่อไฟล์รูป / SKU ในระบบ</div>
+    </div>`}
+    ${cur ? `<div class="ftpr-blk ftpr-cur">
+      <div class="ftpr-lbl">รูปนี้: <b>${escAttr(cur.sku || cur.name || '')}</b> ${pr?'<span class="ftpr-ok">✓ มีราคา</span>':'<span class="ftpr-miss">ยังไม่มีราคา</span>'}</div>
+      <div class="ftpr-grid2">
+        <label>ราคาลด<input type="text" inputmode="decimal" class="ft-input" id="ftPrSale" value="${pr&&pr.sale!=null?ftPriceFmt(pr.sale):''}" placeholder="12,212"></label>
+        ${P.mode==='both' ? `<label>ราคาปกติ<input type="text" inputmode="decimal" class="ft-input" id="ftPrReg" value="${pr&&pr.regular!=null?ftPriceFmt(pr.regular):''}" placeholder="15,525"></label>` : ''}
+      </div>
+      ${P.mode==='both' && pr && pr.regular!=null && pr.sale!=null && pr.regular<=pr.sale ? `<div class="ftpr-warn">⚠ ราคาปกติต้องมากกว่าราคาลด</div>` : ''}
+    </div>` : ''}
+    ${posBlock('sale', 'ตำแหน่ง “ราคาลด”')}
+    ${P.mode==='both' ? posBlock('regular', 'ตำแหน่ง “ราคาปกติ”') : ''}
+    ${P.mode==='both' ? `<label class="ft-checkline" style="margin-top:8px"><input type="checkbox" id="ftPrStrike" ${P.strike?'checked':''}> ขีดฆ่าราคาปกติ</label>` : ''}
+    <button type="button" class="ft-btn ft-btn-secondary ft-btn-block" data-ftpraction="resetpos" style="margin-top:8px">↺ รีเซ็ตตำแหน่งราคา</button>
+    <div class="ft-hint">ลากตัวเลขบนภาพเพื่อย้ายได้เลย · ตำแหน่งบันทึกแยกต่อเฟรม และแยกแบบ มี / ไม่มีราคาปกติ · ใช้ร่วมกันทั้งทีม</div>`}
+  </div>`;
+}
+function ftPriceRefresh(mode){
+  const wrap = document.querySelector(`[data-ft-price-wrap="${mode}"]`);
+  if(!wrap){ refreshFtAdjustSection(mode); return; }
+  const sc = wrap.closest('.ft-sidebar'), top = sc ? sc.scrollTop : null;
+  wrap.innerHTML = renderFtPriceSection(mode); bindFtPriceSection(mode);
+  if(sc && top!=null) sc.scrollTop = top;
+  ftRedrawCanvas();
+}
+function bindFtPriceSection(mode){
+  const root = document.querySelector(`[data-ftprice="${mode}"]`); if(!root) return;
+  const P = ftPriceState(), st = ftStateFor(mode), cur = (st.items||[])[st.currentIndex] || null;
+  const frameId = ftFrameIdFor(mode, st, cur);
+  const lay = ()=>ftPriceLayoutFor(frameId, P.mode);
+  root.querySelectorAll('[data-ftprmode]').forEach(b=>b.addEventListener('click', ()=>{ P.mode = b.dataset.ftprmode; saveFtPrice(); ftPriceRefresh(mode); }));
+  root.querySelectorAll('[data-ftprf]').forEach(el=>{
+    const [key, f] = el.dataset.ftprf.split(':');
+    const apply = ()=>{
+      const L = lay()[key]; if(!L) return;
+      L[f] = (f==='color'||f==='align') ? el.value : Number(el.value)||0;
+      root.querySelectorAll(`[data-ftprf="${key}:${f}"]`).forEach(o=>{ if(o!==el) o.value = el.value; });
+      const sm = root.querySelector(`[data-ftcolkey="pos_${key}"] .ftpr-pos-sum`); if(sm) sm.textContent = `ขึ้น-ลง ${Math.round(L.y)} · ซ้าย-ขวา ${Math.round(L.x)} · ขนาด ${Math.round(L.size)}`;
+      ftRedrawCanvas();
+    };
+    el.addEventListener('input', apply);
+    el.addEventListener('change', ()=>{ apply(); saveFtPrice(); });
+  });
+  root.querySelectorAll('[data-ftprnudge]').forEach(b=>b.addEventListener('click', ()=>{
+    const [key, f, d] = b.dataset.ftprnudge.split(':'), L = lay()[key]; if(!L) return;
+    L[f] = Math.max(0, (Number(L[f])||0) + Number(d));
+    root.querySelectorAll(`[data-ftprf="${key}:${f}"]`).forEach(o=>o.value = Math.round(L[f]));
+    ftRedrawCanvas(); saveFtPrice();
+  }));
+  root.querySelector('#ftPrStrike')?.addEventListener('change', e=>{ P.strike = e.target.checked; saveFtPrice(); ftRedrawCanvas(); });
+  const setCur = ()=>{
+    if(!cur) return;
+    const k = ftPriceEditKey(cur), sale = ftPriceNum(root.querySelector('#ftPrSale')?.value), regEl = root.querySelector('#ftPrReg');
+    const platId = ftPricePlatformFor(mode, st), old = ftPriceFor(cur, platId) || {};
+    const regular = regEl ? ftPriceNum(regEl.value) : (old.regular ?? null);
+    const pid = platId ? ftPriceProductIdFor(cur, platId) : '';
+    if(pid){ const b = ftPricePlat(platId);
+      if(sale==null && regular==null) delete b.prices[pid]; else b.prices[pid] = {sale, regular};
+      saveFtPrice(); ftPriceRefresh(mode); return; }
+    // remove any other key this item matched before so the edited entry is the one used
+    ftPriceKeysOf(cur).forEach(x=>{ if(x!==k) delete P.list[x]; });
+    if(sale==null && regular==null) delete P.list[k];
+    else P.list[k] = {sku: cur.sku || ftBaseName(cur.name||''), sale, regular};
+    saveFtPrice(); ftPriceRefresh(mode);
+  };
+  root.querySelector('#ftPrSale')?.addEventListener('change', setCur);
+  root.querySelector('#ftPrReg')?.addEventListener('change', setCur);
+  root.querySelectorAll('[data-ftpraction]').forEach(b=>b.addEventListener('click', ()=>{
+    const a = b.dataset.ftpraction;
+    if(a==='sheet'){ ftPriceDownloadSheet(ftPricePlatformFor(mode, st)); return; }
+    if(a==='csv'){ openFtPriceImport(ftPricePlatformFor(mode, st), ()=>ftPriceRefresh(mode)); return; }
+    if(a==='import'){
+      const r = ftPriceParse(root.querySelector('#ftPrPaste')?.value);
+      if(!r.rows) return toast('ไม่พบข้อมูลราคา — รูปแบบ: SKU | ราคาลด | ราคาปกติ');
+      Object.assign(P.list, r.out); saveFtPrice();
+      toast(`นำเข้าราคา ${r.rows} SKU แล้ว${r.bad.length?` · ⚠ ราคาปกติไม่มากกว่าราคาลด: ${r.bad.slice(0,5).join(', ')}${r.bad.length>5?'…':''}`:''}`);
+      ftPriceRefresh(mode);
+    } else if(a==='clear'){
+      if(!confirm('ล้างรายการราคาทั้งหมด?')) return;
+      P.list = {}; saveFtPrice(); ftPriceRefresh(mode);
+    } else if(a==='resetpos'){
+      const byFrame = P.layouts[frameId] || (P.layouts[frameId] = {});
+      byFrame[P.mode==='sale'?'sale':'both'] = ftPriceDefaultLayout(P.mode==='sale'?'sale':'both');
+      saveFtPrice(); ftPriceRefresh(mode);
+    }
+  }));
+  // Drag a price number directly on the Live Preview (runs before the product drag and takes over only when
+  // the press lands on a price).
+  const canvas = document.getElementById('ftCanvas');
+  if(canvas && !canvas.__ftPriceDrag){
+    canvas.__ftPriceDrag = true;
+    canvas.addEventListener('mousedown', e=>{
+      const Pn = ftPriceState(); if(Pn.mode==='off') return;
+      const md = canvas.getAttribute('data-ftmode'), stn = ftStateFor(md), it = (stn.items||[])[stn.currentIndex] || null;
+      const fid = ftFrameIdFor(md, stn, it), B = FT_PRICE_BOXES;
+      if(!B || B.frameId!==fid) return;
+      const rect = canvas.getBoundingClientRect(), fx = (e.clientX-rect.left)/rect.width, fy = (e.clientY-rect.top)/rect.height;
+      const pad = 0.01;
+      const hit = ['regular','sale'].find(k=>{ const b = B.boxes[k]; return b && fx>=b.x-pad && fx<=b.x+b.w+pad && fy>=b.y-pad && fy<=b.y+b.h+pad; });
+      if(!hit) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      const L = ftPriceLayoutFor(fid, Pn.mode)[hit]; if(!L) return;
+      const ref = ftFrameSettingsFor(fid).canvasWidth || FT_CANVAS_SIZE;
+      const sx = e.clientX, sy = e.clientY, ox = Number(L.x)||0, oy = Number(L.y)||0;
+      canvas.style.cursor = 'grabbing';
+      const move = ev=>{ L.x = Math.round(ftClamp(ox + (ev.clientX-sx)*ref/rect.width, 0, ref)); L.y = Math.round(ftClamp(oy + (ev.clientY-sy)*ref/rect.height, 0, ref)); ftRedrawCanvas(); };
+      const up = ()=>{ document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); canvas.style.cursor = ''; saveFtPrice(); ftPriceRefresh(md); };
+      document.addEventListener('mousemove', move); document.addEventListener('mouseup', up);
+    }, true);
+    canvas.addEventListener('mousemove', e=>{
+      const B = FT_PRICE_BOXES; if(!B || !B.boxes || ftPriceState().mode==='off' || e.buttons) return;
+      const rect = canvas.getBoundingClientRect(), fx = (e.clientX-rect.left)/rect.width, fy = (e.clientY-rect.top)/rect.height;
+      const on = Object.values(B.boxes).some(b=>b && fx>=b.x && fx<=b.x+b.w && fy>=b.y && fy<=b.y+b.h);
+      canvas.style.cursor = on ? 'move' : '';
+    });
+  }
+}
+
 function ftCurrentSub(){ return STATE.frameTool.sub; }
 function ftManualState(){ return STATE.frameTool.manual; }
 function ftWbgState(){ return STATE.frameTool.whitebg; }
@@ -35314,8 +36320,120 @@ function ftPlatformHasPendingWork(st){
 // never silently carry over into a different Platform (e.g. Platform A's fileMap still active while
 // Platform B is selected → B's SKUs get matched against A's photos). Called on every Platform switch —
 // resets every piece of session-only working state back to its initial shape.
+
+// ===== จำรูป SKU ที่นำเข้าไว้ (Krissha: "สามารถจำตำแหน่งไฟล์นำเข้าไว้ได้มั้ย จนกว่าจะอัพโหลดใหม่" → "รูป SKUs ที่นำเข้า") =====
+// Platform Run's imported product images (st.fileMap) used to live only in memory — refresh / reopen = import again.
+// Now every import is copied into this browser's IndexedDB (same wt_ft_cache_v1 store as the Drive image cache),
+// one set per Platform, and restored automatically the next time that Platform is opened — until a new import
+// (Load Campaign replaces the set, Import Selected adds/overwrites files) or "ล้างรูปที่นำเข้า".
+async function ftIdbDel(key){
+  try{ const db = await ftIdbOpen(); if(!db) return;
+    await new Promise(res=>{ const tx = db.transaction(FT_DB_STORE, 'readwrite'); tx.objectStore(FT_DB_STORE).delete(key); tx.oncomplete = ()=>res(); tx.onerror = ()=>res(); });
+  }catch(e){}
+}
+function ftPimgManKey(pid){ return 'pimg:manifest:'+pid; }
+// ลบอัตโนมัติ (Krissha: "ลบรูปที่ไม่ได้เปิดใช้"): a remembered set that hasn't been opened/used for this many days is
+// deleted from the browser — checked a few seconds after the app opens and whenever Platform Run opens.
+const FT_PIMG_KEEP_DAYS = 14;
+function ftPimgExpiry(lastUsed){ const t = Date.parse(lastUsed||''); return isNaN(t) ? null : new Date(t + FT_PIMG_KEEP_DAYS*86400000); }
+async function ftPimgWriteManifest(pid, man){ await ftIdbSetBlob(ftPimgManKey(pid), new Blob([JSON.stringify(man)], {type:'application/json'})); }
+async function ftIdbKeys(){
+  try{ const db = await ftIdbOpen(); if(!db) return [];
+    return await new Promise(res=>{ const tx = db.transaction(FT_DB_STORE, 'readonly'), st = tx.objectStore(FT_DB_STORE);
+      if(st.getAllKeys){ const r = st.getAllKeys(); r.onsuccess = ()=>res(r.result||[]); r.onerror = ()=>res([]); return; }
+      const out = [], c = st.openKeyCursor ? st.openKeyCursor() : st.openCursor();
+      c.onsuccess = ()=>{ const cur = c.result; if(cur){ out.push(cur.key); cur.continue(); } else res(out); }; c.onerror = ()=>res(out); });
+  }catch(e){ return []; }
+}
+let __ftPimgSwept = 0;
+async function ftPimgSweep(force){
+  if(!force && Date.now()-__ftPimgSwept < 3600000) return; __ftPimgSwept = Date.now();
+  const keys = (await ftIdbKeys()).map(String), now = Date.now(); let removed = 0;
+  for(const k of keys.filter(k=>k.startsWith('pimg:manifest:'))){
+    const pid = k.slice('pimg:manifest:'.length), man = await ftPimgReadManifest(pid);
+    const exp = man ? ftPimgExpiry(man.lastUsed || man.savedAt) : null;
+    if(man && exp && exp.getTime() > now) continue;
+    const cur = (typeof ftPlatformState==='function') ? ftPlatformState() : null;
+    if(cur && cur.platformId===pid && Object.values(cur.fileMap||{}).some(f=>f && f.source==='Local')) continue; // in use right now
+    for(const bk of keys.filter(x=>x.startsWith('pimg:'+pid+':'))) await ftIdbDel(bk);
+    await ftIdbDel(k); removed++;
+  }
+  // orphan blobs (manifest already gone)
+  const live = new Set(keys.filter(k=>k.startsWith('pimg:manifest:')).map(k=>k.slice(14)));
+  for(const bk of keys.filter(k=>k.startsWith('pimg:') && !k.startsWith('pimg:manifest:'))){ const pid = bk.split(':')[1]; if(!live.has(pid)) await ftIdbDel(bk); }
+  return removed;
+}
+setTimeout(()=>{ try{ ftPimgSweep(); }catch(e){} }, 8000);
+function ftPimgBlobKey(pid, key){ return 'pimg:'+pid+':'+key; }
+async function ftPimgReadManifest(pid){
+  const b = await ftIdbGetBlob(ftPimgManKey(pid)); if(!b) return null;
+  try{ return JSON.parse(await b.text()); }catch(e){ return null; }
+}
+const __ftPimgChain = {};
+function ftPlatformPersistImages(st){
+  const pid = st && st.platformId; if(!pid) return Promise.resolve();
+  // snapshot now (blob URLs are still alive), write in order per Platform
+  // Krissha: "แค่ที่นำเข้าจากคอม" — only images imported from the computer (Local) are remembered; Drive images
+  // reload from Drive (already cached by the Drive image cache) and never touch the remembered set.
+  const snap = Object.entries(st.fileMap||{}).filter(([k,f])=>f && f.url && f.source==='Local').map(([k,f])=>[k, {...f}]);
+  const folderName = st.folderName || '';
+  const run = async ()=>{
+    const old = await ftPimgReadManifest(pid);
+    const oldSig = new Map(((old&&old.entries)||[]).map(e=>[e.key, e.sig]));
+    const entries = [], keep = new Set();
+    for(const [key, f] of snap){
+      const sig = [f.name||'', f.driveFileId||'', f.modifiedTime||'', f.pimgSig||''].join('|');
+      if(oldSig.get(key)!==sig){
+        try{ const blob = await (await fetch(f.url)).blob(); await ftIdbSetBlob(ftPimgBlobKey(pid, key), blob); }
+        catch(e){ continue; }
+      }
+      keep.add(key);
+      entries.push({key, sig, name:f.name||key, driveFileId:f.driveFileId||null, modifiedTime:f.modifiedTime||null, collision:!!f.collision, variants:f.variants||null});
+    }
+    ((old&&old.entries)||[]).forEach(e=>{ if(!keep.has(e.key)) ftIdbDel(ftPimgBlobKey(pid, e.key)); });
+    if(!entries.length){ await ftIdbDel(ftPimgManKey(pid)); }
+    else await ftPimgWriteManifest(pid, {savedAt:nowIso(), lastUsed:nowIso(), folderName, entries});
+    const cur = ftPlatformState(); if(cur.platformId===pid){ cur.pimgSavedAt = entries.length ? nowIso() : null; cur.pimgLastUsed = entries.length ? nowIso() : null; cur.pimgCount = entries.length; }
+  };
+  __ftPimgChain[pid] = (__ftPimgChain[pid] || Promise.resolve()).then(run, run);
+  return __ftPimgChain[pid];
+}
+async function ftPlatformRestoreImages(){
+  const st = ftPlatformState(), pid = st.platformId; if(!pid) return;
+  st._pimgTried = st._pimgTried || {}; if(st._pimgTried[pid]) return; st._pimgTried[pid] = true;
+  if(Object.keys(st.fileMap||{}).length || st.loadingDrive) return;
+  await ftPimgSweep(true); // expired sets are gone before we look
+  const man = await ftPimgReadManifest(pid);
+  if(!man || !(man.entries||[]).length) return;
+  if(st.platformId!==pid || Object.keys(st.fileMap||{}).length) return;
+  st.pimgRestoring = true; render();
+  const fm = {}; let ok = 0;
+  for(const e of man.entries){
+    const blob = await ftIdbGetBlob(ftPimgBlobKey(pid, e.key)); if(!blob) continue;
+    let bmp = null; try{ bmp = await ftDecodeBlobToBitmap(blob); }catch(x){}
+    fm[e.key] = Object.assign({url:URL.createObjectURL(blob), name:e.name, driveFileId:null, modifiedTime:e.modifiedTime, _bitmap:bmp, source:'Local'}, e.collision ? {collision:true, variants:e.variants||[]} : {});
+    ok++;
+  }
+  st.pimgRestoring = false;
+  if(st.platformId!==pid || Object.keys(st.fileMap||{}).length){ render(); return; }
+  st.fileMap = fm; st.folderName = man.folderName || 'รูปที่นำเข้าไว้'; st.pimgSavedAt = man.savedAt; st.pimgCount = ok;
+  st.pimgLastUsed = nowIso(); man.lastUsed = st.pimgLastUsed; ftPimgWriteManifest(pid, man); // opened = used → countdown restarts
+  st.previewCache = {}; st.lastRun = null;
+  render();
+  if(ok) toast(`ใช้รูปที่นำเข้าจากคอมไว้ ${ok} รูป (นำเข้าเมื่อ ${fmtDateTime(man.savedAt)})`);
+}
+async function ftPlatformClearImages(){
+  const st = ftPlatformState(), pid = st.platformId; if(!pid) return;
+  if(!confirm('ล้างรูปที่นำเข้าจากคอมของ Platform นี้? (ต้องนำเข้าใหม่ก่อน Run)')) return;
+  Object.keys(st.fileMap||{}).forEach(k=>{ if(st.fileMap[k] && st.fileMap[k].source==='Local') delete st.fileMap[k]; });
+  st.previewCache = {}; st.lastRun = null; st.items = []; st.currentIndex = 0;
+  await ftPlatformPersistImages(st);
+  st.pimgSavedAt = null; st.pimgCount = 0;
+  toast('ล้างรูปที่นำเข้าจากคอมแล้ว'); render();
+}
 function ftPlatformResetWorkingState(st){
   st.fileMap = {};
+  st._pimgTried = {}; st.pimgSavedAt = null; st.pimgCount = 0; // the next Platform restores its own remembered images
   st.queue = [];
   st.matches = [];
   st.items = [];
@@ -36146,8 +37264,13 @@ function renderPlatformProductList(){
     </div>
     <div class="ppl-links">
       ${isSkuDesignerOrLead() ? `<button type="button" class="sks-sbtn" id="pplImportOpen">⬆ Import CSV</button>` : ''}
+      <details class="ppl-dl"><summary class="sks-sbtn">⬇ ดาวน์โหลด ▾</summary><div class="ppl-dl-menu">
+        <button type="button" id="pplPriceSheet"><b>📄 ชีทราคา ${escAttr(platform.name)}</b><span>SKU ที่ติ๊กไว้ตอนนี้ + ช่องราคาลด / ราคาปกติ</span></button>
+        <button type="button" id="pplSkuListAll"><b>📋 รายการ SKU ทุก Platform</b><span>SKU ล่าสุดทั้งหมด · ใช้ Platform ไหน · ชื่อไฟล์รูป · ราคา</span></button>
+      </div></details>
       <a class="sks-sbtn" href="${escAttr(cfg.campaignFolderUrl)}" target="_blank" rel="noopener">📁 Campaign</a>
       <a class="sks-sbtn" href="${escAttr(cfg.wbgFolderUrl)}" target="_blank" rel="noopener">📁 WBG</a>
+      ${cfg.priceFolderUrl ? `<a class="sks-sbtn" href="${escAttr(cfg.priceFolderUrl)}" target="_blank" rel="noopener" title="${escAttr(cfg.priceFolderName||'ชีทราคาแคมเปญ')}">📁 ราคา</a>` : ''}
     </div>
   </div>
 
@@ -36291,6 +37414,8 @@ function refreshPplBar(platform, ui){
   }
 }
 function bindPlatformProductList(){
+  document.getElementById('pplPriceSheet')?.addEventListener('click', e=>{ e.target.closest('details')?.removeAttribute('open'); ftPriceDownloadSheet(STATE.platProdUI.activePlatformId); });
+  document.getElementById('pplSkuListAll')?.addEventListener('click', e=>{ e.target.closest('details')?.removeAttribute('open'); ftSkuListDownload(); });
   const ui = STATE.platProdUI;
   document.getElementById('pplPlatformSelect')?.addEventListener('change', e=>{ ui.activePlatformId = e.target.value; render(); });
   document.querySelectorAll('[data-pplplat]').forEach(b=>b.addEventListener('click', ()=>{ ui.activePlatformId = b.dataset.pplplat; render(); }));
@@ -37070,8 +38195,8 @@ function renderFtAdjustSection(mode){
   const resetLabel = '↺ Reset to Global Standard';
   return `
       <!-- Adjust (ขนาด / X / Y per image) removed — Krissha: position the product with PRODUCT AREA (Max Size + ขึ้น-ลง / ซ้าย-ขวา) -->
-      <div class="ft-sec">
-        <div class="ft-sec-title">PRODUCT AREA</div>
+      <div class="ft-sec ${ftCollapseState().pa?'is-collapsed':''}">
+        <div class="ft-sec-title">PRODUCT AREA ${ftCollapseBtn('pa')}</div>
         ${mode!=='platform' ? (()=>{ const plats = activeSkuPlatforms()||[], pid = ftPaPlatformId();
           return plats.length ? `<label class="ft-pa-src">อิงจาก Platform
             <select id="ftPaPlatform" class="ftp-select">${plats.map(p=>`<option value="${p.id}" ${p.id===pid?'selected':''}>${escAttr(p.name)}${p.code?` (${escAttr(p.code)})`:''}</option>`).join('')}</select></label>
@@ -37149,7 +38274,8 @@ function renderFtAdjustSection(mode){
           </div>
         </div>
       </div>
-      <!-- Run Override removed (Krissha) -->`;
+      <!-- Run Override removed (Krissha) -->
+      ${mode==='platform' ? '' : renderFtPriceSection(mode)}`;
 }
 function renderFtWhiteBG(){
   const w = ftWbgState();
@@ -37197,6 +38323,11 @@ function renderFtWorkspace(mode, extra){
       <!-- §DEV FIX — PLATFORM RUN PREVIEW / READY DATASET §4: Ready is the default/normal Preview
            dataset (same as ZIP/Run); Issues/All are inspection-only switches — they never change what
            ZIP All or Run actually process. -->
+      ${(()=>{ const pst = ftPlatformState(), pl = skuFindPlatform(pst.platformId); if(!pl) return '';
+        const sel = ftPlatformSelectedProducts(pst.platformId), isG = p=>ftIsGroupWarranty(skuFindFrameProfile(skuPlatformFrameProfileId(p, pl)));
+        const nG = sel.filter(isG).length; if(!nG){ if(pst.runScope && pst.runScope!=='all') pst.runScope = 'all'; return ''; }
+        const sc = pst.runScope || 'all', pill = (v, l, c)=>`<div class="qf-pill ftg-scope ${sc===v?'active':''}" data-ftgscope="${v}">${l} <em>${c}</em></div>`;
+        return `<div class="ftg-scoperow"><span class="ftg-scopelbl">Run:</span>${pill('all','ทั้งหมด', sel.length)}${pill('normal','สินค้าทั่วไป', sel.length-nG)}${pill('group','🔖 สินค้ากรุ๊ป', nG)}</div>`; })()}
       <div class="pdir-quickfilters" style="margin-bottom:10px">
         <div class="qf-pill ${st.previewFilter==='ready'?'active':''}" data-ftpprevfilter="ready">Ready ${extra.readyCount}</div>
         <div class="qf-pill ${st.previewFilter==='issues'?'active':''}" data-ftpprevfilter="issues">Issues ${extra.issueCount}</div>
@@ -37754,13 +38885,14 @@ function bindFtImportSection(mode){
         const latest = batch[batch.length-1];
         if(names.size > 1){
           collisionCount++;
-          st.fileMap[key] = {url:latest.previewUrl, name:latest.name, driveFileId:latest.driveFileId||null, modifiedTime:latest.modifiedTime||null, _bitmap:latest._bitmap||null, collision:true, variants:[...names]};
+          st.fileMap[key] = {url:latest.previewUrl, name:latest.name, driveFileId:latest.driveFileId||null, modifiedTime:latest.modifiedTime||null, _bitmap:latest._bitmap||null, source:latest.source||'', collision:true, variants:[...names]};
         } else {
-          st.fileMap[key] = {url:latest.previewUrl, name:latest.name, driveFileId:latest.driveFileId||null, modifiedTime:latest.modifiedTime||null, _bitmap:latest._bitmap||null};
+          st.fileMap[key] = {url:latest.previewUrl, name:latest.name, driveFileId:latest.driveFileId||null, modifiedTime:latest.modifiedTime||null, _bitmap:latest._bitmap||null, source:latest.source||''};
         }
       });
       st.folderName = st.folderName || 'Imported Images';
       st.previewCache = {}; st.issuesOpen = false; st.lastRun = null;
+      if(selected.some(a=>a.source==='Local')) ftPlatformPersistImages(st); // จำรูปจากคอมไว้จนกว่าจะนำเข้าใหม่
       st.queue = st.queue.filter(a=>!(a.selected && a.status!=='error'));
       toast(collisionCount ? `นำเข้า ${selected.length} รูป — พบชื่อไฟล์ซ้ำ (นามสกุลต่างกัน) ${collisionCount} รายการ ต้อง Check Required ก่อน Run` : `นำเข้า ${selected.length} รูปเข้า Matching Pipeline แล้ว`);
       render();
@@ -38027,6 +39159,7 @@ function bindFtAdjustSection(mode){
       refreshFtAdjustSection(mode);
     });
   }
+  bindFtPriceSection(mode);
 }
 
 function bindFtWhiteBG(){
@@ -38082,8 +39215,12 @@ function ftPlatformComputeMatches(){
   if(!st.platformId) return [];
   const platform = skuFindPlatform(st.platformId);
   if(!platform) return [];
-  const mgr = ftFrameMgrFor(st.platformId);
-  return ftPlatformSelectedProducts(st.platformId).map(p=>({
+  const mgr = ftFrameMgrFor(st.platformId), scope = st.runScope || 'all';
+  return ftPlatformSelectedProducts(st.platformId).filter(p=>{
+    if(scope==='all') return true;
+    const g = ftIsGroupWarranty(skuFindFrameProfile(skuPlatformFrameProfileId(p, platform)));
+    return scope==='group' ? g : !g;
+  }).map(p=>({
     product:p,
     result: skuComputeRunStatus(p, st.fileMap, platform, mgr),
   }));
@@ -38228,6 +39365,7 @@ function renderFtPlatform(){
     const ready = m.result.status==='READY';
     return {
       id: m.product.id,
+      sku: m.product.primarySku,
       name: m.product.primarySku,
       status: m.result.status,
       previewUrl: ready ? m.result.file.url : '',
@@ -38280,6 +39418,8 @@ function renderFtPlatform(){
         </div>
       </div>
 
+      <div data-ft-price-wrap="platform">${renderFtPriceSection('platform')}</div>
+
       ${mgr.mode==='single' ? `
       <div class="ft-sec">
         <div class="ft-sec-title">Main Frame</div>
@@ -38297,8 +39437,9 @@ function renderFtPlatform(){
             const tgt = ftFrameRouteTarget(platform, f.id);
             if(tgt!==f.id){ const tf = skuFindFrameProfile(tgt);
               return `<div class="ftp-platrow" style="opacity:.75"><span>${escAttr(f.label)}</span><span class="fr-borrow">↳ ใช้เฟรม ${escAttr(tf?tf.label:'')}</span></div>`; }
-            return `<div class="ftp-platrow">
-              <span>${url?`<img src="${url}" style="width:28px;height:28px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:8px">`:''}${escAttr(f.label)}</span>
+            const gb = !url ? ftWarrantyFallback(f) : null;
+            return `<div class="ftp-platrow ${ftIsGroupWarranty(f)?'ftp-grouprow':''}">
+              <span>${url?`<img src="${url}" style="width:28px;height:28px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:8px">`:''}${ftIsGroupWarranty(f)?'🔖 ':''}${escAttr(f.label)}${gb?`<small class="ftp-gfb">ไม่มีเฟรมนี้ → ใช้เฟรม ${escAttr(gb.label)}</small>`:''}</span>
               <label class="btn btn-sm btn-ghost" data-fmwfupload="${f.id}" style="cursor:pointer;background:#1B76FF;color:#fff;border-color:#1B76FF;font-weight:700">⬆ ${url?'เปลี่ยนเฟรม':'อัปโหลด'}</label>
             </div>`;
           }).join('') || `<div class="hint">ยังไม่มี Warranty ที่ Active</div>`}
@@ -38355,6 +39496,7 @@ function renderFtPlatform(){
           <div class="ftp-matchbox"><div class="ftp-countnum" style="color:${needAttention?'#d7373f':'#94a3b8'}">${needAttention}</div><div class="ftp-countlbl">Issues</div></div>
         </div>
         <div class="ft-hint" style="margin-top:4px">${Object.keys(st.fileMap).length} ไฟล์รูปโหลดเข้าระบบแล้ว</div>
+        ${st.pimgRestoring ? `<div class="ftp-pimg">⏳ กำลังโหลดรูปที่นำเข้าไว้…</div>` : Object.values(st.fileMap).some(f=>f && f.source==='Local') ? `<div class="ftp-pimg">💾 จำรูปที่นำเข้าจากคอมไว้ ${Object.values(st.fileMap).filter(f=>f && f.source==='Local').length} รูป — เปิดใหม่ไม่ต้องนำเข้าซ้ำ${st.pimgSavedAt?` · นำเข้า ${escAttr(fmtDateTime(st.pimgSavedAt))}`:''}<span class="ftp-pimg-exp">ลบอัตโนมัติถ้าไม่ได้เปิดใช้ ${FT_PIMG_KEEP_DAYS} วัน${st.pimgLastUsed?` (${escAttr(fmtDate(ftPimgExpiry(st.pimgLastUsed).toISOString()))})`:''}</span><button type="button" class="ftp-pimg-clear" id="ftpPimgClear">ล้างรูปจากคอม</button></div>` : ''}
         ${needAttention ? `<button type="button" class="ft-btn ft-btn-secondary" id="ftpToggleIssues">${st.issuesOpen?'Hide':'View'} ${needAttention} Issue${needAttention>1?'s':''}</button>` : ''}
         ${st.issuesOpen ? renderFtPlatformIssuesPanel(matches) : ''}
         <div class="ft-sec-title" style="margin-top:10px">Frame Routing</div>
@@ -38398,7 +39540,7 @@ function renderFtPlatform(){
           <div class="ftp-runresult">
             <div class="ftp-runresult-title">${lastRun.failed ? `${lastRun.completed} Completed · ${lastRun.failed} Failed` : `${lastRun.completed} / ${lastRun.total} Completed`}</div>
             <div class="ftp-runresult-actions">
-              ${lastRun.zipUrl ? `<a class="ft-btn ft-btn-secondary" href="${lastRun.zipUrl}" download="Platform_Run_${escAttr(platform.code||platform.name)}.zip" style="text-decoration:none">⬇ Download ZIP</a>` : ''}
+              ${lastRun.zipUrl ? `<a class="ft-btn ft-btn-secondary" href="${lastRun.zipUrl}" download="Platform_Run_${escAttr(platform.code||platform.name)}${st.runScope==='group'?'_Group':st.runScope==='normal'?'_Normal':''}.zip" style="text-decoration:none">⬇ Download ZIP</a>` : ''}
               ${lastRun.failed ? `<button type="button" class="ft-btn ft-btn-secondary" id="ftpRetryFailed">↻ Retry Failed (${lastRun.failed})</button>` : ''}
             </div>
           </div>
@@ -38488,7 +39630,7 @@ async function ftPlatformGeneratePreview(){
       await ftLoadImagePromise(m.result.file.url);
       // §DEV FIX P0-1/P1-10: the product's actual saved Scale/X/Y — never a hardcoded default — so the
       // 220px sample looks exactly like what Run All will actually produce for this SKU.
-      const item = {name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.product.id)};
+      const item = {productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.product.id)};
       st.previewCache[m.product.id] = ftPlatformComposeDataUrl(item, m.result.profile.frameUrl, 220, 'jpg');
     }catch(e){
       // §DEV FIX P0-2: decode failure → no placeholder cached for this SKU; leave previewCache empty so
@@ -38542,7 +39684,7 @@ async function ftPlatformRunAll(){
       await ftLoadImagePromise(m.result.file.url);
       // §DEV FIX P0-1/P1-9/P1-10: the Designer's actual saved Scale/X/Y for this SKU — the single source
       // of truth shared with Live Preview/Preview Sample/Retry Failed — never a hardcoded default.
-      const item = {name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.product.id)};
+      const item = {productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.product.id)};
       const dataUrl = ftPlatformComposeDataUrl(item, m.result.profile.frameUrl, st.exportSize, st.exportFormat);
       files.push({productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, dataUrl, status:'DONE'});
     }catch(e){
@@ -38615,7 +39757,7 @@ async function ftPlatformRetryFailed(){
       await ftLoadImagePromise(m.result.file.url);
       // §DEV FIX P0-1/P1-10: same saved-transform lookup as Preview/Run All — Retry must never fall back
       // to a hardcoded default either, or a retried SKU would silently reposition itself.
-      const item = {name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.product.id)};
+      const item = {productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.product.id)};
       f.dataUrl = ftPlatformComposeDataUrl(item, m.result.profile.frameUrl, st.exportSize, st.exportFormat);
       f.status = 'DONE'; f.error = null;
     }catch(e){
@@ -38693,6 +39835,8 @@ async function ftpLoadCampaignImages(){
 // sidebar, plus bindFtNav('platform') so the live canvas' Prev/Next works exactly like the other 3 modes.
 function bindFtPlatform(){
   const st = ftPlatformState();
+  document.getElementById('ftpPimgClear')?.addEventListener('click', ()=>ftPlatformClearImages());
+  ftPlatformRestoreImages();
 
   document.getElementById('ftpPlatformSelect')?.addEventListener('change', e=>{
     const newId = e.target.value || null;
@@ -38762,6 +39906,8 @@ function bindFtPlatform(){
   // §Make Gift Frame Upload UI Match Warranty Frame UI: "+ Add Gift Frame" now creates the row inline
   // (name only, like "+ Add Warranty Profile" jumping straight to a usable entry) — Frame image and SKU
   // assignment are then filled in on the row itself via Upload/Replace and Edit SKUs, never a big modal.
+  document.querySelectorAll('[data-ftgscope]').forEach(el=>el.addEventListener('click', ()=>{
+    const s2 = ftPlatformState(); s2.runScope = el.dataset.ftgscope; s2.previewCache = {}; s2.currentIndex = 0; s2._autoPreviewKey = undefined; s2.lastRun = null; render(); }));
   document.getElementById('fmAddGiftFrame')?.addEventListener('click', ()=>{
     const name = (prompt('ชื่อ Gift Frame ใหม่ (เช่น Gift 100)')||'').trim();
     if(!name) return;
@@ -38928,7 +40074,7 @@ function ftStateFor(mode){
 }
 // Builds the ftDrawComposite() opts for a given mode + item; shared by the live preview canvas
 // and the offscreen export canvas so both always render identically.
-function ftOptsFor(mode, st, item){
+function ftOptsForBase(mode, st, item){
   // §DEV FINAL — REDESIGN PRODUCT AREA: one call resolves Product Area + Max Width/Height + alignment +
   // upscale rule for whichever Frame this item actually belongs to (per-Frame settings, §8) — every
   // caller of ftOptsFor (Live Preview, Preview Sample, Run All, Retry Failed, every Export path) shares
