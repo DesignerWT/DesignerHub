@@ -134,6 +134,29 @@ body{
 .ft-off-blk{margin-top:10px;min-width:0}
 .ftp-pimg{margin-top:6px;padding:7px 9px;border-radius:9px;background:#ECFDF5;color:#047857;font-size:10.5px;font-weight:600;line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ftp-grouprow{background:#FAF8FF}
+.sks-tagcell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sks-tag{display:inline-block;margin-right:4px;padding:1px 7px;border-radius:99px;background:#EDE9FE;color:#5B21B6;font-size:11px;font-weight:700}
+.ftg-card{margin-top:8px;padding:9px;border:1px solid #DDD6FE;border-radius:11px;background:#FAF8FF}
+.ftg-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ftg-head b{font-size:12.5px;color:#4C1D95;flex:1;min-width:0}
+.ftg-n{font-size:10.5px;padding:1px 7px;border-radius:99px;background:#EDE9FE;color:#5B21B6;font-weight:700}
+.ftg-mini{border:1px solid var(--line);background:#fff;border-radius:7px;padding:2px 7px;font:inherit;font-size:10.5px;font-weight:700;cursor:pointer;color:#4C1D95}.ftg-mini.del{color:#B91C1C}
+.ftg-slot{display:flex;align-items:center;gap:7px;margin-top:7px;padding:6px;border-radius:9px;background:#fff;border:1px solid #EDE9FE}
+.ftg-slot img{width:30px;height:30px;object-fit:cover;border-radius:5px;border:1px solid var(--line);flex:none}
+.ftg-noimg{width:30px;height:30px;border-radius:5px;border:1px dashed #C4B5FD;display:flex;align-items:center;justify-content:center;color:#A78BFA;flex:none}
+.ftg-slotname{flex:1;min-width:0;font-size:11px;font-weight:700;color:var(--ink)}.ftg-slotname em{font-style:normal;font-weight:600;color:var(--ink-faint)}
+.ftg-spec{display:block;font-weight:600;color:#7C3AED;font-size:10px}
+.ftg-up{background:#7C3AED!important;color:#fff!important;border-color:#7C3AED!important;font-weight:700;cursor:pointer;margin:0}
+.ftg-warn{margin-top:6px;font-size:10.5px;font-weight:600;color:#B45309}
+.ftg-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ftg-tools .ft-input{flex:1;min-width:160px}
+.ftg-list{max-height:42vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.ftg-row{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid #F1F5F9;cursor:pointer;margin:0;font-weight:400}
+.ftg-row input{width:auto!important;min-height:0!important;margin:0;flex:none}.ftg-row.on{background:#F5F3FF}
+.ftg-row code{font-size:12px;color:var(--ink)}.ftg-w{font-size:11px;color:var(--ink-soft)}.ftg-other{margin-left:auto;font-size:10.5px;color:#B45309;font-weight:700}
+.ftg-count{margin-right:auto;font-size:12px;font-weight:700;color:#5B21B6;align-self:center}
+.tg-tags{display:flex;flex-wrap:wrap;gap:6px}.tg-tag{border:1.5px solid #DDD6FE;background:#fff;border-radius:99px;padding:5px 11px;font:inherit;font-size:12px;font-weight:700;color:#5B21B6;cursor:pointer}
+.tg-tag em{font-style:normal;opacity:.7;margin-left:3px}.tg-tag.on{background:#7C3AED;color:#fff;border-color:#7C3AED}.tg-tag.add{border-style:dashed}
+.tg-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.tg-bar b{margin-right:auto;font-size:13px;color:#4C1D95}
+.tg-only{display:flex!important;flex-direction:row!important;align-items:center;gap:5px;font-size:11.5px;margin:0;white-space:nowrap}.tg-only input{width:auto!important;min-height:0!important;margin:0}
 .ftp-gfb{display:block;font-size:10px;font-weight:600;color:#7C3AED;margin-top:2px}
 .ftg-scoperow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .ftg-scopelbl{font-size:12px;font-weight:800;color:#5B21B6}
@@ -4392,6 +4415,13 @@ select.ss-xrole-add{width:auto!important;min-height:0;padding:3px 24px 3px 9px!i
 .aw-compact .aw-card-meta,.aw-compact .aw-status-chip{display:none}
 .aw-compact .aw-card-body{flex:1 1 auto;min-width:0}
 .aw-compact .aw-card-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Krissha: "พอเปลี่ยนดีไซเนอร์แล้ว เมนูเปลี่ยนชื่อ และลบ AW หายไป" — the ✎ / 🗑 buttons lived INSIDE the ellipsis-cut name,
+   so a long name (or the extra 👤 column) clipped them off. Only the name text truncates now; the buttons always show. */
+.aw-card-name:has(.aw-name-txt){display:flex;align-items:center;gap:4px;overflow:visible;min-width:0}
+.aw-name-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.aw-card-name .aw-rename{flex:none}
+.aw-compact .aw-card-body{min-width:90px}
+.aw-compact .aw-hp select{max-width:130px}
 .aw-compact .aw-rename{font-size:0;padding:3px 7px}.aw-compact .aw-rename::before{content:'✎';font-size:12px}
 .aw-del{color:#B91C1C;border-color:#FECACA;background:#FEF2F2}.aw-del:hover{background:#FEE2E2;border-color:#FCA5A5}.aw-compact .aw-del::before{content:'🗑'}
 .aw-compact .aw-part{flex:0 0 auto;flex-basis:auto;margin:0;padding:0;border:none;gap:6px;flex-wrap:nowrap}
@@ -7405,8 +7435,6 @@ const DEFAULT_FRAME_PROFILE_KEYS = [
   {key:'WARRANTY_1Y_COMP3Y', label:'Warranty 1 Year + Compressor 3 Years'},
   {key:'WARRANTY_1Y_MOTOR3Y', label:'Warranty 1 Year + Motor 3 Years'},
   {key:'SPECIAL', label:'Special / Other'},
-  {key:'WARRANTY_GROUP_1Y', label:'Group Warranty 1 Year'},
-  {key:'WARRANTY_GROUP_3Y', label:'Group Warranty 3 Years'},
 ];
 // §27 per-product Match Status for a Platform Run. MATCHED is an internal file-matching result (see
 // skuMatchProduct); READY is the final status shown to the Designer only once status/image/frame-profile
@@ -7818,9 +7846,150 @@ function ftDeleteGiftFrame(mgr, id){
 // The actual Run-priority resolver (§15): Gift Frame override first, else whichever Frame Mode is active.
 // Always returns a {id,label,frameUrl} shape (even when nothing's been uploaded yet — frameUrl:'' then)
 // so callers never need to branch on source.
+/* ===== แท็กสินค้า + เฟรมตามแท็ก (Krissha: "เปลี่ยนไปเป็นใส่แท็กวารันตีดีมั้ย ถ้าเลือกเฟรมเข้ากับเงื่อนไขวารันตี ค่อยรันเป็นอันนั้น ·
+   เช่น เครื่องฟอก ประกัน 1 ปี บางแคมเปญใช้แค่ประกันกี่ปี บางแคมเปญมีประกันมอเตอร์ และบางแคมเปญมีรันราคาทำเฟรมกรุ๊ปสินค้าเพิ่ม")
+   p.frameTags = ['Group', 'เครื่องฟอก' …] — the SKU keeps its REAL Warranty; tags only add campaign frame options.
+   Each campaign uploads whatever frames it has; every SKU takes the MOST SPECIFIC frame that exists:
+     Gift → Tag + exact Warranty (Group · 1Y + Motor) → Tag + base Warranty (Group · 1Y) → Tag · ทุก Warranty
+          → exact Warranty (1Y + Motor) → base Warranty (1Y).
+   Tag frames live in the Platform Run session (mgr.tagFrames[tag][slot]) exactly like Warranty Frames. */
+function renderFtTagFramesSection(st, platform, mgr){
+  const C = ftCollapseState(), sel = ftPlatformSelectedProducts(st.platformId), TF = mgr.tagFrames || {};
+  const tags = [...new Set([...sel.flatMap(p=>ftProductTags(p)), ...Object.keys(TF).filter(t=>Object.keys(TF[t]||{}).length)])].sort((a,b)=>a.localeCompare(b));
+  return `<div class="ft-sec ${C.tagframes?'is-collapsed':''}">
+    <div class="ft-sec-title"><span>🏷 เฟรมตามแท็กสินค้า <span class="ft-colsum">· ${tags.length ? tags.length+' แท็ก' : 'ไม่มี'}</span></span>${ftCollapseBtn('tagframes')}</div>
+    <div class="ft-hint" style="margin:-4px 0 8px">อัปเฉพาะแคมเปญที่มีเฟรมกรุ๊ป — SKU ที่มีแท็กใช้เฟรมแท็กที่ตรงที่สุด (แท็ก · Warranty จริง → แท็ก · Warranty ฐาน → แท็ก · ทุก Warranty) ถ้าไม่มี ใช้เฟรม Warranty ปกติ</div>
+    ${tags.map(tag=>{
+      const prods = sel.filter(p=>ftProductTags(p).includes(tag)), F = TF[tag] || {};
+      const byW = {}; prods.forEach(p=>{ const w = skuPlatformFrameProfileId(p, platform) || ''; if(w) byW[w] = (byW[w]||0)+1; });
+      const slots = ['all']; const bases = {};
+      Object.keys(byW).forEach(w=>{ const f = skuFindFrameProfile(w), b = f ? (ftWarrantyFallback(f)||f) : null; if(b && !slots.includes(b.id)) slots.push(b.id); if(b && b.id!==w){ bases[w] = b.id; if(!slots.includes(w)) slots.push(w); } });
+      Object.keys(F).forEach(k=>{ if(!slots.includes(k)) slots.push(k); });
+      const using = slot=>prods.filter(p=>{ const r = ftResolveTagFrame(p, {tagFrames:{[tag]:F}}, platform); return r && r.profile.id.endsWith('_'+slot); }).length;
+      const none = Object.keys(F).length ? prods.filter(p=>!ftResolveTagFrame(p, {tagFrames:{[tag]:F}}, platform)).length : 0;
+      return `<div class="ftg-card">
+        <div class="ftg-head"><b>🏷 ${escAttr(tag)}</b><span class="ftg-n">${prods.length} SKU ใน ${escAttr(platform.name)}</span></div>
+        ${slots.map(slot=>{ const url = F[slot], n = url ? using(slot) : 0, cnt = slot==='all' ? '' : (byW[slot]||0);
+          return `<div class="ftg-slot">
+            ${url ? `<img src="${url}" alt="">` : `<span class="ftg-noimg">—</span>`}
+            <span class="ftg-slotname">${escAttr(tag)} · ${escAttr(ftTagSlotLabel(slot))}${cnt!==''?` <em>${cnt} SKU</em>`:''}${url?`<small class="ftg-spec">ใช้อยู่ ${n} SKU</small>`:''}</span>
+            <label class="btn btn-sm ftg-up" data-fttagup="${escAttr(tag)}|${slot}">⬆ ${url?'เปลี่ยน':'อัปโหลด'}</label>
+            ${url ? `<button type="button" class="ftg-mini del" data-fttagclr="${escAttr(tag)}|${slot}" title="เอาเฟรมออก">✕</button>` : ''}
+          </div>`; }).join('')}
+        ${none ? `<div class="ftg-warn">${none} SKU ไม่มีเฟรมแท็กที่ตรง Warranty → ใช้เฟรม Warranty ปกติ</div>` : ''}
+      </div>`; }).join('') || `<div class="hint">ยังไม่มี SKU ใน ${escAttr(platform.name)} ที่ติดแท็ก</div>`}
+    <button type="button" class="btn btn-primary" style="margin-top:10px" id="ftTagManage">🏷 จัดการแท็กสินค้า</button>
+  </div>`;
+}
+function bindFtTagFrames(st, platform, mgr){
+  document.getElementById('ftTagManage')?.addEventListener('click', ()=>ftTagManager(platform));
+  document.querySelectorAll('[data-fttagup]').forEach(l=>l.addEventListener('click', ()=>{
+    const [tag, slot] = l.dataset.fttagup.split('|');
+    const input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*';
+    input.onchange = ()=>{ const f = input.files && input.files[0]; if(!f) return; const rd = new FileReader();
+      rd.onload = ()=>{ mgr.tagFrames = mgr.tagFrames || {}; (mgr.tagFrames[tag] = mgr.tagFrames[tag] || {})[slot] = String(rd.result||''); st.previewCache = {}; toast(`อัปโหลดเฟรม ${tag} · ${ftTagSlotLabel(slot)} แล้ว`); render(); };
+      rd.readAsDataURL(f); };
+    input.click();
+  }));
+  document.querySelectorAll('[data-fttagclr]').forEach(b=>b.addEventListener('click', ()=>{
+    const [tag, slot] = b.dataset.fttagclr.split('|'); if(mgr.tagFrames && mgr.tagFrames[tag]){ delete mgr.tagFrames[tag][slot]; } st.previewCache = {}; render(); }));
+}
+// 🏷 จัดการแท็กสินค้า — tags are saved on the SKU (SKU Master), so they're the same on every Platform / every Designer.
+function ftTagManager(platform){
+  const S = {tag: ftAllTags()[0] || '', q:'', onlyPlat: !!platform, pick:null};
+  const inPlat = new Set(platform ? skuPlatformProductsFor(platform.id).map(pp=>pp.productId) : []);
+  const prods = (STATE.skuMaster||[]).filter(p=>p.status!=='ARCHIVED').sort((a,b)=>String(a.primarySku||'').localeCompare(String(b.primarySku||'')));
+  const loadPick = ()=>{ S.pick = new Set(prods.filter(p=>ftProductTags(p).includes(S.tag)).map(p=>p.id)); };
+  if(S.tag) loadPick();
+  document.getElementById('ftTagModal')?.remove();
+  const m = document.createElement('div'); m.id = 'ftTagModal'; m.className = 'ftpim-overlay';
+  const wl = p=>{ const f = skuFindFrameProfile(platform ? skuPlatformFrameProfileId(p, platform) : p.frameProfileId); return f ? f.label : '—'; };
+  const visible = ()=>{ const q = S.q.trim().toLowerCase(); return prods.filter(p=>(!S.onlyPlat || inPlat.has(p.id)) && (!q || [p.primarySku, ...(p.aliases||[]), wl(p), ...ftProductTags(p)].join(' ').toLowerCase().includes(q))); };
+  const draw = ()=>{
+    const tags = [...new Set([...ftAllTags(), ...(S.tag?[S.tag]:[])])].sort((a,b)=>a.localeCompare(b));
+    m.innerHTML = `<div class="ftpim-box" role="dialog" aria-label="จัดการแท็กสินค้า" style="width:min(720px,100%)">
+      <div class="ftpim-head"><div><div class="ftpim-title">🏷 จัดการแท็กสินค้า</div>
+        <div class="ftpim-sub">แท็กติดกับ SKU (ทุก Platform) — Warranty จริงของสินค้าไม่เปลี่ยน · ใช้เลือกเฟรมกรุ๊ปเฉพาะแคมเปญที่มีเฟรมนั้น</div></div>
+        <button type="button" class="ftpim-x" data-tg="x" aria-label="ปิด">✕</button></div>
+      <div class="ftpim-body">
+        <div class="tg-tags">${tags.map(t=>`<button type="button" class="tg-tag ${t===S.tag?'on':''}" data-tgsel="${escAttr(t)}">🏷 ${escAttr(t)} <em>${prods.filter(p=>ftProductTags(p).includes(t)).length}</em></button>`).join('')}
+          <button type="button" class="tg-tag add" data-tg="new">+ แท็กใหม่</button></div>
+        ${S.tag ? `<div class="tg-bar"><b>แท็ก “${escAttr(S.tag)}”</b>
+            <button type="button" class="ftg-mini" data-tg="rename">✎ เปลี่ยนชื่อ</button><button type="button" class="ftg-mini del" data-tg="del">ลบแท็ก</button></div>
+          <details><summary class="ftpim-sum">วางรายการ SKU (1 บรรทัด / 1 SKU) เพื่อติ๊กอัตโนมัติ</summary>
+            <textarea class="ft-input ftpr-paste" rows="4" data-tg="paste" placeholder="WTAPxxxx&#10;WTTVSM43FHD210000A"></textarea>
+            <button type="button" class="ft-btn ft-btn-secondary" data-tg="pastego" style="margin-top:6px">ติ๊กตามรายการ</button></details>
+          <div class="ftg-tools"><input class="ft-input" placeholder="ค้นหา SKU / Warranty / แท็ก" data-tg="q" value="${escAttr(S.q)}">
+            ${platform ? `<label class="tg-only"><input type="checkbox" data-tg="only" ${S.onlyPlat?'checked':''}> เฉพาะ SKU ใน ${escAttr(platform.name)}</label>` : ''}
+            <button type="button" class="ft-btn ft-btn-secondary" data-tg="all">ติ๊กทั้งหมดที่เห็น</button>
+            <button type="button" class="ft-btn ft-btn-secondary" data-tg="none">เอาติ๊กออกที่เห็น</button></div>
+          <div class="ftg-list">${visible().map(p=>`<label class="ftg-row ${S.pick.has(p.id)?'on':''}"><input type="checkbox" data-tgp="${p.id}" ${S.pick.has(p.id)?'checked':''}>
+            <code>${escAttr(p.primarySku)}</code><span class="ftg-w">${escAttr(wl(p))}</span>${ftProductTags(p).filter(t=>t!==S.tag).map(t=>`<span class="ftg-other" style="color:#6D28D9">🏷 ${escAttr(t)}</span>`).join('')}</label>`).join('') || '<div class="hint" style="padding:10px">ไม่พบ SKU</div>'}</div>`
+        : `<div class="hint">ยังไม่มีแท็ก — กด “+ แท็กใหม่” เช่น Group, เครื่องฟอก</div>`}
+      </div>
+      <div class="ftpim-foot"><span class="ftg-count">${S.tag ? `ติ๊กแล้ว ${S.pick.size} SKU` : ''}</span>
+        <button type="button" class="ft-btn ft-btn-secondary" data-tg="x">ปิด</button>
+        ${S.tag ? `<button type="button" class="ft-btn ftpim-go" data-tg="save">บันทึกแท็ก “${escAttr(S.tag)}”</button>` : ''}</div></div>`;
+  };
+  const applyTag = (fn)=>{ // fn(p) → new tags array; saves SKU Master once
+    let n = 0;
+    prods.forEach(p=>{ const before = (p.frameTags||[]).slice(), after = fn(p, before); if(JSON.stringify(before)!==JSON.stringify(after)){ p.frameTags = after; n++; try{ pushSkuAudit('product', p.id, 'frameTags', before.join(', '), after.join(', ')); }catch(e){} } });
+    if(n) saveSkuMaster();
+    return n;
+  };
+  m.addEventListener('click', e=>{
+    if(e.target===m || e.target.closest('[data-tg="x"]')){ m.remove(); render(); return; }
+    const sel = e.target.closest('[data-tgsel]'); if(sel){ S.tag = sel.dataset.tgsel; loadPick(); draw(); return; }
+    const k = e.target.closest('[data-tg]')?.dataset.tg;
+    if(k==='new'){ const n = (prompt('ชื่อแท็กใหม่ (เช่น Group, เครื่องฟอก)')||'').trim(); if(!n) return; S.tag = n; loadPick(); draw(); }
+    else if(k==='rename'){ const n = (prompt('ชื่อแท็กใหม่', S.tag)||'').trim(); if(!n || n===S.tag) return; const old = S.tag;
+      applyTag((p, b)=>b.includes(old) ? [...new Set(b.map(t=>t===old?n:t))] : b);
+      Object.values(STATE.frameTool.mgr||{}).forEach(mg=>{ if(mg.tagFrames && mg.tagFrames[old]){ mg.tagFrames[n] = mg.tagFrames[old]; delete mg.tagFrames[old]; } });
+      S.tag = n; loadPick(); draw(); toast('เปลี่ยนชื่อแท็กแล้ว'); }
+    else if(k==='del'){ if(!confirm(`ลบแท็ก “${S.tag}” ออกจากทุก SKU?`)) return; const old = S.tag;
+      const n = applyTag((p, b)=>b.filter(t=>t!==old)); S.tag = ftAllTags()[0] || ''; if(S.tag) loadPick(); draw(); toast(`ลบแท็กแล้ว (${n} SKU)`); }
+    else if(k==='all'){ visible().forEach(p=>S.pick.add(p.id)); draw(); }
+    else if(k==='none'){ visible().forEach(p=>S.pick.delete(p.id)); draw(); }
+    else if(k==='pastego'){
+      const idx = ftPriceProductIndex(platform ? platform.id : ''), lines = String(m.querySelector('[data-tg="paste"]').value||'').split(/[\r\n,\t]+/).map(x=>x.trim()).filter(Boolean);
+      let ok = 0; const miss = [];
+      lines.forEach(l=>{ const id = idx.get(ftPriceSkuKey(l)); if(id && id!=='__AMBIG__'){ S.pick.add(id); ok++; } else miss.push(l); });
+      draw(); toast(`ติ๊ก ${ok} SKU${miss.length?` · ไม่พบ: ${miss.slice(0,5).join(', ')}${miss.length>5?'…':''}`:''}`);
+    }
+    else if(k==='save'){
+      const tag = S.tag, n = applyTag((p, b)=>S.pick.has(p.id) ? (b.includes(tag) ? b : [...b, tag]) : b.filter(t=>t!==tag));
+      toast(`บันทึกแท็ก “${tag}” · ${S.pick.size} SKU${n?` (เปลี่ยน ${n})`:''}`); draw();
+    }
+  });
+  m.addEventListener('change', e=>{
+    const c = e.target.closest('[data-tgp]'); if(c){ if(c.checked) S.pick.add(c.dataset.tgp); else S.pick.delete(c.dataset.tgp); c.closest('.ftg-row').classList.toggle('on', c.checked); const ct = m.querySelector('.ftg-count'); if(ct) ct.textContent = `ติ๊กแล้ว ${S.pick.size} SKU`; return; }
+    if(e.target.matches('[data-tg="only"]')){ S.onlyPlat = e.target.checked; draw(); }
+  });
+  m.addEventListener('input', e=>{ if(e.target.matches('[data-tg="q"]')){ S.q = e.target.value; const pos = e.target.selectionStart; draw(); const q = m.querySelector('[data-tg="q"]'); q.focus(); try{ q.setSelectionRange(pos, pos); }catch(x){} } });
+  document.body.appendChild(m); draw();
+}
+function ftProductTags(p){
+  const t = Array.isArray(p && p.frameTags) ? p.frameTags.filter(Boolean) : [];
+  const legacy = p && skuFindFrameProfile(p.frameProfileId);
+  return legacy && ftIsGroupWarranty(legacy) && !t.includes('Group') ? [...t, 'Group'] : t;
+}
+function ftAllTags(){ const s = new Set(); (STATE.skuMaster||[]).forEach(p=>ftProductTags(p).forEach(t=>s.add(t))); return [...s].sort((a,b)=>a.localeCompare(b)); }
+function ftTagSlotLabel(slot){ if(slot==='all') return 'ทุก Warranty'; const f = skuFindFrameProfile(slot); return f ? f.label : slot; }
+function ftResolveTagFrame(product, mgr, platform){
+  const TF = mgr.tagFrames || {}; const tags = ftProductTags(product).filter(t=>TF[t] && Object.keys(TF[t]).length);
+  if(!tags.length) return null;
+  const fpId = skuPlatformFrameProfileId(product, platform), fp = fpId ? skuFindFrameProfile(fpId) : null;
+  const base = fp ? (ftWarrantyFallback(fp) || fp) : null;
+  for(const tag of tags){
+    const F = TF[tag], slot = (fp && F[fp.id]) ? fp.id : (base && F[base.id]) ? base.id : F.all ? 'all' : null;
+    if(slot) return {source:'tag', tag, profile:{id:'tag_'+ftNorm(tag)+'_'+slot, label:`🏷 ${tag} · ${ftTagSlotLabel(slot)}`, frameUrl:F[slot]}};
+  }
+  return null; // this campaign has frames for the tag, but none fits this Warranty → normal Warranty frame
+}
 function ftResolveFrameForProduct(product, mgr, platform){
   const gift = (mgr.giftFrames||[]).find(g=>Array.isArray(g.productIds) && g.productIds.includes(product.id));
   if(gift) return {source:'gift', gift, profile:{id:'gift_'+gift.id, label:gift.name||'Gift Frame', frameUrl:gift.frameUrl||''}};
+  const tagHit = ftResolveTagFrame(product, mgr, platform); if(tagHit) return tagHit;
   if(mgr.mode==='single') return {source:'main', profile:{id:'main', label:'Main Frame', frameUrl:mgr.mainFrameUrl||''}};
   const fpId = skuPlatformFrameProfileId(product, platform);
   if(!fpId) return {source:'warranty', profile:null, needsWarranty:true};
@@ -7969,6 +8138,7 @@ function skuComputeRunStatus(product, fileMap, platform, mgr){
   const profile = resolved.profile;
   if(!profile.frameUrl){
     const reason = resolved.source==='gift' ? `ยังไม่ได้ Upload Frame สำหรับ Gift Frame "${profile.label}"`
+      : resolved.source==='tag' ? `ยังไม่ได้ Upload เฟรม "${profile.label}"`
       : resolved.source==='main' ? 'ยังไม่ได้ Upload Main Frame ใน Platform Run'
       : `ยังไม่ได้ Upload Frame สำหรับ Warranty Profile "${profile.label}" ใน Platform Run`;
     return {status:'CHECK_REQUIRED', reason, file:f, profile};
@@ -9278,20 +9448,30 @@ async function loadData(){
     STATE.frameProfiles = DEFAULT_FRAME_PROFILE_KEYS.map(p=>({id:uidShort('fp'), key:p.key, label:p.label, frameUrl:'', status:'ACTIVE', updatedAt:now, updatedBy:null}));
     await saveKey('wt_frame_profiles', STATE.frameProfiles);
   }
-  // สินค้าประเภทกรุ๊ป (Krissha): add "Group Warranty 1 Year / 3 Years" to an existing Warranty Master ONCE — a marker
-  // makes sure a group warranty the team later archives/renames is never re-added.
+  // Krissha (later): "กรุ๊ป" is a TAG, not a Warranty — a group SKU keeps its real Warranty (1Y, 1Y + Motor …).
+  // One-time move: any SKU set to a Group Warranty → that Group Warranty's normal Warranty + tag "Group"; the Group
+  // Warranties are archived (kept, never deleted).
   try{
-    const mk = await window.storage.get('wt_frame_profiles_group_seeded', true);
+    const mk = await window.storage.get('wt_group_warranty_to_tag_v1', true);
     if(!mk){
-      const now = new Date().toISOString(); let added = false;
-      [{key:'WARRANTY_GROUP_1Y', label:'Group Warranty 1 Year'}, {key:'WARRANTY_GROUP_3Y', label:'Group Warranty 3 Years'}].forEach(d=>{
-        if(!STATE.frameProfiles.some(f=>f.key===d.key || String(f.label||'').trim().toLowerCase()===d.label.toLowerCase())){
-          STATE.frameProfiles.push({id:uidShort('fp'), key:d.key, label:d.label, frameUrl:'', status:'ACTIVE', updatedAt:now, updatedBy:null}); added = true; }
-      });
-      if(added) await saveKey('wt_frame_profiles', STATE.frameProfiles);
-      await saveKey('wt_frame_profiles_group_seeded', true);
+      const groups = STATE.frameProfiles.filter(f=>ftIsGroupWarranty(f));
+      let changed = 0;
+      if(groups.length){
+        const baseOf = f=>ftGroupWarrantyBase(f);
+        STATE.skuMaster.forEach(p=>{
+          let hit = false;
+          const g = skuFindFrameProfile(p.frameProfileId);
+          if(g && ftIsGroupWarranty(g)){ const b = baseOf(g); if(b){ p.frameProfileId = b.id; hit = true; } }
+          Object.keys(p.platformWarranty||{}).forEach(k=>{ const gg = skuFindFrameProfile(p.platformWarranty[k]); if(gg && ftIsGroupWarranty(gg)){ const b = baseOf(gg); if(b){ p.platformWarranty[k] = b.id; hit = true; } } });
+          if(hit){ p.frameTags = [...new Set([...(p.frameTags||[]), 'Group'])]; changed++; }
+        });
+        groups.forEach(f=>{ if(f.status!=='ARCHIVED'){ f.status = 'ARCHIVED'; f.updatedAt = new Date().toISOString(); } });
+        if(changed) await saveKey('wt_sku_master', STATE.skuMaster);
+        await saveKey('wt_frame_profiles', STATE.frameProfiles);
+      }
+      await saveKey('wt_group_warranty_to_tag_v1', true);
     }
-  }catch(e){}
+  }catch(e){ console.warn('group→tag migration', e); }
   try{
     const r = await window.storage.get('wt_sku_run_config', true);
     const cfg = r ? JSON.parse(r.value) : null;
@@ -24116,7 +24296,7 @@ function renderArtworkChecklistCard(t){
       return `<div class="aw-card ${i===activeIdx?'active':''}" style="${perArtwork?'cursor:pointer':'cursor:default'}" ${perArtwork?`data-taskwsartwork="${i}"`:''}>
         <div class="aw-card-num">${String(pIdx+1).padStart(2,'0')}</div>
         <div class="aw-card-body">
-          <div class="aw-card-name ${aw.name?'':'aw-noname'}">${aw.name && aw.name.trim() ? escAttr(aw.name) : 'ยังไม่ได้ตั้งชื่อ'}${awCanRename(t) ? `<button type="button" class="aw-rename" data-awrename="${t.task_id}|${i}" title="แก้ชื่อ Artwork">✎ แก้ชื่อ</button>` : ''}${awCanDelete(t) && awPartsCount(t)>1 && awParts(t)[pIdx]?.status!=='approved' ? `<button type="button" class="aw-rename aw-del" data-awdel="${t.task_id}|${i}|${pIdx}" title="ลบ Artwork นี้">🗑 ลบ</button>` : ''}</div>
+          <div class="aw-card-name ${aw.name?'':'aw-noname'}"><span class="aw-name-txt" title="${escAttr(aw.name||'')}">${aw.name && aw.name.trim() ? escAttr(aw.name) : 'ยังไม่ได้ตั้งชื่อ'}</span>${awCanRename(t) ? `<button type="button" class="aw-rename" data-awrename="${t.task_id}|${i}" title="แก้ชื่อ Artwork">✎ แก้ชื่อ</button>` : ''}${awCanDelete(t) && awPartsCount(t)>1 && awParts(t)[pIdx]?.status!=='approved' ? `<button type="button" class="aw-rename aw-del" data-awdel="${t.task_id}|${i}|${pIdx}" title="ลบ Artwork นี้">🗑 ลบ</button>` : ''}</div>
           <div class="aw-card-meta">${metaLine || '—'}</div>
         </div>
         <span class="aw-status-chip ${meta.cls}">${meta.icon} ${meta.label}</span>
@@ -36713,6 +36893,14 @@ function renderSkuGridRow(p, ctx){
   cells.push(`<td class="skugrid-td skugrid-sticky sks-skucell" style="position:sticky;left:34px" title="${escAttr(p.primarySku)}"><strong>${escAttr(p.primarySku)}</strong>${needsSetup?` <span class="skugrid-dot" title="Needs Setup"></span>`:''}</td>`);
   cells.push(renderSkuGridCell(p, 'aliasesText', (p.aliases||[]).join(', '), {sticky:true, left:244, width:170}));
   cells.push(renderSkuWarrantyCell(p, canEditProtected, 414));
+  // แท็ก (Krissha: "ไม่ได้เซ็ตติ้งใน SKUs Manager หรอ") — comma-separated, shown as 🏷 chips, saved by the same Save bar
+  { const tagsNow = (p.frameTags||[]).join(', '), v = skuCellVal(p, 'frameTagsText', tagsNow);
+    if(STATE.skuUI.editCell===`${p.id}::frameTagsText` && ctx.canManage){
+      cells.push(`<td class="skugrid-td" style="width:150px;min-width:150px"><input id="skuCellEditInput" class="skugrid-cell-input" list="skuTagList" placeholder="เช่น Group" value="${escAttr(v||'')}" data-skucellcommit="${p.id}::frameTagsText"></td>`);
+    } else {
+      const list = String(v||'').split(',').map(x=>x.trim()).filter(Boolean);
+      cells.push(`<td class="skugrid-td skugrid-cell sks-tagcell${skuCellDirty(p,'frameTagsText')?' skugrid-cell-dirty':''}${ctx.canManage?' skugrid-editable':''}" style="width:150px;min-width:150px" ${ctx.canManage?`data-skucellopen="${p.id}::frameTagsText"`:''} title="${escAttr(list.join(', '))}">${list.length ? list.map(t=>`<span class="sks-tag">🏷 ${escAttr(t)}</span>`).join('') : '<span class="sks-plus">+</span>'}</td>`);
+    } }
   // ONE SHEET (Krissha: "อยากแก้ไขทั้งหมดในหน้าเดียวแผ่นเดียว … ถ้าคนอื่นใช้ เขาจะหาไม่เจอ"): every Platform
   // gets its own column pair — ✓ ใช้ (= Platform Product List selection) + ชื่อไฟล์รูป — followed by every
   // Asset column, all editable in place and saved together by the one Save bar.
@@ -36751,6 +36939,9 @@ function skuBulkBarContent(ui){
         ${activeFrameProfiles().map(f=>`<option value="${f.id}" ${ui.bulkWarrantyId===f.id?'selected':''}>${escAttr(f.label)}</option>`).join('')}
       </select>
       <button type="button" class="btn btn-primary" id="skuBulkWarrantyApply">Apply</button>
+      <input id="skuBulkTag" class="ftp-select" list="skuTagList" placeholder="🏷 แท็ก เช่น Group" style="max-width:150px;margin:0">
+      <button type="button" class="btn btn-ghost" id="skuBulkTagAdd" style="color:#5B21B6">+ ใส่แท็ก</button>
+      <button type="button" class="btn btn-ghost" id="skuBulkTagDel" style="color:#B91C1C">− เอาแท็กออก</button>
       <button type="button" class="btn btn-ghost" id="skuBulkClearSelection" style="color:#111">Clear</button>
     </span>
     ` : `<span style="color:#94a3b8">☐ ติ๊กช่องหน้าแถว เพื่อตั้ง Warranty หลาย SKU พร้อมกัน</span><span></span>`;
@@ -36771,6 +36962,8 @@ function refreshSkuBulkBar(){
       refreshSkuBulkBar();
     });
     document.getElementById('skuBulkWarrantyApply')?.addEventListener('click', skuBulkWarrantyApply);
+    document.getElementById('skuBulkTagAdd')?.addEventListener('click', ()=>skuBulkTag(true));
+    document.getElementById('skuBulkTagDel')?.addEventListener('click', ()=>skuBulkTag(false));
   }
   const selectAll = document.getElementById('skuSelectAllRows');
   if(selectAll){
@@ -36780,6 +36973,17 @@ function refreshSkuBulkBar(){
     selectAll.checked = allSelected;
     selectAll.indeterminate = !allSelected && anySelected;
   }
+}
+function skuBulkTag(add){
+  const ui = STATE.skuUI, tag = String(document.getElementById('skuBulkTag')?.value||'').trim();
+  if(!tag) return toast('พิมพ์ชื่อแท็กก่อน เช่น Group');
+  let n = 0;
+  ui.selectedIds.forEach(id=>{ const p = skuFindProduct(id); if(!p) return; const cur = (p.frameTags||[]).slice();
+    const has = cur.some(t=>t.toLowerCase()===tag.toLowerCase());
+    if(add && !has){ updateSkuField(p, 'frameTags', [...cur, tag]); n++; }
+    if(!add && has){ updateSkuField(p, 'frameTags', cur.filter(t=>t.toLowerCase()!==tag.toLowerCase())); n++; } });
+  ui.selectedIds = [];
+  toast(add ? `ใส่แท็ก “${tag}” ${n} SKU` : `เอาแท็ก “${tag}” ออก ${n} SKU`); render();
 }
 function skuBulkWarrantyApply(){
   const ui = STATE.skuUI;
@@ -36817,7 +37021,7 @@ function renderSkuManager(){
   const draftCount = skuDraftCount();
 
   const showPlatforms = ui.showPlatforms!==false, showAssets = ui.showAssets!==false;
-  const colCount = 4 + (showPlatforms?platforms.length*2:0) + (showAssets?assetTypes.length:0) + 2;
+  const colCount = 5 + (showPlatforms?platforms.length*2:0) + (showAssets?assetTypes.length:0) + 2;
   return `
   <div class="sks-head">
     <div>
@@ -36862,13 +37066,14 @@ function renderSkuManager(){
   <div class="skugrid-savebar" id="skuBulkBar" style="top:auto">${skuBulkBarContent(ui)}</div>
 
   <div class="skugrid-wrap sks-wrap">
-    <table class="skugrid sks-grid" style="width:${524 + (showPlatforms?platforms.length*226:0) + (showAssets?assetTypes.length*140:0) + 166}px">
-      <colgroup><col style="width:34px"><col style="width:210px"><col style="width:170px"><col style="width:110px">
+    <datalist id="skuTagList">${ftAllTags().map(t=>`<option value="${escAttr(t)}">`).join('')}</datalist>
+    <table class="skugrid sks-grid" style="width:${674 + (showPlatforms?platforms.length*226:0) + (showAssets?assetTypes.length*140:0) + 166}px">
+      <colgroup><col style="width:34px"><col style="width:210px"><col style="width:170px"><col style="width:110px"><col style="width:150px">
         ${showPlatforms ? platforms.map(()=>'<col style="width:46px"><col style="width:180px">').join('') : ''}
         ${showAssets ? assetTypes.map(()=>'<col style="width:140px">').join('') : ''}<col style="width:96px"><col style="width:70px"></colgroup>
       <thead>
         <tr class="sks-grp">
-          <th class="skugrid-sticky sks-gh0" colspan="4" style="left:0"><span class="sks-ghl"><i></i>ข้อมูลสินค้า<em>${list.length} SKU</em></span></th>
+          <th class="skugrid-sticky sks-gh0" colspan="5" style="left:0"><span class="sks-ghl"><i></i>ข้อมูลสินค้า<em>${list.length} SKU</em></span></th>
           ${showPlatforms ? platforms.map((pl,i)=>{ const t=SKS_TONES[i%SKS_TONES.length]; const n=list.filter(p=>isSkuSelectedForPlatform(pl.id,p.id)).length;
             return `<th colspan="2" class="sks-gh" style="--sk:${t[0]};--sb:${t[1]}"><span class="sks-ghl"><i></i>${escAttr(pl.name)}<em>ใช้ ${n}</em></span></th>`; }).join('') : ''}
           ${showAssets && assetTypes.length ? `<th colspan="${assetTypes.length}" class="sks-gh" style="--sk:#64748B;--sb:#F8FAFC"><span class="sks-ghl"><i></i>Assets<em>${assetTypes.length} คอลัมน์</em></span></th>` : ''}
@@ -36879,6 +37084,7 @@ function renderSkuManager(){
           <th class="skugrid-sticky" style="left:34px">SKU</th>
           <th class="skugrid-sticky" style="left:244px">Alias</th>
           <th class="skugrid-sticky" style="left:414px">Warranty</th>
+          <th style="width:150px;min-width:150px" title="แท็กสินค้า เช่น Group — ใช้เลือกเฟรมกรุ๊ปเฉพาะแคมเปญที่มีเฟรมนั้น (คั่นหลายแท็กด้วย ,)">แท็ก</th>
           ${showPlatforms ? platforms.map((pl,i)=>{ const t=SKS_TONES[i%SKS_TONES.length]; return `<th class="sks-ch" style="--sk:${t[0]};width:46px;min-width:46px;text-align:center">ใช้</th><th class="sks-ch2" style="--sk:${t[0]};width:180px;min-width:180px">ชื่อไฟล์รูป</th>`; }).join('') : ''}
           ${showAssets ? assetTypes.map(at=>`<th style="width:140px;min-width:140px">${escAttr(at.label)}</th>`).join('') : ''}
           <th style="width:96px;min-width:96px">Status</th>
@@ -37251,6 +37457,9 @@ function bindSkuManager(){
           const fp = fpId ? skuFindFrameProfile(fpId) : null;
           updateSkuField(p, 'frameProfileId', fp ? fp.id : '');
           updateSkuField(p, 'warranty', fp ? fp.label : '');
+        } else if(path==='frameTagsText'){
+          const list = []; String(value||'').split(/[,;]/).map(x=>x.trim()).filter(Boolean).forEach(t=>{ if(!list.some(x=>x.toLowerCase()===t.toLowerCase())) list.push(t); });
+          updateSkuField(p, 'frameTags', list);
         } else if(path.indexOf('platformImages.')===0){
           updateSkuNestedField(p, 'platformImages', path.slice('platformImages.'.length), String(value||'').trim());
         } else if(path.indexOf('assets.')===0){
@@ -38498,10 +38707,10 @@ function renderFtWorkspace(mode, extra){
            dataset (same as ZIP/Run); Issues/All are inspection-only switches — they never change what
            ZIP All or Run actually process. -->
       ${(()=>{ const pst = ftPlatformState(), pl = skuFindPlatform(pst.platformId); if(!pl) return '';
-        const sel = ftPlatformSelectedProducts(pst.platformId), isG = p=>ftIsGroupWarranty(skuFindFrameProfile(skuPlatformFrameProfileId(p, pl)));
-        const nG = sel.filter(isG).length; if(!nG){ if(pst.runScope && pst.runScope!=='all') pst.runScope = 'all'; return ''; }
-        const sc = pst.runScope || 'all', pill = (v, l, c)=>`<div class="qf-pill ftg-scope ${sc===v?'active':''}" data-ftgscope="${v}">${l} <em>${c}</em></div>`;
-        return `<div class="ftg-scoperow"><span class="ftg-scopelbl">Run:</span>${pill('all','ทั้งหมด', sel.length)}${pill('normal','สินค้าทั่วไป', sel.length-nG)}${pill('group','🔖 สินค้ากรุ๊ป', nG)}</div>`; })()}
+        const sel = ftPlatformSelectedProducts(pst.platformId), tags = [...new Set(sel.flatMap(p=>ftProductTags(p)))].sort();
+        if(!tags.length){ if(pst.runScope && pst.runScope!=='all') pst.runScope = 'all'; return ''; }
+        const sc = pst.runScope || 'all', pill = (v, l, c)=>`<div class="qf-pill ftg-scope ${sc===v?'active':''}" data-ftgscope="${escAttr(v)}">${l} <em>${c}</em></div>`;
+        return `<div class="ftg-scoperow"><span class="ftg-scopelbl">Run:</span>${pill('all','ทั้งหมด', sel.length)}${pill('notag','ไม่มีแท็ก', sel.filter(p=>!ftProductTags(p).length).length)}${tags.map(t=>pill('tag:'+t, '🏷 '+escAttr(t), sel.filter(p=>ftProductTags(p).includes(t)).length)).join('')}</div>`; })()}
       <div class="pdir-quickfilters" style="margin-bottom:10px">
         <div class="qf-pill ${st.previewFilter==='ready'?'active':''}" data-ftpprevfilter="ready">Ready ${extra.readyCount}</div>
         <div class="qf-pill ${st.previewFilter==='issues'?'active':''}" data-ftpprevfilter="issues">Issues ${extra.issueCount}</div>
@@ -39392,8 +39601,9 @@ function ftPlatformComputeMatches(){
   const mgr = ftFrameMgrFor(st.platformId), scope = st.runScope || 'all';
   return ftPlatformSelectedProducts(st.platformId).filter(p=>{
     if(scope==='all') return true;
-    const g = ftIsGroupWarranty(skuFindFrameProfile(skuPlatformFrameProfileId(p, platform)));
-    return scope==='group' ? g : !g;
+    const tags = ftProductTags(p);
+    if(scope==='notag') return !tags.length;
+    return scope.startsWith('tag:') ? tags.includes(scope.slice(4)) : true;
   }).map(p=>({
     product:p,
     result: skuComputeRunStatus(p, st.fileMap, platform, mgr),
@@ -39622,6 +39832,8 @@ function renderFtPlatform(){
       </div>
       `}
 
+      ${renderFtTagFramesSection(st, platform, mgr)}
+
       <div class="ft-sec">
         <div class="ft-sec-title">Gift Frames</div>
         <div class="ft-hint" style="margin-bottom:8px">Gift Frame เป็น Override เฉพาะ SKU ที่เลือก ใช้ได้ทั้ง Single Frame และ Warranty Routing — ไม่ใช่ Frame Mode แยกต่างหาก</div>
@@ -39714,7 +39926,7 @@ function renderFtPlatform(){
           <div class="ftp-runresult">
             <div class="ftp-runresult-title">${lastRun.failed ? `${lastRun.completed} Completed · ${lastRun.failed} Failed` : `${lastRun.completed} / ${lastRun.total} Completed`}</div>
             <div class="ftp-runresult-actions">
-              ${lastRun.zipUrl ? `<a class="ft-btn ft-btn-secondary" href="${lastRun.zipUrl}" download="Platform_Run_${escAttr(platform.code||platform.name)}${st.runScope==='group'?'_Group':st.runScope==='normal'?'_Normal':''}.zip" style="text-decoration:none">⬇ Download ZIP</a>` : ''}
+              ${lastRun.zipUrl ? `<a class="ft-btn ft-btn-secondary" href="${lastRun.zipUrl}" download="Platform_Run_${escAttr(platform.code||platform.name)}${String(st.runScope||'').startsWith('tag:')?'_'+escAttr(st.runScope.slice(4).replace(/[\\/:*?"<>|\s]+/g,'-')):st.runScope==='notag'?'_NoTag':''}.zip" style="text-decoration:none">⬇ Download ZIP</a>` : ''}
               ${lastRun.failed ? `<button type="button" class="ft-btn ft-btn-secondary" id="ftpRetryFailed">↻ Retry Failed (${lastRun.failed})</button>` : ''}
             </div>
           </div>
@@ -40080,6 +40292,7 @@ function bindFtPlatform(){
   // §Make Gift Frame Upload UI Match Warranty Frame UI: "+ Add Gift Frame" now creates the row inline
   // (name only, like "+ Add Warranty Profile" jumping straight to a usable entry) — Frame image and SKU
   // assignment are then filled in on the row itself via Upload/Replace and Edit SKUs, never a big modal.
+  try{ const _p = skuFindPlatform(ftPlatformState().platformId); if(_p) bindFtTagFrames(ftPlatformState(), _p, ftFrameMgrFor(_p.id)); }catch(e){ console.warn('bindFtTagFrames', e); }
   document.querySelectorAll('[data-ftgscope]').forEach(el=>el.addEventListener('click', ()=>{
     const s2 = ftPlatformState(); s2.runScope = el.dataset.ftgscope; s2.previewCache = {}; s2.currentIndex = 0; s2._autoPreviewKey = undefined; s2.lastRun = null; render(); }));
   document.getElementById('fmAddGiftFrame')?.addEventListener('click', ()=>{
