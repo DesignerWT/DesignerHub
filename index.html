@@ -159,6 +159,7 @@ body{
 .tg-only{display:flex!important;flex-direction:row!important;align-items:center;gap:5px;font-size:11.5px;margin:0;white-space:nowrap}.tg-only input{width:auto!important;min-height:0!important;margin:0}
 .ftp-gfb{display:block;font-size:10px;font-weight:600;color:#7C3AED;margin-top:2px}
 .ftg-scoperow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.ftp-toprow{min-width:0}.ftp-toprow .pdir-quickfilters{margin-bottom:10px}
 .ftg-scopelbl{font-size:12px;font-weight:800;color:#5B21B6}
 .ftg-scope em{font-style:normal;margin-left:3px;opacity:.75}
 .ftg-scope.active{background:#7C3AED!important;color:#fff!important;border-color:#7C3AED!important}
@@ -38706,6 +38707,7 @@ function renderFtWorkspace(mode, extra){
       <!-- §DEV FIX — PLATFORM RUN PREVIEW / READY DATASET §4: Ready is the default/normal Preview
            dataset (same as ZIP/Run); Issues/All are inspection-only switches — they never change what
            ZIP All or Run actually process. -->
+      <div class="ftp-toprow"><!-- ONE grid row (Run: + Ready/Issues/All) — a second row broke the workspace grid (canvas squashed) -->
       ${(()=>{ const pst = ftPlatformState(), pl = skuFindPlatform(pst.platformId); if(!pl) return '';
         const sel = ftPlatformSelectedProducts(pst.platformId), tags = [...new Set(sel.flatMap(p=>ftProductTags(p)))].sort();
         if(!tags.length){ if(pst.runScope && pst.runScope!=='all') pst.runScope = 'all'; return ''; }
@@ -38715,7 +38717,7 @@ function renderFtWorkspace(mode, extra){
         <div class="qf-pill ${st.previewFilter==='ready'?'active':''}" data-ftpprevfilter="ready">Ready ${extra.readyCount}</div>
         <div class="qf-pill ${st.previewFilter==='issues'?'active':''}" data-ftpprevfilter="issues">Issues ${extra.issueCount}</div>
         <div class="qf-pill ${st.previewFilter==='all'?'active':''}" data-ftpprevfilter="all">All ${extra.readyCount + extra.issueCount}</div>
-      </div>` : ''}
+      </div></div>` : ''}
       <div class="ft-canvas-wrap">
         <div class="ft-preview-label">Live Preview</div>
         <div class="ft-canvas-stack">
