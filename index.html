@@ -190,6 +190,7 @@ body{
 .ftpr-grid input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .ftpr-grid .ftp-select{height:34px;margin:0;font-size:11px}
 .ftpr-pos{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
+.ftpr-skip{margin:10px 0 2px;font-size:11px;font-weight:700;color:var(--ink)}
 .ftpr-pos-h{font-size:11px;font-weight:800;color:#4338CA;cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:4px 0}
 .ftpr-pos-h::-webkit-details-marker{display:none}
 .ftpr-pos-h>span:first-child::before{content:'▸ ';color:#94A3B8}.ftpr-pos[open]>.ftpr-pos-h>span:first-child::before{content:'▾ '}
@@ -6582,6 +6583,7 @@ function awPartActionsHTML(t, i){
   const canSub = awRowCanSend(t, s2, i), canRv = awCanReview(t);
   return `${x.url ? `<a class="btn btn-sm btn-ghost" href="${escAttr(x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">เปิดลิงก์ ↗</a>` : ''}
     ${canRv && s2==='submitted' ? `<button type="button" class="btn btn-sm awp-ok" data-awpok="${t.task_id}|${i}">✓ ผ่าน</button><button type="button" class="btn btn-sm awp-fix" data-awpfix="${t.task_id}|${i}">✎ ขอแก้</button>` : ''}
+    ${(s2==='approved' || s2==='submitted') && (isLead() || extIsBriefOwner(t) || t.assigned_user_name===STATE.auth.identity) ? `<button type="button" class="btn btn-sm btn-ghost awp-reset" data-awpreset="${t.task_id}|${i}" title="ล้างสถานะ AW นี้กลับเป็น “ยังไม่ส่ง” (ใช้เมื่อสถานะผิด — เช่น AW ที่เพิ่มใหม่ขึ้นผ่านเอง)">↺ รีเซ็ต</button>` : ''}
     ${awCanUndoFix(t) && s2==='revision' ? `<button type="button" class="btn btn-sm btn-ghost awp-undo" data-awpundo="${t.task_id}|${i}" title="กดผิด / ไม่ต้องแก้แล้ว? ย้อนกลับเป็น &quot;ส่งแล้ว · รอตรวจ&quot; (เจ้าของงาน ดีไซน์เนอร์ หรือ Lead)">↩ ยกเลิกขอแก้</button>` : ''}
     ${canSub && s2!=='approved' ? `<span class="awp-send"><input type="url" id="awp_${t.task_id}_${i}" placeholder="วางลิงก์ AW นี้" value=""><button type="button" class="btn btn-sm btn-primary" data-awpsend="${t.task_id}|${i}">${s2==='submitted'?'ส่งใหม่':s2==='revision'?'ส่งแก้':'ส่ง AW นี้'}</button></span>` : ''}`;
 }
@@ -6616,6 +6618,7 @@ function renderAwPartsPanel(t){
       <div class="awp-acts">
         ${x.url ? `<a class="btn btn-sm btn-ghost" href="${escAttr(x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">เปิดลิงก์ ↗</a>` : ''}
         ${canRv && s2==='submitted' ? `<button type="button" class="btn btn-sm awp-ok" data-awpok="${t.task_id}|${i}">✓ ผ่าน</button><button type="button" class="btn btn-sm awp-fix" data-awpfix="${t.task_id}|${i}">✎ ขอแก้</button>` : ''}
+    ${(s2==='approved' || s2==='submitted') && (isLead() || extIsBriefOwner(t) || t.assigned_user_name===STATE.auth.identity) ? `<button type="button" class="btn btn-sm btn-ghost awp-reset" data-awpreset="${t.task_id}|${i}" title="ล้างสถานะ AW นี้กลับเป็น “ยังไม่ส่ง” (ใช้เมื่อสถานะผิด — เช่น AW ที่เพิ่มใหม่ขึ้นผ่านเอง)">↺ รีเซ็ต</button>` : ''}
     ${awCanUndoFix(t) && s2==='revision' ? `<button type="button" class="btn btn-sm btn-ghost awp-undo" data-awpundo="${t.task_id}|${i}" title="กดผิด / ไม่ต้องแก้แล้ว? ย้อนกลับเป็น &quot;ส่งแล้ว · รอตรวจ&quot; (เจ้าของงาน ดีไซน์เนอร์ หรือ Lead)">↩ ยกเลิกขอแก้</button>` : ''}
         ${canSubRow(s2) && s2!=='approved' ? `<span class="awp-send"><input type="url" id="awp_${t.task_id}_${i}" placeholder="วางลิงก์ AW นี้" value="${escAttr(s2==='revision'||s2==='todo'?'':x.url||'')}"><button type="button" class="btn btn-sm btn-primary" data-awpsend="${t.task_id}|${i}">${s2==='submitted'?'ส่งใหม่':s2==='revision'?'ส่งแก้':'ส่ง AW นี้'}</button></span>` : ''}
       </div></div>`; };
@@ -6797,6 +6800,16 @@ function bindAwParts(){
       const by = STATE.auth.user?.name || STATE.auth.identity || 'system';
       aw.name = name; (t.review_history=t.review_history||[]).push({timestamp:new Date().toISOString(), action:'AW_RENAME', comment:`AW${String(idx+1).padStart(2,'0')}: “${old||'—'}” → “${name||'—'}”`, by});
       saveTasks().then(ok=>{ if(ok===false){ aw.name = old; t.review_history.pop(); toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'); } else toast('แก้ชื่อ Artwork แล้ว'); render(); });
+      return; }
+    const rs = e.target.closest('[data-awpreset]');
+    if(rs){ e.preventDefault(); e.stopPropagation();
+      const [rid, ri] = rs.dataset.awpreset.split('|'), idx = Number(ri), t = STATE.tasks.find(x=>x.task_id===rid); if(!t) return;
+      if(!(isLead() || extIsBriefOwner(t) || t.assigned_user_name===STATE.auth.identity)) return toast('รีเซ็ตได้เฉพาะ Lead, เจ้าของบรีฟ หรือ Designer ของงานนี้');
+      const lbl = awPartLabel(t, idx), cur = awParts(t)[idx]; if(!cur) return;
+      if(!confirm(`รีเซ็ต ${lbl} กลับเป็น “ยังไม่ส่ง”?\nสถานะเดิม: ${cur.status==='approved'?'ผ่านแล้ว':'ส่งแล้ว'}${cur.url?`\nลิงก์เดิม: ${cur.url}`:''}`)) return;
+      const by = STATE.auth.user?.name || STATE.auth.identity || 'system';
+      awPartsSave(t, ()=>{ const np = Object.assign({}, awParts(t)); delete np[idx]; t.aw_parts = np;
+        (t.review_history=t.review_history||[]).push({timestamp:new Date().toISOString(), action:'AW_PART_RESET', comment:`${lbl} รีเซ็ตเป็น “ยังไม่ส่ง” (เดิม: ${cur.status}${cur.url?` · ${cur.url}`:''})`, by}); }, `↺ รีเซ็ต ${lbl} แล้ว`);
       return; }
     const b = e.target.closest('[data-awpsend],[data-awpok],[data-awpfix],[data-awpundo]'); if(!b) return;
     e.preventDefault(); e.stopPropagation();
@@ -23599,7 +23612,16 @@ function applyScopeChange(t, type, newVal, reason, requestedBy, who){
   const changeId = genId('SC');
   sc.changes.push({id:changeId, type, delta:actualDelta, before:beforeVal, after:afterVal,
     reason, requestedBy, recordedBy:who, createdAt:nowIso()});
+  const _awActBefore = (t.artworks||[]).filter(a=>a.status!=='cancelled').length;
   if(type==='artwork') syncArtworkCardsToScope(t, changeId, reason);
+  // Krissha: "เพิ่ม AW แล้ว มันขึ้นผ่านเลย ยังไม่ได้วางลิงก์ และลบไม่ได้" — a hand-in (aw_parts) left behind by an AW that was
+  // cut earlier (e.g. Edit Quantity 14 → 12) used to re-attach to the NEW card that took its number. New cards always
+  // start clean, and no hand-in is kept beyond the cards that exist.
+  if(type==='artwork' && t.aw_parts && typeof t.aw_parts==='object'){
+    const m = (t.artworks||[]).filter(a=>a.status!=='cancelled').length;
+    for(let k=_awActBefore; k<m; k++) delete t.aw_parts[k];
+    Object.keys(t.aw_parts).forEach(k=>{ if(Number(k)>=m) delete t.aw_parts[k]; });
+  }
   const beforePts = appliedPoints(t);
   syncScopeToLegacyFieldsAndRecalcPoints(t); // §08: same pointsForTask()/resizePoints() engine
   const afterPts = appliedPoints(t);
@@ -36303,7 +36325,8 @@ function ftPriceAnalyze(text, platformId){
   const idx = ftPriceProductIndex(platformId), seen = new Map(), out = {ok:[], empty:[], notfound:[], bad:[], warn:[], dup:[]};
   for(let i=start;i<rows.length;i++){
     const r = rows[i], line = i+1;
-    const rawId = cId>=0 ? r[cId] : '', rawSku = cSku>=0 ? r[cSku] : '', rawSale = r[cSale]||'', rawReg = cReg>=0 ? (r[cReg]||'') : '';
+    const noP = v=>{ const x = String(v||'').trim(); return /^[-–—]*$/.test(x) || /^0+([.,]0+)?$/.test(x.replace(/[,\s฿]/g,'')) ? '' : x; }; // 0 / - / blank = ไม่มีราคา
+    const rawId = cId>=0 ? r[cId] : '', rawSku = cSku>=0 ? r[cSku] : '', rawSale = noP(r[cSale]), rawReg = cReg>=0 ? noP(r[cReg]) : '';
     let pid = rawId && skuFindProduct(rawId) ? rawId : '';
     let ambig = false;
     if(!pid && rawSku){ pid = idx.get(ftPriceSkuKey(rawSku)) || ''; if(pid==='__AMBIG__'){ pid = ''; ambig = true; } }
@@ -36410,6 +36433,17 @@ function openFtPriceImport(platformId, onDone){
   });
   document.body.appendChild(m); draw();
 }
+// Krissha: "ถ้าราคาไม่ครบ มันจะข้ามไปเลยได้มั้ย" — with skip on (default), a SKU whose price is incomplete for the chosen
+// แบบราคา is left out of Run / ZIP / Export (shown under Issues with the reason) instead of getting a frame with an
+// empty price. ราคาลดอย่างเดียว → needs ราคาลด · ราคาลด + ราคาปกติ → needs both.
+function ftPriceIncomplete(item, platformId){
+  const P = ftPriceState(); if(P.mode==='off') return false;
+  const pr = ftPriceFor(item, platformId);
+  if(!pr || pr.sale==null) return 'ไม่มีราคาลด';
+  if(P.mode==='both' && pr.regular==null) return 'ไม่มีราคาปกติ';
+  return false;
+}
+function ftPriceSkipOn(){ const P = ftPriceState(); return P.mode!=='off' && P.skipIncomplete!==false; }
 let FT_PRICE_BOXES = {}; // last drawn boxes (fractions of canvas) — used for click-and-drag on the preview
 function ftDrawPrice(ctx, w, h, opts){
   const P = ftPriceState(); if(P.mode==='off') return;
@@ -36525,6 +36559,9 @@ function renderFtPriceSection(mode){
       </div>
       ${P.mode==='both' && pr && pr.regular!=null && pr.sale!=null && pr.regular<=pr.sale ? `<div class="ftpr-warn">⚠ ราคาปกติต้องมากกว่าราคาลด</div>` : ''}
     </div>` : ''}
+    <label class="ft-checkline ftpr-skip"><input type="checkbox" id="ftPrSkip" ${P.skipIncomplete!==false?'checked':''}> ข้าม SKU ที่ราคาไม่ครบ (ไม่รัน / ไม่ Export)${(()=>{ if(P.skipIncomplete===false) return '';
+      const n = mode==='platform' ? ftPlatformComputeMatches().filter(m=>m.result.noPrice).length : items.filter(it=>ftPriceIncomplete(it, platId)).length;
+      return n ? ` <span class="ftpr-miss">ข้าม ${n}</span>` : ''; })()}</label>
     ${posBlock('sale', 'ตำแหน่ง “ราคาลด”')}
     ${P.mode==='both' ? posBlock('regular', 'ตำแหน่ง “ราคาปกติ”') : ''}
     ${P.mode==='both' ? `<label class="ft-checkline" style="margin-top:8px"><input type="checkbox" id="ftPrStrike" ${P.strike?'checked':''}> ขีดฆ่าราคาปกติ</label>` : ''}
@@ -36545,7 +36582,7 @@ function bindFtPriceSection(mode){
   const P = ftPriceState(), st = ftStateFor(mode), cur = (st.items||[])[st.currentIndex] || null;
   const frameId = ftFrameIdFor(mode, st, cur);
   const lay = ()=>ftPriceLayoutFor(frameId, P.mode);
-  root.querySelectorAll('[data-ftprmode]').forEach(b=>b.addEventListener('click', ()=>{ P.mode = b.dataset.ftprmode; saveFtPrice(); ftPriceRefresh(mode); }));
+  root.querySelectorAll('[data-ftprmode]').forEach(b=>b.addEventListener('click', ()=>{ P.mode = b.dataset.ftprmode; saveFtPrice(); if(mode==='platform') render(); else ftPriceRefresh(mode); }));
   root.querySelectorAll('[data-ftprf]').forEach(el=>{
     const [key, f] = el.dataset.ftprf.split(':');
     const apply = ()=>{
@@ -36564,6 +36601,7 @@ function bindFtPriceSection(mode){
     root.querySelectorAll(`[data-ftprf="${key}:${f}"]`).forEach(o=>o.value = Math.round(L[f]));
     ftRedrawCanvas(); saveFtPrice();
   }));
+  root.querySelector('#ftPrSkip')?.addEventListener('change', e=>{ P.skipIncomplete = e.target.checked; saveFtPrice(); if(mode==='platform'){ st.previewCache = {}; render(); } else ftPriceRefresh(mode); });
   root.querySelector('#ftPrStrike')?.addEventListener('change', e=>{ P.strike = e.target.checked; saveFtPrice(); ftRedrawCanvas(); });
   const setCur = ()=>{
     if(!cur) return;
@@ -36585,7 +36623,7 @@ function bindFtPriceSection(mode){
   root.querySelectorAll('[data-ftpraction]').forEach(b=>b.addEventListener('click', ()=>{
     const a = b.dataset.ftpraction;
     if(a==='sheet'){ ftPriceDownloadSheet(ftPricePlatformFor(mode, st)); return; }
-    if(a==='csv'){ openFtPriceImport(ftPricePlatformFor(mode, st), ()=>ftPriceRefresh(mode)); return; }
+    if(a==='csv'){ openFtPriceImport(ftPricePlatformFor(mode, st), ()=>{ if(mode==='platform') render(); else ftPriceRefresh(mode); }); return; }
     if(a==='import'){
       const r = ftPriceParse(root.querySelector('#ftPrPaste')?.value);
       if(!r.rows) return toast('ไม่พบข้อมูลราคา — รูปแบบ: SKU | ราคาลด | ราคาปกติ');
@@ -39606,10 +39644,14 @@ function ftPlatformComputeMatches(){
     const tags = ftProductTags(p);
     if(scope==='notag') return !tags.length;
     return scope.startsWith('tag:') ? tags.includes(scope.slice(4)) : true;
-  }).map(p=>({
-    product:p,
-    result: skuComputeRunStatus(p, st.fileMap, platform, mgr),
-  }));
+  }).map(p=>{
+    let result = skuComputeRunStatus(p, st.fileMap, platform, mgr);
+    if(result.status==='READY' && ftPriceSkipOn()){
+      const why = ftPriceIncomplete({productId:p.id, id:p.id, sku:p.primarySku}, st.platformId);
+      if(why) result = Object.assign({}, result, {status:'CHECK_REQUIRED', noPrice:true, reason:`ราคาไม่ครบ (${why}) — ข้ามไม่รัน · ปิดได้ที่ “ราคาบนเฟรม”`});
+    }
+    return {product:p, result};
+  });
 }
 function ftPlatformCounts(matches){
   const c = {READY:0, MISSING:0, CHECK_REQUIRED:0, HOLD:0, ARCHIVED:0, NEEDS_SETUP:0};
@@ -40631,7 +40673,8 @@ function ftDownloadDataUrl(dataUrl, filename){
 // .status field at all, so this is a no-op for them exactly as before.
 function ftExportableItems(mode){
   const st = ftStateFor(mode);
-  return st.items.filter(it=>!it.status || it.status==='READY');
+  const pid = ftPricePlatformFor(mode, st), skip = mode!=='platform' && ftPriceSkipOn();
+  return st.items.filter(it=>(!it.status || it.status==='READY') && !(skip && ftPriceIncomplete(it, pid)));
 }
 // §DEV FIX — OUTPUT-LEVEL BUGS (P1-6): Export previously composed synchronously, trusting ftEnsureImage's
 // fire-and-forget cache — if the Frame or Product photo hadn't actually finished decoding yet (a fast
