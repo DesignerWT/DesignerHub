@@ -36170,11 +36170,26 @@ function ftPriceDefaultLayout(kind){
   return {sale:{x:1656, y:1660, size:250, maxW:640, color:'#FFFFFF', align:'center', weight:800},
           regular:{x:1800, y:1885, size:80, maxW:300, color:'#FFFFFF', align:'center', weight:600}};
 }
+// Frames on the same Platform share a "Platform default" (set by “ใช้กับทุกเฟรม”) — a frame that has never been adjusted
+// starts from it instead of the built-in position.
+function ftPricePlatformOfFrame(frameId){ const m = String(frameId||'').match(/^platform:([^:]+):/); return m ? m[1] : ''; }
 function ftPriceLayoutFor(frameId, kind){
   const P = ftPriceState(), k = kind==='sale' ? 'sale' : 'both';
   const byFrame = P.layouts[frameId] || (P.layouts[frameId] = {});
-  if(!byFrame[k]) byFrame[k] = ftPriceDefaultLayout(k);
+  if(!byFrame[k]){ const d = ((P.platformDefaults||{})[ftPricePlatformOfFrame(frameId)]||{})[k];
+    byFrame[k] = d ? JSON.parse(JSON.stringify(d)) : ftPriceDefaultLayout(k); }
   return byFrame[k];
+}
+// Krissha: "ปรับตำแหน่งราคา สี ใช้กับทั้งหมด ได้มั้ย" — copy this frame's price position / size / colour / font to every frame
+// of the same Platform (Main, every Warranty, Gift, Tag frames — including ones not uploaded yet) for the current แบบราคา.
+function ftPriceApplyToAllFrames(frameId){
+  const P = ftPriceState(), k = P.mode==='sale' ? 'sale' : 'both', src = ftPriceLayoutFor(frameId, P.mode);
+  const pid = ftPricePlatformOfFrame(frameId), copy = ()=>JSON.parse(JSON.stringify(src));
+  let n = 0;
+  Object.keys(P.layouts).forEach(fid=>{ if(fid!==frameId && (pid ? ftPricePlatformOfFrame(fid)===pid : true)){ (P.layouts[fid] = P.layouts[fid]||{})[k] = copy(); n++; } });
+  if(pid){ P.platformDefaults = P.platformDefaults || {}; (P.platformDefaults[pid] = P.platformDefaults[pid] || {})[k] = copy(); }
+  saveFtPrice();
+  return n;
 }
 function ftPriceKeysOf(item){
   if(!item) return [];
@@ -36565,7 +36580,8 @@ function renderFtPriceSection(mode){
     ${posBlock('sale', 'ตำแหน่ง “ราคาลด”')}
     ${P.mode==='both' ? posBlock('regular', 'ตำแหน่ง “ราคาปกติ”') : ''}
     ${P.mode==='both' ? `<label class="ft-checkline" style="margin-top:8px"><input type="checkbox" id="ftPrStrike" ${P.strike?'checked':''}> ขีดฆ่าราคาปกติ</label>` : ''}
-    <button type="button" class="ft-btn ft-btn-secondary ft-btn-block" data-ftpraction="resetpos" style="margin-top:8px">↺ รีเซ็ตตำแหน่งราคา</button>
+    <button type="button" class="ft-btn ft-btn-primary ft-btn-block" data-ftpraction="applyall" style="margin-top:10px" title="คัดลอกตำแหน่ง ขนาด สี จัดชิด ความหนา ของเฟรมนี้ ไปทุกเฟรมของ Platform เดียวกัน (Main / Warranty / Gift / แท็ก)">⧉ ใช้ตำแหน่ง + สีนี้กับทุกเฟรม</button>
+    <button type="button" class="ft-btn ft-btn-secondary ft-btn-block" data-ftpraction="resetpos" style="margin-top:6px">↺ รีเซ็ตตำแหน่งราคา</button>
     <div class="ft-hint">ลากตัวเลขบนภาพเพื่อย้ายได้เลย · ตำแหน่งบันทึกแยกต่อเฟรม และแยกแบบ มี / ไม่มีราคาปกติ · ใช้ร่วมกันทั้งทีม</div>`}
   </div>`;
 }
@@ -36633,6 +36649,11 @@ function bindFtPriceSection(mode){
     } else if(a==='clear'){
       if(!confirm('ล้างรายการราคาทั้งหมด?')) return;
       P.list = {}; saveFtPrice(); ftPriceRefresh(mode);
+    } else if(a==='applyall'){
+      const pl = skuFindPlatform(ftPricePlatformOfFrame(frameId));
+      if(!confirm(`ใช้ตำแหน่ง ขนาด และสีราคาของเฟรมนี้ กับทุกเฟรม${pl?` ของ ${pl.name}`:''}?\n(แบบ: ${P.mode==='sale'?'ราคาลดอย่างเดียว':'ราคาลด + ราคาปกติ'} · เฟรมที่เพิ่มทีหลังก็ใช้ค่านี้)`)) return;
+      const n = ftPriceApplyToAllFrames(frameId); st.previewCache = {};
+      toast(`ใช้กับทุกเฟรมแล้ว${n?` (${n} เฟรมที่เคยตั้งไว้ถูกแทนที่)`:''}`); ftPriceRefresh(mode);
     } else if(a==='resetpos'){
       const byFrame = P.layouts[frameId] || (P.layouts[frameId] = {});
       byFrame[P.mode==='sale'?'sale':'both'] = ftPriceDefaultLayout(P.mode==='sale'?'sale':'both');
