@@ -4439,11 +4439,17 @@ select.ss-xrole-add{width:auto!important;min-height:0;padding:3px 24px 3px 9px!i
 /* Krissha: "อันไหนผ่านแล้ว เป็นกล่องเขียวอ่อนๆ" */
 .aw-card.awst-approved{background:#F0FDF4!important;border-color:#86EFAC!important}
 .aw-card.awst-approved .aw-card-num{background:#16A34A!important}
+.aw-part > .awp-open{order:0}
+/* Krissha: "เอาไว้หลังชื่อ AW · อยากให้ไม่เกิน 2 บรรทัด" — 🔗 sits on line 1 next to the name */
+.awp-open.awp-open-top{margin-left:10px;min-width:0!important;min-height:28px!important;padding:0 12px!important;font-size:12px!important;flex:none}
+.awp-acts:empty{display:none!important}
 .awp-open{display:inline-flex!important;align-items:center;gap:6px;min-height:34px!important;font-size:12.5px!important;border-radius:9px!important;background:#EFF6FF!important;color:#1D4ED8!important;border:1px solid #BFDBFE!important;font-weight:800;padding:0 16px!important;min-width:150px;justify-content:center;text-decoration:none!important;box-shadow:none}
 .awp-open:hover{background:#DBEAFE!important;border-color:#93C5FD!important;color:#1E40AF!important}
 .awp-editlink{border:1px dashed #94A3B8!important;background:#fff!important;color:#475569!important;font-weight:700}
 .awp-editlink:hover{border-color:#64748B!important;color:#1E293B!important}
 .awp-send[hidden],.awp-editlink[hidden]{display:none!important}
+.aw-compact .aw-card{position:relative;padding-right:44px!important}
+.aw-more.aw-more-corner{position:absolute;top:8px;right:8px;width:30px;height:28px;font-size:17px;line-height:24px;border-radius:8px}
 .aw-namebtns{display:inline-flex;gap:5px;margin-left:8px;flex:none}
 .aw-nbtn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 9px;font:inherit;font-size:11.5px;font-weight:700;color:#4F46E5;cursor:pointer;white-space:nowrap}
 .aw-nbtn:hover{background:#EEF2FF;border-color:#A5B4FC}.aw-nbtn.del{color:#B91C1C}.aw-nbtn.del:hover{background:#FEF2F2;border-color:#FCA5A5}
@@ -6639,11 +6645,12 @@ function awPartChipHTML(x){
 // Krissha — "โดนสั่งแก้ แล้วจะส่งงานยังไง": an AW sent back with "ขอแก้" after the whole task was handed in can be
 // re-sent on its own row (the rest of the task stays in review).
 function awRowCanSend(t, s2, i){ return (i===undefined ? awCanSubmit(t) : awCanSubmitPart(t, i)) && (['new','in_progress','revision'].includes(t.review_status) || (s2==='revision' && designerHandoff(t))); }
-function awPartActionsHTML(t, i){
+function awOpenLinkHTML(t, i){ const x = awParts(t)[i]||{}; return x.url ? `<a class="btn btn-sm awp-open" href="${escAttr(x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="${escAttr(x.url)}">🔗 เปิดลิงก์ AW ↗</a>` : ''; }
+function awPartActionsHTML(t, i, noOpen){
   const x = awParts(t)[i]||{}, s2 = x.status||'todo';
   const canSub = awRowCanSend(t, s2, i), canRv = awCanReview(t);
   // Krissha: "ส่งลิงก์แล้วไม่ต้องขึ้นช่องใส่ลิงก์ แต่มีปุ่มแก้ไขลิงก์ กรณีส่งผิด จนกว่าจะโดนแก้ · ปุ่มเปิดลิงก์ให้ชัดกว่านี้ ยาวขึ้น สีฟ้า"
-  return `${x.url ? `<a class="btn btn-sm awp-open" href="${escAttr(x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="${escAttr(x.url)}">🔗 เปิดลิงก์ AW ↗</a>` : ''}
+  return `${noOpen ? '' : awOpenLinkHTML(t, i)}
     ${canRv && s2==='submitted' ? `<button type="button" class="btn btn-sm awp-ok" data-awpok="${t.task_id}|${i}">✓ ผ่าน</button><button type="button" class="btn btn-sm awp-fix" data-awpfix="${t.task_id}|${i}">✎ ขอแก้</button>` : ''}
     ${awCanUndoFix(t) && s2==='revision' ? `<button type="button" class="btn btn-sm btn-ghost awp-undo" data-awpundo="${t.task_id}|${i}" title="กดผิด / ไม่ต้องแก้แล้ว? ย้อนกลับเป็น &quot;ส่งแล้ว · รอตรวจ&quot; (เจ้าของงาน ดีไซน์เนอร์ หรือ Lead)">↩ ยกเลิกขอแก้</button>` : ''}
     ${canSub && s2==='submitted' ? `<button type="button" class="btn btn-sm awp-editlink" data-awpedit="${t.task_id}|${i}" title="ส่งลิงก์ผิด? แก้เป็นลิงก์ที่ถูก (ยังรอตรวจเหมือนเดิม)">✎ แก้ไขลิงก์</button>
@@ -24436,13 +24443,14 @@ function renderArtworkChecklistCard(t){
       return `<div class="aw-card ${i===activeIdx?'active':''} ${px&&px.status?'awst-'+px.status:''}" style="${perArtwork?'cursor:pointer':'cursor:default'}" ${perArtwork?`data-taskwsartwork="${i}"`:''}>
         <div class="aw-card-num">${String(pIdx+1).padStart(2,'0')}</div>
         <div class="aw-card-body">
-          <div class="aw-card-name ${aw.name?'':'aw-noname'}"><span class="aw-name-txt" title="${escAttr(aw.name||'')}">${aw.name && aw.name.trim() ? escAttr(aw.name) : 'ยังไม่ได้ตั้งชื่อ'}</span>${(()=>{
+          <div class="aw-card-name ${aw.name?'':'aw-noname'}"><span class="aw-name-txt" title="${escAttr(aw.name||'')}">${aw.name && aw.name.trim() ? escAttr(aw.name) : 'ยังไม่ได้ตั้งชื่อ'}</span>${parts && pIdx>=0 ? awOpenLinkHTML(t, pIdx).replace('class="btn btn-sm awp-open"','class="btn btn-sm awp-open awp-open-top"') : ''}${(()=>{
             // Krissha: "ทำให้ชื่อไม่หาย ให้แสดงครบ เมนูลบ หรือแก้ไขชื่อ อาจใช้เป็นจุดสามจุดแทน" — ✎ / 🗑 / ↺ live in one ⋯ menu
             const st2 = awParts(t)[pIdx]?.status, canRn = awCanRename(t), canDel = awCanDelete(t) && awPartsCount(t)>1 && st2!=='approved';
             const canRs = (st2==='approved' || st2==='submitted') && (isLead() || extIsBriefOwner(t) || t.assigned_user_name===STATE.auth.identity);
             if(!canRn && !canDel && !canRs) return '';
             // Krissha: "ทำเป็น 2 บรรทัด บรรทัดบนเป็นชื่อ AW มีปุ่มแก้ไขชื่อ และลบ AW · บรรทัดที่ 2 เป็นส่วนที่เหลือทั้งหมด"
-            return `<span class="aw-namebtns">${canRn?`<button type="button" class="aw-nbtn" data-awrename="${t.task_id}|${i}" title="แก้ชื่อ Artwork">✎ แก้ชื่อ</button>`:''}${canRs?`<button type="button" class="aw-nbtn" data-awpreset="${t.task_id}|${pIdx}" title="ล้างสถานะกลับเป็น “ยังไม่ส่ง”">↺ รีเซ็ต</button>`:''}${canDel?`<button type="button" class="aw-nbtn del" data-awdel="${t.task_id}|${i}|${pIdx}" title="ลบ Artwork นี้">🗑 ลบ</button>`:''}</span>`; })()}</div>
+            // Krissha (later): "เมนู แก้ชื่อ ลบ AW รีเซ็ต ไปรวมเป็นจุดสามจุด มุมขวาบนของกล่อง"
+            return `<button type="button" class="aw-more aw-more-corner" data-awmore="${t.task_id}|${i}|${pIdx}|${canRn?1:0}${canDel?1:0}${canRs?1:0}" title="แก้ชื่อ / รีเซ็ต / ลบ" aria-label="เมนู AW">⋯</button>`; })()}</div>
           <div class="aw-card-meta">${metaLine || '—'}</div>
         </div>
         <span class="aw-status-chip ${meta.cls}">${meta.icon} ${meta.label}</span>
@@ -24452,7 +24460,7 @@ function renderArtworkChecklistCard(t){
           ${px&&px.at ? `<span class="awp-meta">${px.status==='approved'&&px.rv_by?`ผ่านโดย ${escAttr(px.rv_by)} · `:''}ส่ง ${escAttr(fmtDateTime(px.at))}</span>` : ''}
           ${awResizeCellHTML(t, aw, i)}
           ${awHelperCellHTML(t, aw, i, pIdx)}
-          <span class="awp-acts">${awPartActionsHTML(t, pIdx)}</span></div>` : ''}
+          <span class="awp-acts">${awPartActionsHTML(t, pIdx, true)}</span></div>` : ''}
       </div>`;
     }).join('')}
     ${awCanAdd(t) ? `<button type="button" class="aw-addbtn" data-awadd="${t.task_id}">＋ เพิ่ม Artwork (AW${String(arr.filter(a=>a.status!=='cancelled').length+1).padStart(2,'0')})</button>` : ''}
