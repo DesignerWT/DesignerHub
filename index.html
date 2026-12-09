@@ -4422,6 +4422,32 @@ select.ss-xrole-add{width:auto!important;min-height:0;padding:3px 24px 3px 9px!i
 .aw-card-name:has(.aw-name-txt){display:flex;align-items:center;gap:4px;overflow:visible;min-width:0}
 .aw-name-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .aw-card-name .aw-rename{flex:none}
+/* full AW name + ⋯ menu; the row wraps instead of squeezing the name */
+.aw-compact .aw-card{flex-wrap:wrap!important;row-gap:8px}
+.aw-compact .aw-card-body{flex:1 1 200px!important;min-width:160px!important}
+.aw-compact .aw-card-name,.aw-compact .aw-name-txt{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.aw-name-txt{overflow-wrap:anywhere;line-height:1.35}
+.aw-compact .aw-part{flex:1 1 auto!important;flex-wrap:wrap!important;justify-content:flex-end;row-gap:6px}
+.aw-compact .aw-part .awp-acts{flex-wrap:wrap!important;justify-content:flex-end;row-gap:6px}
+.aw-compact .awp-send input{width:220px}
+/* 2-line AW rows: line 1 = number · name · แก้ชื่อ / รีเซ็ต / ลบ ; line 2 = everything else, same left edge on every row */
+.aw-compact .aw-card{display:flex!important;flex-wrap:wrap!important;align-items:center;row-gap:8px}
+.aw-compact .aw-card-body{flex:1 1 calc(100% - 60px)!important;min-width:0!important}
+.aw-compact .aw-part{flex:1 1 100%!important;margin:0 0 0 46px!important;justify-content:flex-start!important;align-items:center;flex-wrap:wrap!important;gap:8px}
+.aw-compact .aw-part .awp-acts{margin-left:0!important;flex:1 1 auto;display:flex;justify-content:flex-start!important;align-items:center;flex-wrap:wrap!important;gap:6px}
+.aw-compact .awp-send{flex:1 1 260px;display:flex;gap:6px;min-width:220px}.aw-compact .awp-send input{flex:1;width:auto!important;min-width:0}
+/* Krissha: "อันไหนผ่านแล้ว เป็นกล่องเขียวอ่อนๆ" */
+.aw-card.awst-approved{background:#F0FDF4!important;border-color:#86EFAC!important}
+.aw-card.awst-approved .aw-card-num{background:#16A34A!important}
+.aw-namebtns{display:inline-flex;gap:5px;margin-left:8px;flex:none}
+.aw-nbtn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 9px;font:inherit;font-size:11.5px;font-weight:700;color:#4F46E5;cursor:pointer;white-space:nowrap}
+.aw-nbtn:hover{background:#EEF2FF;border-color:#A5B4FC}.aw-nbtn.del{color:#B91C1C}.aw-nbtn.del:hover{background:#FEF2F2;border-color:#FCA5A5}
+@media (max-width:640px){ .aw-compact .aw-part{margin-left:0!important} }
+.aw-more{flex:none;border:1px solid var(--line);background:#fff;border-radius:7px;width:26px;height:24px;line-height:20px;padding:0;font-size:16px;font-weight:800;color:#64748B;cursor:pointer}
+.aw-more:hover{background:#EEF2FF;color:#4F46E5;border-color:#A5B4FC}
+.aw-more-menu{position:absolute;z-index:9500;min-width:170px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.18);padding:5px;display:flex;flex-direction:column}
+.aw-more-menu button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:7px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.aw-more-menu button:hover{background:#F5F7FF}.aw-more-menu button.danger{color:#B91C1C}.aw-more-menu button.danger:hover{background:#FEF2F2}
 .aw-compact .aw-card-body{min-width:90px}
 .aw-compact .aw-hp select{max-width:130px}
 .aw-compact .aw-rename{font-size:0;padding:3px 7px}.aw-compact .aw-rename::before{content:'✎';font-size:12px}
@@ -6385,6 +6411,7 @@ function boardRelation(t){
   if(!t) return null;
   const me = String(STATE.auth.identity||'').toLowerCase(), email = String(STATE.auth.user?.email||'').toLowerCase(), name = String(STATE.auth.user?.name||'').toLowerCase();
   if(extIsBriefOwner(t)) return 'owner';
+  if(typeof awHelpersOf==='function' && STATE.auth.identity && awHelpersOf(t).includes(STATE.auth.identity) && t.assigned_user_name!==STATE.auth.identity) return 'helper';
   if(isTaskCcMe(t)) return 'cc';
   const cb = String(t.created_by_email||'').toLowerCase(); if(cb && (cb===email || cb===me)) return 'creator';
   const rb = String(t.deadline_extension_request?.status==='PENDING' ? (t.deadline_extension_request.requested_by||'') : '').toLowerCase();
@@ -6503,6 +6530,24 @@ function awAskHoursModal(o){
     setTimeout(()=>{ const i = m.querySelector('[data-awh="hrs"]'); i?.focus(); i?.select(); }, 30);
   });
 }
+(function bindAwMoreOnce(){
+  if(window.__awMoreBound) return; window.__awMoreBound = true;
+  const close = ()=>document.getElementById('awMoreMenu')?.remove();
+  document.addEventListener('click', e=>{
+    const b = e.target.closest && e.target.closest('[data-awmore]');
+    if(!b){ if(!(e.target.closest && e.target.closest('#awMoreMenu'))) close(); else setTimeout(close, 0); return; }
+    e.preventDefault(); e.stopPropagation();
+    const was = document.getElementById('awMoreMenu'); if(was && was.dataset.for===b.dataset.awmore){ close(); return; } close();
+    const [tid, ai, pi, flags] = b.dataset.awmore.split('|');
+    const m = document.createElement('div'); m.id = 'awMoreMenu'; m.className = 'aw-more-menu'; m.dataset.for = b.dataset.awmore; m.dataset.at = String(Date.now());
+    m.innerHTML = `${flags[0]==='1'?`<button type="button" data-awrename="${tid}|${ai}">✎ แก้ชื่อ</button>`:''}${flags[2]==='1'?`<button type="button" data-awpreset="${tid}|${pi}">↺ รีเซ็ตสถานะ</button>`:''}${flags[1]==='1'?`<button type="button" class="danger" data-awdel="${tid}|${ai}|${pi}">🗑 ลบ AW นี้</button>`:''}`;
+    document.body.appendChild(m);
+    const r = b.getBoundingClientRect(), mw = m.offsetWidth;
+    m.style.top = (r.bottom + window.scrollY + 4) + 'px';
+    m.style.left = Math.max(8, Math.min(r.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - mw - 8)) + 'px';
+  }, true);
+  window.addEventListener('scroll', ()=>{ const m = document.getElementById('awMoreMenu'); if(m && Date.now()-Number(m.dataset.at||0)>250) close(); }, true);
+})();
 function awCanSetHelper(t){
   if(!STATE.auth.loggedIn || !t || isBoardTaskTerminal(t) || t.cancelled) return false;
   return isLead() || extIsBriefOwner(t) || (STATE.auth.role==='designer' && t.assigned_user_name===STATE.auth.identity);
@@ -6583,7 +6628,6 @@ function awPartActionsHTML(t, i){
   const canSub = awRowCanSend(t, s2, i), canRv = awCanReview(t);
   return `${x.url ? `<a class="btn btn-sm btn-ghost" href="${escAttr(x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">เปิดลิงก์ ↗</a>` : ''}
     ${canRv && s2==='submitted' ? `<button type="button" class="btn btn-sm awp-ok" data-awpok="${t.task_id}|${i}">✓ ผ่าน</button><button type="button" class="btn btn-sm awp-fix" data-awpfix="${t.task_id}|${i}">✎ ขอแก้</button>` : ''}
-    ${(s2==='approved' || s2==='submitted') && (isLead() || extIsBriefOwner(t) || t.assigned_user_name===STATE.auth.identity) ? `<button type="button" class="btn btn-sm btn-ghost awp-reset" data-awpreset="${t.task_id}|${i}" title="ล้างสถานะ AW นี้กลับเป็น “ยังไม่ส่ง” (ใช้เมื่อสถานะผิด — เช่น AW ที่เพิ่มใหม่ขึ้นผ่านเอง)">↺ รีเซ็ต</button>` : ''}
     ${awCanUndoFix(t) && s2==='revision' ? `<button type="button" class="btn btn-sm btn-ghost awp-undo" data-awpundo="${t.task_id}|${i}" title="กดผิด / ไม่ต้องแก้แล้ว? ย้อนกลับเป็น &quot;ส่งแล้ว · รอตรวจ&quot; (เจ้าของงาน ดีไซน์เนอร์ หรือ Lead)">↩ ยกเลิกขอแก้</button>` : ''}
     ${canSub && s2!=='approved' ? `<span class="awp-send"><input type="url" id="awp_${t.task_id}_${i}" placeholder="วางลิงก์ AW นี้" value=""><button type="button" class="btn btn-sm btn-primary" data-awpsend="${t.task_id}|${i}">${s2==='submitted'?'ส่งใหม่':s2==='revision'?'ส่งแก้':'ส่ง AW นี้'}</button></span>` : ''}`;
 }
@@ -6808,7 +6852,7 @@ function bindAwParts(){
       const lbl = awPartLabel(t, idx), cur = awParts(t)[idx]; if(!cur) return;
       if(!confirm(`รีเซ็ต ${lbl} กลับเป็น “ยังไม่ส่ง”?\nสถานะเดิม: ${cur.status==='approved'?'ผ่านแล้ว':'ส่งแล้ว'}${cur.url?`\nลิงก์เดิม: ${cur.url}`:''}`)) return;
       const by = STATE.auth.user?.name || STATE.auth.identity || 'system';
-      awPartsSave(t, ()=>{ const np = Object.assign({}, awParts(t)); delete np[idx]; t.aw_parts = np;
+      awPartsSave(t, ()=>{ const np = Object.assign({}, awParts(t)); np[idx] = {status:'todo', reset_at:new Date().toISOString(), reset_by:by}; t.aw_parts = np;
         (t.review_history=t.review_history||[]).push({timestamp:new Date().toISOString(), action:'AW_PART_RESET', comment:`${lbl} รีเซ็ตเป็น “ยังไม่ส่ง” (เดิม: ${cur.status}${cur.url?` · ${cur.url}`:''})`, by}); }, `↺ รีเซ็ต ${lbl} แล้ว`);
       return; }
     const b = e.target.closest('[data-awpsend],[data-awpok],[data-awpfix],[data-awpundo]'); if(!b) return;
@@ -9711,6 +9755,21 @@ async function updateTaskFields(taskId, patch, opts){
 // edit at the same time (§6's own example, Acceptance Test D) — the write is conflict-checked
 // against this tab's OWN last-known `brief` value instead of a plain field merge, so a genuine
 // same-field conflict is detected and surfaced rather than silently overwritten.
+// BUG FIX (Krissha: "รีเซ็ตแล้วยังขึ้นว่าเสร็จแล้วอยู่ / เพิ่ม AW แล้วขึ้นผ่านเลย"): task docs are written with set(…,{merge:true}),
+// which DEEP-merges maps — a key removed locally (an AW hand-in reset, an AW removed and the rest shifted down, a
+// comment cleared) stayed on the server and came back on the next load. Every key that existed in the baseline but
+// is gone now is sent as an explicit FieldValue.delete() (nested maps too), so the server really drops it.
+function fsWithDeletes(v, base){
+  const del = window.firebase?.firestore?.FieldValue?.delete;
+  const isMap = x=>x && typeof x==='object' && !Array.isArray(x) && !(x instanceof Date) && Object.getPrototypeOf(x)===Object.prototype;
+  if(!del || !isMap(v) || !isMap(base)) return v;
+  const out = Object.assign({}, v);
+  Object.keys(base).forEach(k=>{
+    if(!(k in v)) out[k] = firebase.firestore.FieldValue.delete();
+    else if(isMap(v[k]) && isMap(base[k])) out[k] = fsWithDeletes(v[k], base[k]);
+  });
+  return out;
+}
 function fsClean(v){
   if(v===undefined) return null;
   if(Array.isArray(v)) return v.map(x=>x===undefined ? null : fsClean(x));
@@ -9758,7 +9817,7 @@ async function saveTasksViaDocArchitecture(deletedIds){
       if(JSON.stringify(t[k]) !== JSON.stringify(baseline[k])){
         // Firestore rejects `undefined` anywhere in a write (the whole save fails and the red "เชื่อมต่อ Server
         // ไม่สำเร็จ" banner shows). A field set to undefined is deleted on the server; nested undefined is dropped.
-        patch[k] = t[k]===undefined ? (window.firebase?.firestore?.FieldValue?.delete ? firebase.firestore.FieldValue.delete() : null) : fsClean(t[k]);
+        patch[k] = t[k]===undefined ? (window.firebase?.firestore?.FieldValue?.delete ? firebase.firestore.FieldValue.delete() : null) : fsWithDeletes(fsClean(t[k]), baseline[k]);
       }
     });
     if(!Object.keys(patch).length) continue; // this tab changed nothing on this task — skip it entirely
@@ -11557,9 +11616,20 @@ function clearSavedSession(){ try{ localStorage.removeItem(WT_SESSION_KEY); loca
 // selected month — restoring each only when it's still genuinely valid (e.g. the task/platform still
 // exists), never a stale reference to something deleted since.
 const WT_LAST_NAV_KEY = 'wt_last_nav';
+// BUG FIX (Krissha: "ตอนอยู่หน้าการ์ด เช่น SHP 1212 พอรีเฟรชแล้วมันไปหน้าอื่น"): the last page used to live ONLY in
+// localStorage, shared by every tab — another open tab of the system (which re-renders in the background every minute)
+// overwrote it with ITS page, so a refresh here opened that other page. Now each tab keeps its own page in
+// sessionStorage (survives a refresh of that tab); localStorage is only the fallback for a brand-new tab and is
+// written only by the tab the person is actually looking at.
 function saveNavState(){
   try{
-    localStorage.setItem(WT_LAST_NAV_KEY, JSON.stringify({
+    const json = JSON.stringify(navStateSnapshot());
+    try{ sessionStorage.setItem(WT_LAST_NAV_KEY, json); }catch(e){}
+    if(document.visibilityState==='visible' && (!document.hasFocus || document.hasFocus())) localStorage.setItem(WT_LAST_NAV_KEY, json);
+  }catch(e){}
+}
+function navStateSnapshot(){
+  return ({
       tab: STATE.tab, sideSection: STATE.sideSection,
       detailTaskId: STATE.detailTaskId || null,
       pdpActivePlatformId: STATE.pdpUI ? STATE.pdpUI.activePlatformId : null,
@@ -11568,11 +11638,22 @@ function saveNavState(){
       frameToolSub: STATE.frameTool ? STATE.frameTool.sub : null,
       dashMonth: STATE.dash ? STATE.dash.month : null,
       briefIntakeMonth: STATE.briefIntake ? STATE.briefIntake.month : null,
-    }));
-  }catch(e){}
+      // Krissha: "เวลารีเฟรช ให้อยู่หน้าเดิมที่ค้างอยู่ — เปิดหน้าไหนไว้ ก็อยู่หน้านั้น" — the deeper spots too:
+      profileTab: STATE.kpiUI ? STATE.kpiUI.tab : null,
+      backdated: (typeof GD_BACKDATED_MODE!=='undefined') ? !!GD_BACKDATED_MODE : false,
+      ftPlatformId: STATE.frameTool && STATE.frameTool.platform ? STATE.frameTool.platform.platformId : null,
+      ftPaPlatformId: STATE.frameTool ? STATE.frameTool.paPlatformId || null : null,
+      ftRunScope: STATE.frameTool && STATE.frameTool.platform ? STATE.frameTool.platform.runScope || null : null,
+      pplPlatformId: STATE.platProdUI ? STATE.platProdUI.activePlatformId || null : null,
+      skuPlatformFilterId: STATE.skuUI ? STATE.skuUI.platformFilterId || null : null,
+      teamOv: STATE.teamOv ? {mode:STATE.teamOv.mode, ym:STATE.teamOv.ym, person:STATE.teamOv.person} : null,
+      perfReport: STATE.perfReport ? {ym:STATE.perfReport.ym, person:STATE.perfReport.person} : null,
+      scrollY: Math.round(window.scrollY||0),
+      pageKey: [STATE.tab, STATE.sideSection, STATE.detailTaskId||'', STATE.kpiUI ? STATE.kpiUI.tab : '', STATE.frameTool ? STATE.frameTool.section+'/'+STATE.frameTool.sub : ''].join('|'),
+  });
 }
 function loadNavState(){
-  try{ const raw = localStorage.getItem(WT_LAST_NAV_KEY); const parsed = raw ? JSON.parse(raw) : null; return (parsed && parsed.tab) ? parsed : null; }catch(e){ return null; }
+  try{ let raw = null; try{ raw = sessionStorage.getItem(WT_LAST_NAV_KEY); }catch(e){} if(!raw) raw = localStorage.getItem(WT_LAST_NAV_KEY); const parsed = raw ? JSON.parse(raw) : null; return (parsed && parsed.tab) ? parsed : null; }catch(e){ return null; }
 }
 function restoreSession(){
   let email = null;
@@ -11591,7 +11672,7 @@ function restoreSession(){
     // Only restore a Task Detail that still genuinely exists — never a stale reference to a deleted task.
     if(savedNav.detailTaskId && STATE.tasks.some(t=>t.task_id===savedNav.detailTaskId)){
       STATE.detailTaskId = savedNav.detailTaskId;
-    }
+    } else if(savedNav.detailTaskId){ STATE.__pendingDetail = {id:savedNav.detailTaskId, until:Date.now()+20000}; } // tasks still loading → open it when it arrives
     if(savedNav.pdpActivePlatformId && STATE.pdpPlatforms.some(p=>p.id===savedNav.pdpActivePlatformId)){
       STATE.pdpUI.activePlatformId = savedNav.pdpActivePlatformId;
     }
@@ -11602,6 +11683,19 @@ function restoreSession(){
     if(savedNav.frameToolSub) STATE.frameTool.sub = savedNav.frameToolSub;
     if(savedNav.dashMonth) STATE.dash.month = savedNav.dashMonth;
     if(savedNav.briefIntakeMonth) STATE.briefIntake.month = savedNav.briefIntakeMonth;
+    try{
+      if(savedNav.profileTab && STATE.kpiUI) STATE.kpiUI.tab = savedNav.profileTab;
+      if(savedNav.backdated && typeof GD_BACKDATED_MODE!=='undefined') GD_BACKDATED_MODE = true;
+      const plOk = id=>id && (STATE.skuPlatforms||[]).some(p=>p.id===id && p.status!=='ARCHIVED');
+      if(plOk(savedNav.ftPlatformId)) STATE.frameTool.platform.platformId = savedNav.ftPlatformId;
+      if(plOk(savedNav.ftPaPlatformId)) STATE.frameTool.paPlatformId = savedNav.ftPaPlatformId;
+      if(savedNav.ftRunScope && plOk(savedNav.ftPlatformId)) STATE.frameTool.platform.runScope = savedNav.ftRunScope;
+      if(plOk(savedNav.pplPlatformId) && STATE.platProdUI) STATE.platProdUI.activePlatformId = savedNav.pplPlatformId;
+      if(plOk(savedNav.skuPlatformFilterId) && STATE.skuUI) STATE.skuUI.platformFilterId = savedNav.skuPlatformFilterId;
+      if(savedNav.teamOv && savedNav.teamOv.ym) STATE.teamOv = Object.assign({mode:'cycle', person:'ALL'}, savedNav.teamOv);
+      if(savedNav.perfReport && savedNav.perfReport.ym) STATE.perfReport = Object.assign(STATE.perfReport||{}, savedNav.perfReport);
+      if(savedNav.scrollY>0) window.__navRestoreScroll = {y:savedNav.scrollY, key:savedNav.pageKey};
+    }catch(e){ console.warn('nav restore', e); }
   } else if(user.role==='po'){ STATE.tab='workflow'; STATE.sideSection='poHome'; }
   else if(user.role==='admin'){ STATE.tab='workflow'; STATE.sideSection='adminHome'; }
   else { STATE.tab='workspace'; STATE.sideSection='board'; }
@@ -11882,6 +11976,9 @@ function renderConnectionSafetyBanner(){
   </div>`;
 }
 function render(){ autoPlanInvalidate();
+  if(STATE.__pendingDetail){ const pd = STATE.__pendingDetail;
+    if(Date.now()>pd.until || STATE.detailTaskId) STATE.__pendingDetail = null;
+    else if((STATE.tasks||[]).some(t=>t.task_id===pd.id)){ STATE.detailTaskId = pd.id; STATE.__pendingDetail = null; } }
   // Profile & KPI restructure — Leave Calendar now lives inside Profile & KPI (Tab 02). The 'leave'
   // sideSection id is kept (never deleted) and normalized here, BEFORE the sidebar renders, so every
   // existing entry point (Quick Actions, saved nav state, any data-side="leave") opens the Leave tab.
@@ -14625,6 +14722,7 @@ function renderMain(){
   if(STATE.detailTaskId){
     const t = STATE.tasks.find(x=>x.task_id===STATE.detailTaskId);
     if(t) return renderTaskWorkspacePage(t);
+    if(STATE.__pendingDetail===undefined || !STATE.__pendingDetail) STATE.__pendingDetail = {id:STATE.detailTaskId, until:Date.now()+15000}; // may just not be loaded yet
     STATE.detailTaskId = null; // stale id (task deleted etc.) — fall through to the normal page below
   }
   if(STATE.tab==='workspace') return (canEditSysSettings() && sysBackupOverdue() ? `<div class="ss-backup-warn"><span>💾 ยังไม่ได้สำรองข้อมูล (Export) เกิน 30 วัน — แนะนำให้ Export เก็บไว้ใน Drive บริษัท</span><button type="button" class="btn btn-sm btn-ghost" id="ssGoBackup" style="background:#fff">ไปที่สำรองข้อมูล →</button></div>` : '') + renderWorkspace();
@@ -23009,7 +23107,7 @@ function taskCardHTML(t){
         const tags = [];
         if(isMineT && !STATE.board?.proofMarks) tags.push(`<span class="pb3-mine"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z"/></svg>งานของฉัน</span>`);
         if(k) tags.push(`<span class="pb3-proof k-${k}">${({approve:'✅ รอคุณอนุมัติ Brief', ext:'📅 รอคุณอนุมัติเลื่อนวันส่ง', revcap:'⚠ รอคุณอนุมัติ Revision เกิน Capacity', check:'🔍 รอคุณตรวจงาน', owner:'✅ รอคุณอนุมัติงาน', aw:`🔍 รอคุณตรวจ AW (${awPartsStats(t).waiting})`})[k]}</span>`);
-        else if(rel && !isMineT) tags.push(`<span class="pb3-rel">${({owner:'📝 บรีฟของฉัน', cc:'👀 CC ถึงฉัน', creator:'📝 ฉันเป็นคนสร้าง', requester:'📨 ฉันขอเลื่อนวันส่ง'})[rel]}</span>`);
+        else if(rel && !isMineT) tags.push(`<span class="pb3-rel">${({owner:'📝 บรีฟของฉัน', helper:'👤 ฉันช่วยทำ AW', cc:'👀 CC ถึงฉัน', creator:'📝 ฉันเป็นคนสร้าง', requester:'📨 ฉันขอเลื่อนวันส่ง'})[rel]}</span>`);
         return tags.length ? `<div class="pb3-tags">${tags.join('')}</div>` : '';
       })(boardProofKind(t))}
     ${hotPri ? `<div class="pb3-pri">${t.priority==='CRITICAL'?'● วิกฤต':'● ด่วน'}</div>` : ''}
@@ -23619,7 +23717,7 @@ function applyScopeChange(t, type, newVal, reason, requestedBy, who){
   // start clean, and no hand-in is kept beyond the cards that exist.
   if(type==='artwork' && t.aw_parts && typeof t.aw_parts==='object'){
     const m = (t.artworks||[]).filter(a=>a.status!=='cancelled').length;
-    for(let k=_awActBefore; k<m; k++) delete t.aw_parts[k];
+    for(let k=_awActBefore; k<m; k++) t.aw_parts[k] = {status:'todo'}; // explicit, so an old server-side hand-in can't come back
     Object.keys(t.aw_parts).forEach(k=>{ if(Number(k)>=m) delete t.aw_parts[k]; });
   }
   const beforePts = appliedPoints(t);
@@ -24316,10 +24414,16 @@ function renderArtworkChecklistCard(t){
       }
       // When this task has real per-artwork Canvas data, clicking a row switches the Canvas / Brief
       // Content / Images panels above to that Artwork — same numbering the Requester used (Task #76).
-      return `<div class="aw-card ${i===activeIdx?'active':''}" style="${perArtwork?'cursor:pointer':'cursor:default'}" ${perArtwork?`data-taskwsartwork="${i}"`:''}>
+      return `<div class="aw-card ${i===activeIdx?'active':''} ${px&&px.status?'awst-'+px.status:''}" style="${perArtwork?'cursor:pointer':'cursor:default'}" ${perArtwork?`data-taskwsartwork="${i}"`:''}>
         <div class="aw-card-num">${String(pIdx+1).padStart(2,'0')}</div>
         <div class="aw-card-body">
-          <div class="aw-card-name ${aw.name?'':'aw-noname'}"><span class="aw-name-txt" title="${escAttr(aw.name||'')}">${aw.name && aw.name.trim() ? escAttr(aw.name) : 'ยังไม่ได้ตั้งชื่อ'}</span>${awCanRename(t) ? `<button type="button" class="aw-rename" data-awrename="${t.task_id}|${i}" title="แก้ชื่อ Artwork">✎ แก้ชื่อ</button>` : ''}${awCanDelete(t) && awPartsCount(t)>1 && awParts(t)[pIdx]?.status!=='approved' ? `<button type="button" class="aw-rename aw-del" data-awdel="${t.task_id}|${i}|${pIdx}" title="ลบ Artwork นี้">🗑 ลบ</button>` : ''}</div>
+          <div class="aw-card-name ${aw.name?'':'aw-noname'}"><span class="aw-name-txt" title="${escAttr(aw.name||'')}">${aw.name && aw.name.trim() ? escAttr(aw.name) : 'ยังไม่ได้ตั้งชื่อ'}</span>${(()=>{
+            // Krissha: "ทำให้ชื่อไม่หาย ให้แสดงครบ เมนูลบ หรือแก้ไขชื่อ อาจใช้เป็นจุดสามจุดแทน" — ✎ / 🗑 / ↺ live in one ⋯ menu
+            const st2 = awParts(t)[pIdx]?.status, canRn = awCanRename(t), canDel = awCanDelete(t) && awPartsCount(t)>1 && st2!=='approved';
+            const canRs = (st2==='approved' || st2==='submitted') && (isLead() || extIsBriefOwner(t) || t.assigned_user_name===STATE.auth.identity);
+            if(!canRn && !canDel && !canRs) return '';
+            // Krissha: "ทำเป็น 2 บรรทัด บรรทัดบนเป็นชื่อ AW มีปุ่มแก้ไขชื่อ และลบ AW · บรรทัดที่ 2 เป็นส่วนที่เหลือทั้งหมด"
+            return `<span class="aw-namebtns">${canRn?`<button type="button" class="aw-nbtn" data-awrename="${t.task_id}|${i}" title="แก้ชื่อ Artwork">✎ แก้ชื่อ</button>`:''}${canRs?`<button type="button" class="aw-nbtn" data-awpreset="${t.task_id}|${pIdx}" title="ล้างสถานะกลับเป็น “ยังไม่ส่ง”">↺ รีเซ็ต</button>`:''}${canDel?`<button type="button" class="aw-nbtn del" data-awdel="${t.task_id}|${i}|${pIdx}" title="ลบ Artwork นี้">🗑 ลบ</button>`:''}</span>`; })()}</div>
           <div class="aw-card-meta">${metaLine || '—'}</div>
         </div>
         <span class="aw-status-chip ${meta.cls}">${meta.icon} ${meta.label}</span>
@@ -40797,6 +40901,10 @@ function ftExportAllIndividually(mode){
   document.getElementById('app').innerHTML = `<div class="placeholder" style="padding-top:80px"><div class="ico">⏳</div>กำลังโหลดระบบ...</div>`;
   await loadData();
   restoreSession(); // re-signs the browser in from the last saved session (see "Session persistence" above) —
+  { let _t = null; window.addEventListener('scroll', ()=>{ clearTimeout(_t); _t = setTimeout(()=>{ if(STATE.auth && STATE.auth.loggedIn) saveNavState(); }, 300); }, {passive:true}); }
+  if(window.__navRestoreScroll){ const r = window.__navRestoreScroll; window.__navRestoreScroll = null;
+    [400, 1200].forEach(ms=>setTimeout(()=>{ const key = [STATE.tab, STATE.sideSection, STATE.detailTaskId||'', STATE.kpiUI ? STATE.kpiUI.tab : '', STATE.frameTool ? STATE.frameTool.section+'/'+STATE.frameTool.sub : ''].join('|');
+      if(key===r.key && Math.abs((window.scrollY||0)-r.y)>20) window.scrollTo(0, r.y); }, ms)); }
                      // must run after loadData() since it needs STATE.users to validate the saved email against
   // MASTER DEV FINAL §5 — Auto Complete check runs once at boot (catches any timeout that elapsed while
   // the app was closed) and every 60s after that (catches one that elapses while the app is left open) —
