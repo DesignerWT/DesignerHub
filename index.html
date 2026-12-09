@@ -36366,6 +36366,9 @@ function ftPriceFor(item, platformId){
   if(platformId){
     const b = ftPricePlat(platformId), pid = ftPriceProductIdFor(item, platformId);
     if(pid && b.prices[pid] && b.prices[pid].sale!=null) return b.prices[pid];
+    // Platform Run ใช้ราคาจากชีทของ Platform นั้นเท่านั้น — ไม่ดึงราคาเก่าที่เคยพิมพ์ไว้แบบไม่ผูก Platform
+    // (Krissha: สินค้าที่ไม่มีในชีทขึ้นราคา 999,999 เพราะไปเจอราคาทดสอบเก่าในรายการกลาง)
+    if(pid) return null;
   }
   const L = ftPriceState().list;
   for(const k of ftPriceKeysOf(item)){ if(L[k]) return L[k]; }
@@ -36700,8 +36703,8 @@ function renderFtPriceSection(mode){
     ${cur ? `<div class="ftpr-blk ftpr-cur">
       <div class="ftpr-lbl">รูปนี้: <b>${escAttr(cur.sku || cur.name || '')}</b> ${pr?'<span class="ftpr-ok">✓ มีราคา</span>':'<span class="ftpr-miss">ยังไม่มีราคา</span>'}</div>
       <div class="ftpr-grid2">
-        <label>ราคาลด<input type="text" inputmode="decimal" class="ft-input" id="ftPrSale" value="${pr&&pr.sale!=null?ftPriceFmt(pr.sale):''}" placeholder="12,212"></label>
-        ${P.mode==='both' ? `<label>ราคาปกติ<input type="text" inputmode="decimal" class="ft-input" id="ftPrReg" value="${pr&&pr.regular!=null?ftPriceFmt(pr.regular):''}" placeholder="15,525"></label>` : ''}
+        <label>ราคาลด<input type="text" inputmode="decimal" class="ft-input" id="ftPrSale" value="${pr&&pr.sale!=null?ftPriceFmt(pr.sale):''}" placeholder="ใส่ราคาลด"></label>
+        ${P.mode==='both' ? `<label>ราคาปกติ<input type="text" inputmode="decimal" class="ft-input" id="ftPrReg" value="${pr&&pr.regular!=null?ftPriceFmt(pr.regular):''}" placeholder="ใส่ราคาปกติ"></label>` : ''}
       </div>
       ${P.mode==='both' && pr && pr.regular!=null && pr.sale!=null && pr.regular<=pr.sale ? `<div class="ftpr-warn">⚠ ราคาปกติต้องมากกว่าราคาลด</div>` : ''}
     </div>` : ''}
