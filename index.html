@@ -145,7 +145,7 @@ body{
 .ftg-noimg{width:30px;height:30px;border-radius:5px;border:1px dashed #C4B5FD;display:flex;align-items:center;justify-content:center;color:#A78BFA;flex:none}
 .ftg-slotname{flex:1;min-width:0;font-size:11px;font-weight:700;color:var(--ink)}.ftg-slotname em{font-style:normal;font-weight:600;color:var(--ink-faint)}
 .ftg-spec{display:block;font-weight:600;color:#7C3AED;font-size:10px}
-.ftg-up{background:#7C3AED!important;color:#fff!important;border-color:#7C3AED!important;font-weight:700;cursor:pointer;margin:0}
+.ftg-up{cursor:pointer;margin:0}
 .ftg-warn{margin-top:6px;font-size:10.5px;font-weight:600;color:#B45309}
 .ftg-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ftg-tools .ft-input{flex:1;min-width:160px}
 .ftg-list{max-height:42vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
@@ -176,6 +176,14 @@ body{
 .ftpr-modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:8px}
 .ftpr-mode{min-height:34px;padding:4px 6px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:10.5px;font-weight:700;color:var(--ink-soft);cursor:pointer;line-height:1.25}
 .ftpr-mode.on{border-color:#6366F1;background:#EEF2FF;color:#4338CA}
+.ftpr-sets{margin:10px 0 4px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#F9FAFB}
+.ftpr-setrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ftpr-set{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font:inherit;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer}
+.ftpr-set.on{border-color:#6366F1;background:#EEF2FF;color:#4338CA}
+.ftpr-set-add{border-style:dashed;font-weight:600}
+.ftpr-setacts{display:flex;gap:14px;margin-top:7px}
+.ftpr-link{border:0;background:none;padding:0;font:inherit;font-size:12px;color:#4338CA;cursor:pointer}
+.ftpr-link-del{color:#B42318}
 .ftpr-blk{margin-top:8px;padding:9px;border:1px solid #E0E7FF;border-radius:10px;background:#F8F9FF}
 .ftpr-lbl{font-size:11px;font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ftpr-count{font-size:10px;padding:1px 7px;border-radius:99px;background:#E0E7FF;color:#4338CA}
@@ -236,7 +244,7 @@ body{
 .ft-nudge:hover{background:#EEF2FF;border-color:#A5B4FC}
 .ft-upbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 14px;border-radius:10px;background:#1B76FF;color:#fff;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 6px 16px -8px rgba(27,118,255,.7);transition:filter .15s}
 .ft-upbtn:hover{filter:brightness(1.07)}
-.ft-upload.ft-upload-strong{background:#1B76FF;border:1px solid #1B76FF;color:#fff;font-size:12.5px;font-weight:800;min-height:46px;box-shadow:0 6px 16px -8px rgba(27,118,255,.7)}
+.ft-upload.ft-upload-strong{background:linear-gradient(180deg,#3985f6,#286fdf);border:1px solid #286fdf;color:#fff;font-size:12.5px;font-weight:800;min-height:46px;box-shadow:0 6px 16px -8px rgba(27,118,255,.7)}
 .ft-upload.ft-upload-strong:hover{filter:brightness(1.07);background:#1B76FF;color:#fff}
 .ft-pa-src{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:#334155}
 .qf-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
@@ -2287,9 +2295,9 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
    the two source mockups — still scoped entirely under .ft-page so none of it leaks into or is affected by
    the app-wide .btn/.field/etc classes.
    ========================================================= */
-.ft-page{background:var(--bg-light);color:var(--ink);margin:-22px -26px;padding:0;min-height:calc(100vh - 64px);font-family:"Futura 100","Futura","Noto Sans Thai","Segoe UI",Arial,sans-serif}
+.ft-page{background:var(--bg-light);color:var(--ink);margin:-22px -26px;padding:0;min-height:0;font-family:"Futura 100","Futura","Noto Sans Thai","Segoe UI",Arial,sans-serif}
 .ft-shell{display:flex;flex-direction:column;height:calc(100vh - 64px)}
-.ft-topbar{display:flex;align-items:center;gap:14px;padding:0 20px;height:56px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);flex-shrink:0}
+.ft-topbar{display:flex;align-items:center;gap:14px;padding:0 20px;min-height:52px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);flex-shrink:0}
 .ft-topbar h2{font-size:14px;font-weight:750;color:var(--ink)}
 .ft-topbar .ft-sub{color:var(--ink-faint);font-size:10px;margin-top:2px}
 .ft-tabs{display:flex;gap:4px;padding:5px;background:#F1F5F9;border:1px solid var(--line);border-radius:11px;margin-left:auto}
@@ -2324,6 +2332,46 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
 .ftp-select{height:38px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-size:12px;font-family:inherit;background:#fff;width:100%;box-sizing:border-box;margin-bottom:4px}
 .ftp-countrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
 .ftp-matchgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.ftp-matchgrid5{grid-template-columns:repeat(6,1fr)}
+/* ===== Run Frame UX — steps · sticky action bar · one button style ===== */
+.ft-topmode{font-weight:650;color:var(--ink-soft)}
+.ftstep{margin:0 0 10px}
+.ftstep-h{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:11px;cursor:pointer;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);position:sticky;top:-10px;z-index:3;user-select:none}
+.ftstep-h::-webkit-details-marker{display:none}
+.ftstep-h:hover{border-color:#C7D2FE}
+.ftstep-n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#EEF2FF;color:#4338CA;font-size:11px;font-weight:800;flex:none}
+.ftstep.is-done .ftstep-n{background:#DCFCE7;color:#15803D}
+.ftstep-t{font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap}
+.ftstep-s{margin-left:auto;font-size:10.5px;color:var(--ink-faint);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ftstep.is-done .ftstep-s{color:#15803D}
+.ftstep-chev{width:7px;height:7px;border-right:2px solid #94A3B8;border-bottom:2px solid #94A3B8;transform:rotate(45deg);margin:0 3px 3px 4px;flex:none;transition:transform .15s}
+.ftstep-t+.ftstep-chev{margin-left:auto}
+.ftstep:not([open]) .ftstep-chev{transform:rotate(-45deg);margin-bottom:0}
+.ftstep-b{padding-top:8px}
+.ftstep-b>.ft-sec:last-child,.ftstep-b>div:last-child>.ft-sec:last-child{margin-bottom:0}
+.ftbar{position:sticky;bottom:-10px;margin:14px -10px -10px;padding:10px 12px 12px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 18px rgba(15,23,42,.07);z-index:6}
+.ftbar-stat{display:flex;align-items:baseline;gap:5px;font-size:11px;color:var(--ink-soft);margin-bottom:8px;flex-wrap:wrap}
+.ftbar-stat b.ok{color:#15803D;font-size:16px}
+.ftbar-stat .sep{color:#CBD5E1}
+.ftbar-iss{margin-left:auto;border:0;background:#FEF2F2;color:#B91C1C;font:inherit;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;cursor:pointer}
+.ftbar-acts{display:grid;grid-template-columns:1fr 1.35fr;gap:6px}
+.ftbar-btn{min-height:38px;padding:0 10px;border-radius:9px;border:0;font:inherit;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+.ftbar-sec{background:#fff;border:1px solid var(--line);color:var(--ink-soft)}
+.ftbar-sec:hover:not(:disabled){border-color:#CBD5E1;color:var(--ink)}
+.ftbar-run{background:#16A34A;color:#fff;box-shadow:0 6px 14px rgba(22,163,74,.22)}
+.ftbar-run:hover:not(:disabled){filter:brightness(1.06)}
+.ftbar-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.ftbar-zip{margin-top:6px;width:100%;background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.ft-rowup{background:#EFF6FF!important;color:#1D4ED8!important;border:1px solid #BFDBFE!important;font-weight:700;cursor:pointer;white-space:nowrap}
+.ft-rowup:hover{background:#DBEAFE!important}
+.ft-rowup.is-set{background:#fff!important;color:var(--ink-soft)!important;border-color:var(--line)!important}
+.ft-addbtn{display:block;width:100%;margin-top:10px;min-height:36px;border:1.5px dashed #A5B4FC;border-radius:9px;background:#F8F9FF;color:#4338CA;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.ft-addbtn:hover{background:#EEF2FF}
+.ft-upbtn{background:linear-gradient(180deg,#3985f6,#286fdf)!important}
+.ft-sidebar .ft-sec>.pdir-quickfilters:last-child{margin-bottom:0}
+
+.ftp-matchgrid5>.ftp-matchbox{grid-column:span 2}
+.ftp-matchgrid5>.ftp-matchbox:nth-child(n+4){grid-column:span 3}
 .ftp-countbox,.ftp-matchbox{background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center}
 .ftp-countnum{font-size:20px;font-weight:800;color:var(--ink)}
 .ftp-countlbl{font-size:9px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
@@ -2348,6 +2396,7 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
 .ftp-runresult-title{font-size:12px;font-weight:700;margin-bottom:8px}
 .ftp-runresult-actions{display:flex;gap:8px;flex-wrap:wrap}
 .ftp-platlist{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto;margin-top:10px}
+.ftp-platlist.ftp-platlist-full{max-height:none;overflow:visible}
 .ftp-platrow{display:flex;justify-content:space-between;align-items:center;background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px}
 .ftp-refbtns{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
 .skulist{display:flex;flex-direction:column;gap:8px}
@@ -3966,6 +4015,49 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
 .rv-x:hover{background:#F1F5F9;color:#0F172A}
 .rv-undo-card{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:2px solid #FDBA74!important;background:#FFF7ED!important}
 .rv-undo-btn{background:#fff!important;color:#C2410C!important;border:1.5px solid #FB923C!important;font-weight:800}
+.rv-req-card{display:block!important}
+.rvh-round{border:1px solid #E5E7EB;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.rvh-round.is-open{border-color:#FDBA74;background:#FFFBF5}
+.rvh-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.rvh-chip{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:#F1F5F9;color:#475467}
+.rvh-chip.open{background:#FFEDD5;color:#9A3412}
+.rvh-chip.done{background:#DCFCE7;color:#166534}
+.rvh-meta{margin-top:5px;font-size:12px;color:#667085;line-height:1.5}
+.rvh-lbl{margin-top:10px;font-size:11.5px;font-weight:800;color:#9A3412}
+.rvh-lbl2{color:#166534}
+.rvh-text{margin-top:4px;padding:8px 11px;background:#F9FAFB;border:1px solid #EEF0F3;border-radius:9px;font-size:13.5px;font-weight:600;color:#1F2937;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.rvh-fix{background:#F0FDF4;border-color:#BBF7D0}
+.rvh-by{margin-top:4px;font-size:11px;font-weight:500;color:#667085;white-space:normal}
+.rvh-ev{margin-top:6px;font-size:12.5px;word-break:break-all}
+.rvh-empty{margin-top:4px}
+.rvh-resent{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#344054;word-break:break-all}
+.rvh-resent li{margin-top:3px}
+.rvh-notebtn{margin-top:10px;background:#fff!important;border:1px solid #D0D5DD!important;color:#344054!important;font-weight:700}
+.rvh-handin{margin-top:4px;padding:8px 11px;border:1px solid #E5E7EB;border-radius:9px;background:#fff}
+.rvh-hmeta{font-size:12.5px;color:#344054}
+.rvh-handin .rvh-resent{margin-top:4px}
+.rvh-ltag{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.rvh-ltag.new{background:#DBEAFE;color:#1D4ED8}
+.rvh-ltag.same{background:#F1F5F9;color:#475467}
+.rv-awfix{margin-top:10px}
+.rv-awfix-h{font-size:13.5px}
+.rvh-awrow{padding:10px 0;border-top:1px dashed #E5E7EB}
+.rvh-awrow:first-of-type{border-top:0}
+.rvh-awh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.rvh-undone{font-size:12px;color:#667085;margin-top:4px;line-height:1.6}
+.rv-req-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rv-req-lbl{margin-top:10px;font-size:12px;font-weight:800;color:#9A3412;letter-spacing:.02em}
+.rv-req-text{margin-top:4px;padding:10px 12px;background:#fff;border:1px solid #FED7AA;border-radius:10px;font-size:15px;font-weight:600;color:#1F2937;white-space:pre-wrap;word-break:break-word;line-height:1.55}
+.rv-req-ev{margin-top:8px;font-size:13px;color:#7C2D12;word-break:break-all}
+.rv-req-link{color:#C2410C;font-weight:700;text-decoration:underline}
+.rv-req-meta{margin-top:8px;font-size:13px;color:#7C2D12}
+.rv-req-hint{margin-top:8px}
+.rv-done{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;background:#fff;border:1px solid #FED7AA;border-radius:10px}
+.rv-done-chk{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#166534;cursor:pointer;white-space:nowrap}
+.rv-done-chk input{width:18px;height:18px;accent-color:#16A34A}
+.rv-done-link{flex:1;min-width:220px;padding:8px 10px;border:1px solid #D0D5DD;border-radius:8px;font:inherit;font-size:13px}
+.rv-done-btn{background:#16A34A!important;color:#fff!important;border:0!important;font-weight:800;padding:8px 16px}
+.rv-done-btn:disabled{opacity:.4;cursor:not-allowed}
 .awp-undo{color:#475569!important;font-weight:700}
 .rv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rv-grid3{grid-template-columns:1fr 1.3fr .9fr}
@@ -4466,6 +4558,13 @@ select.ss-xrole-add{width:auto!important;min-height:0;padding:3px 24px 3px 9px!i
 .aw-compact .aw-part{flex:0 0 auto;flex-basis:auto;margin:0;padding:0;border:none;gap:6px;flex-wrap:nowrap}
 .aw-compact .aw-part .awp-acts{margin-left:0;flex-wrap:nowrap}
 .aw-compact .aw-part .awp-meta,.aw-compact .aw-part .awp-note{display:none}
+.aw-compact .aw-part .awp-note.awp-fixnote,.aw-part .awp-fixnote{display:block;flex-basis:100%;order:99;margin-top:6px;padding:7px 11px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;font-size:13px;font-weight:600;color:#1F2937;white-space:pre-wrap;word-break:break-word}
+.awp-fixnote b{color:#C2410C}
+.awp-donechk{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:#166534;white-space:nowrap;cursor:pointer;margin-right:4px}
+.awp-donechk input{width:17px;height:17px;accent-color:#16A34A}
+.awp-fixbtn{background:#16A34A!important;border-color:#16A34A!important}
+.awp-fixbtn:disabled{opacity:.4;cursor:not-allowed}
+.awp-fixnote em{font-style:normal;font-weight:500;font-size:11.5px;color:#9A3412}
 .aw-compact .awp-send input{width:240px}
 @media (max-width:760px){ .aw-compact .aw-card{flex-wrap:wrap}.aw-compact .aw-part{flex:1 1 100%}.aw-compact .awp-send{width:100%}.aw-compact .awp-send input{flex:1;width:auto} }
 .aw-rs{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap;margin:0}
@@ -6655,7 +6754,8 @@ function awPartActionsHTML(t, i, noOpen){
     ${awCanUndoFix(t) && s2==='revision' ? `<button type="button" class="btn btn-sm btn-ghost awp-undo" data-awpundo="${t.task_id}|${i}" title="กดผิด / ไม่ต้องแก้แล้ว? ย้อนกลับเป็น &quot;ส่งแล้ว · รอตรวจ&quot; (เจ้าของงาน ดีไซน์เนอร์ หรือ Lead)">↩ ยกเลิกขอแก้</button>` : ''}
     ${canSub && s2==='submitted' ? `<button type="button" class="btn btn-sm awp-editlink" data-awpedit="${t.task_id}|${i}" title="ส่งลิงก์ผิด? แก้เป็นลิงก์ที่ถูก (ยังรอตรวจเหมือนเดิม)">✎ แก้ไขลิงก์</button>
       <span class="awp-send" id="awpe_${t.task_id}_${i}" hidden><input type="url" id="awp_${t.task_id}_${i}" placeholder="วางลิงก์ AW ที่ถูกต้อง" value="${escAttr(x.url||'')}"><button type="button" class="btn btn-sm btn-primary" data-awpsend="${t.task_id}|${i}">บันทึกลิงก์ใหม่</button><button type="button" class="btn btn-sm btn-ghost" data-awpedit="${t.task_id}|${i}">ยกเลิก</button></span>` : ''}
-    ${canSub && s2!=='approved' && s2!=='submitted' ? `<span class="awp-send"><input type="url" id="awp_${t.task_id}_${i}" placeholder="วางลิงก์ AW นี้" value=""><button type="button" class="btn btn-sm btn-primary" data-awpsend="${t.task_id}|${i}">${s2==='revision'?'ส่งแก้':'ส่ง AW นี้'}</button></span>` : ''}`;
+    ${canSub && s2==='revision' ? `<span class="awp-send awp-fixsend"><label class="awp-donechk"><input type="checkbox" data-awpdone="${t.task_id}|${i}"> แก้แล้ว</label><input type="url" id="awp_${t.task_id}_${i}" placeholder="${x.url?'ลิงก์ใหม่ (ถ้ามี) — ไม่ใส่ = ใช้ลิงก์เดิม':'วางลิงก์ AW นี้'}" value=""><button type="button" class="btn btn-sm btn-primary awp-fixbtn" data-awpsend="${t.task_id}|${i}" data-awpfixdone="1" disabled>ส่งแก้</button></span>`
+    : canSub && s2!=='approved' && s2!=='submitted' ? `<span class="awp-send"><input type="url" id="awp_${t.task_id}_${i}" placeholder="วางลิงก์ AW นี้" value=""><button type="button" class="btn btn-sm btn-primary" data-awpsend="${t.task_id}|${i}">ส่ง AW นี้</button></span>` : ''}`;
 }
 function awPartsSummaryHTML(t){
   const st = awPartsStats(t), n = st.n, pct = Math.round(st.ok/n*100), pctSub = Math.round(st.sub/n*100);
@@ -6690,7 +6790,8 @@ function renderAwPartsPanel(t){
         ${canRv && s2==='submitted' ? `<button type="button" class="btn btn-sm awp-ok" data-awpok="${t.task_id}|${i}">✓ ผ่าน</button><button type="button" class="btn btn-sm awp-fix" data-awpfix="${t.task_id}|${i}">✎ ขอแก้</button>` : ''}
     ${(s2==='approved' || s2==='submitted') && (isLead() || extIsBriefOwner(t) || t.assigned_user_name===STATE.auth.identity) ? `<button type="button" class="btn btn-sm btn-ghost awp-reset" data-awpreset="${t.task_id}|${i}" title="ล้างสถานะ AW นี้กลับเป็น “ยังไม่ส่ง” (ใช้เมื่อสถานะผิด — เช่น AW ที่เพิ่มใหม่ขึ้นผ่านเอง)">↺ รีเซ็ต</button>` : ''}
     ${awCanUndoFix(t) && s2==='revision' ? `<button type="button" class="btn btn-sm btn-ghost awp-undo" data-awpundo="${t.task_id}|${i}" title="กดผิด / ไม่ต้องแก้แล้ว? ย้อนกลับเป็น &quot;ส่งแล้ว · รอตรวจ&quot; (เจ้าของงาน ดีไซน์เนอร์ หรือ Lead)">↩ ยกเลิกขอแก้</button>` : ''}
-        ${canSubRow(s2) && s2!=='approved' ? `<span class="awp-send"><input type="url" id="awp_${t.task_id}_${i}" placeholder="วางลิงก์ AW นี้" value="${escAttr(s2==='revision'||s2==='todo'?'':x.url||'')}"><button type="button" class="btn btn-sm btn-primary" data-awpsend="${t.task_id}|${i}">${s2==='submitted'?'ส่งใหม่':s2==='revision'?'ส่งแก้':'ส่ง AW นี้'}</button></span>` : ''}
+        ${canSubRow(s2) && s2==='revision' ? `<span class="awp-send awp-fixsend"><label class="awp-donechk"><input type="checkbox" data-awpdone="${t.task_id}|${i}"> แก้แล้ว</label><input type="url" id="awp_${t.task_id}_${i}" placeholder="${x.url?'ลิงก์ใหม่ (ถ้ามี) — ไม่ใส่ = ใช้ลิงก์เดิม':'วางลิงก์ AW นี้'}" value=""><button type="button" class="btn btn-sm btn-primary awp-fixbtn" data-awpsend="${t.task_id}|${i}" data-awpfixdone="1" disabled>ส่งแก้</button></span>` : ''}
+        ${canSubRow(s2) && s2!=='approved' && s2!=='revision' ? `<span class="awp-send"><input type="url" id="awp_${t.task_id}_${i}" placeholder="วางลิงก์ AW นี้" value="${escAttr(s2==='revision'||s2==='todo'?'':x.url||'')}"><button type="button" class="btn btn-sm btn-primary" data-awpsend="${t.task_id}|${i}">${s2==='submitted'?'ส่งใหม่':s2==='revision'?'ส่งแก้':'ส่ง AW นี้'}</button></span>` : ''}
       </div></div>`; };
   return `<div class="taskws-card awp-panel">
     <div class="awp-head"><div><div class="awp-title">📦 ส่งทีละ AW <span class="awp-opt">ไม่บังคับ</span></div>
@@ -6888,7 +6989,9 @@ function bindAwParts(){
     const by = STATE.auth.user?.name || STATE.auth.identity || 'system', now = new Date().toISOString(), lbl = awPartLabel(t,i);
     if(b.dataset.awpsend){
       if(!awCanSubmitPart(t, i)) return toast('ส่งได้เฉพาะดีไซเนอร์เจ้าของงาน หรือผู้ช่วยของ AW นี้');
-      const url = String(document.getElementById(`awp_${id}_${i}`)?.value||'').trim();
+      let url = String(document.getElementById(`awp_${id}_${i}`)?.value||'').trim();
+      // ☑ แก้แล้ว without a new link → same link re-sent (files fixed inside the same folder)
+      if(!url && b.dataset.awpfixdone) url = String(awParts(t)[i]?.url||'');
       if(!/^https?:\/\//i.test(url)) return toast('วางลิงก์ (https://…) ของ AW นี้ก่อน');
       // Log the time into today's My To-do (Krissha: "เอาไปลงเวลาที่ทำวันนี้ด้วยได้มั้ย") — asked once per AW,
       // default = that AW's share of the task estimate; re-sending a fixed AW asks again (time spent on the fix).
@@ -7957,12 +8060,12 @@ function renderFtTagFramesSection(st, platform, mgr){
           return `<div class="ftg-slot">
             ${url ? `<img src="${url}" alt="">` : `<span class="ftg-noimg">—</span>`}
             <span class="ftg-slotname">${escAttr(tag)} · ${escAttr(ftTagSlotLabel(slot))}${cnt!==''?` <em>${cnt} SKU</em>`:''}${url?`<small class="ftg-spec">ใช้อยู่ ${n} SKU</small>`:''}</span>
-            <label class="btn btn-sm ftg-up" data-fttagup="${escAttr(tag)}|${slot}">⬆ ${url?'เปลี่ยน':'อัปโหลด'}</label>
+            <label class="btn btn-sm ftg-up ft-rowup ${url?'is-set':''}" data-fttagup="${escAttr(tag)}|${slot}">⬆ ${url?'เปลี่ยน':'อัปโหลด'}</label>
             ${url ? `<button type="button" class="ftg-mini del" data-fttagclr="${escAttr(tag)}|${slot}" title="เอาเฟรมออก">✕</button>` : ''}
           </div>`; }).join('')}
         ${none ? `<div class="ftg-warn">${none} SKU ไม่มีเฟรมแท็กที่ตรง Warranty → ใช้เฟรม Warranty ปกติ</div>` : ''}
       </div>`; }).join('') || `<div class="hint">ยังไม่มี SKU ใน ${escAttr(platform.name)} ที่ติดแท็ก</div>`}
-    <button type="button" class="btn btn-primary" style="margin-top:10px" id="ftTagManage">🏷 จัดการแท็กสินค้า</button>
+    <button type="button" class="ft-addbtn" id="ftTagManage">🏷 จัดการแท็กสินค้า</button>
   </div>`;
 }
 function bindFtTagFrames(st, platform, mgr){
@@ -9556,6 +9659,17 @@ async function loadData(){
       await saveKey('wt_group_warranty_to_tag_v1', true);
     }
   }catch(e){ console.warn('group→tag migration', e); }
+  // Krissha: "เอาออก" — the archived Group Warranty 1 Year / 3 Years entries are gone for good (Group is a tag now).
+  // Removed only when no SKU still points at them.
+  try{
+    const mk2 = await window.storage.get('wt_group_warranty_removed_v1', true);
+    if(!mk2){
+      const before = STATE.frameProfiles.length;
+      STATE.frameProfiles = STATE.frameProfiles.filter(f=>!(ftIsGroupWarranty(f) && f.status==='ARCHIVED' && !frameProfileInUse(f.id)));
+      if(STATE.frameProfiles.length!==before) await saveKey('wt_frame_profiles', STATE.frameProfiles);
+      await saveKey('wt_group_warranty_removed_v1', true);
+    }
+  }catch(e){ console.warn('group warranty removal', e); }
   try{
     const r = await window.storage.get('wt_sku_run_config', true);
     const cfg = r ? JSON.parse(r.value) : null;
@@ -10797,11 +10911,16 @@ function designerHandoff(t){ return ['pending_review','pending_client_review','d
 // through another path) is superseded and must never drag the deadline back to its old date.
 function activeRevision(t){ const l = taskRevisions(t).filter(r=>r.deadline && !r.legacy); const r = l[l.length-1]; return r && !r.submitted_at ? r : undefined; }
 function designerDeadline(t){ return activeRevision(t)?.deadline || t.prefer_delivery_date || ''; }
+// snapshot of the hand-in links (for 🔁 ประวัติการแก้: which links were new vs the same link re-sent)
+function awLinkSnapshot(t){
+  const l = Array.isArray(t.aw_links) && t.aw_links.length ? t.aw_links : (t.aw_link ? [{url:t.aw_link, label:''}] : []);
+  return l.map(x=>({url:String(x.url||''), label:String(x.label||'')})).filter(x=>x.url);
+}
 function markDesignerSubmitted(t, at){
   t.designer_completed_at=at;
   if(t.paused){ t.pause_log=(t.pause_log||[]).concat([{from:t.paused.at,to:at,reason:t.paused.reason,note:t.paused.note||''}]); delete t.paused; }
   const r=activeRevision(t);
-  if(r){r.submitted_at=at;r.submitted_pieces=r.pieces;}
+  if(r){r.submitted_at=at;r.submitted_pieces=r.pieces;r.submitted_by=STATE.auth.user?.name||STATE.auth.identity||'';r.submitted_links=awLinkSnapshot(t);}
   const start=t.designer_active_started_at || t.started_at;
   if(start) t.designer_work_ms=(Number(t.designer_work_ms)||0)+Math.max(0,new Date(at)-new Date(start));
   t.designer_active_started_at=null;
@@ -23530,12 +23649,209 @@ function revUndoValid(t){
   const last = Array.isArray(t.revisions) ? t.revisions[t.revisions.length-1] : null;
   return !(last && last.submitted_at);
 }
+// Krissha: "ไม่รู้ว่าต้องรีไวซ์อะไร หาข้อความแก้งานไม่เจอ" — the revision card at the top of the task now shows
+// WHAT to fix (the "ต้องแก้อะไร" text), how many AW, the deadline, where it was requested and the evidence link,
+// for as long as the round is open — not only the undo button.
+function revLinkify(txt){
+  return escAttr(String(txt||'')).replace(/(https?:\/\/[^\s<]+)/g, u=>`<a href="${u}" target="_blank" rel="noopener" class="rv-req-link">${u.length>60?u.slice(0,57)+'…':u} ↗</a>`);
+}
+// 🔁 ประวัติการแก้ (Krissha: "เพิ่มประวัติ Revised และรายละเอียด ให้เมื่อเข้ามาดูจะได้รู้ว่า แก้อะไรไป ต้องแก้อะไร")
+// One block per round, newest first: what was asked (ต้องแก้อะไร + who/when/channel/evidence/deadline) and what was
+// done (the designer's own note "แก้อะไรไป" + every AW re-sent during that round + when the fix was handed in).
+function revCanNote(t){
+  const me = STATE.auth.identity;
+  return isLead() || t.assigned_user_name===me || (awActiveList(t)||[]).some((x,i)=>awHelperOf(t, i)===me);
+}
+function renderRevisionHistoryCard(t){
+  const rounds = taskRevisions(t);
+  if(!rounds.length) return renderAwFixHistoryHTML(t);
+  const hist = t.review_history||[];
+  const srcLbl = v=>v ? ((REV_SOURCES.find(x=>x[0]===v)||[,''])[1]||'') : '';
+  const open = activeRevision(t);
+  const blocks = rounds.map((r, idx)=>{
+    const from = r.at || (r.date ? r.date+'T00:00:00' : '');
+    const to = (rounds[idx+1] && rounds[idx+1].at) || '9999';
+    const resent = hist.filter(h=>h.action==='AW_PART_SUBMIT' && /^ส่งแก้/.test(h.comment||'') && (!from || h.timestamp>=from) && h.timestamp<to);
+    const isOpen = open && open===r;
+    const late = r.submitted_at && r.deadline && String(r.submitted_at).slice(0,10) > r.deadline;
+    const chip = r.legacy ? '<span class="rvh-chip">ข้อมูลเก่า</span>'
+      : isOpen ? `<span class="rvh-chip open">กำลังแก้ · ส่งภายใน ${fmtDate(r.deadline)}${r.deadline_time?' '+escAttr(r.deadline_time):''}</span>`
+      : r.submitted_at ? `<span class="rvh-chip done">✓ ส่งแก้แล้ว ${escAttr(fmtDateTime(r.submitted_at))}${late?' · ช้ากว่ากำหนด':''}</span>`
+      : '<span class="rvh-chip">ปิดรอบแล้ว</span>';
+    const by = r.requested_by || r.by || '-';
+    const meta = [
+      `ขอโดย <b>${escAttr(by)}</b>${r.by && r.by!==by ? ` (บันทึกโดย ${escAttr(r.by)})` : ''}`,
+      r.at ? escAttr(fmtDateTime(r.at)) : (r.date ? fmtDate(r.date) : ''),
+      srcLbl(r.source) ? 'ผ่าน '+escAttr(srcLbl(r.source).replace(/^\S+\s/,'')) : '',
+      r.pieces ? `แก้ ${r.pieces} AW` : '',
+      r.deadline ? `กำหนดส่ง ${fmtDate(r.deadline)}${r.deadline_time?' '+escAttr(r.deadline_time)+' น.':''}` : '',
+    ].filter(Boolean).join(' · ');
+    return `<div class="rvh-round ${isOpen?'is-open':''}">
+      <div class="rvh-head"><b>รอบที่ ${r.round||idx+1}</b>${chip}</div>
+      <div class="rvh-meta">${meta}</div>
+      <div class="rvh-lbl">ต้องแก้อะไร</div>
+      <div class="rvh-text">${r.reason ? revLinkify(r.reason) : '<span class="hint">ไม่มีรายละเอียด</span>'}</div>
+      ${r.evidence ? `<div class="rvh-ev">📎 ${revLinkify(r.evidence)}</div>` : ''}
+      ${revHandInHTML(t, r, from, to, resent, idx===rounds.length-1)}
+    </div>`;
+  }).reverse().join('');
+  const undone = hist.filter(h=>h.action==='REVISION_UNDONE');
+  return renderAwFixHistoryHTML(t) + blocks + (undone.length ? `<div class="rvh-undone">${undone.map(h=>`↩ ${escAttr(h.comment||'ยกเลิกคำขอแก้')} · ${escAttr(fmtDateTime(h.timestamp))}`).join('<br>')}</div>` : '');
+}
+// "งานที่ส่งแก้" — every way of handing in a fix shows the same way: when + who, then each link marked
+// 🆕 ลิงก์ใหม่ or ↻ ลิงก์เดิม (แก้ไฟล์ในลิงก์เดิมแล้วส่งซ้ำ), whether it came from ส่งลิงก์ทั้งงาน or ส่งทีละ AW.
+function revHandInHTML(t, r, from, to, resent, isLatest){
+  const hist = t.aw_link_history||[];
+  const beforeUrls = new Set((r.links_before || hist.filter(h=>h.at && from && h.at<from)).map(x=>x.url));
+  const known = r.links_before ? true : hist.length>0;
+  const tag = url=>!known ? '' : beforeUrls.has(url) ? '<span class="rvh-ltag same">↻ ลิงก์เดิม</span>' : '<span class="rvh-ltag new">🆕 ลิงก์ใหม่</span>';
+  const row = (url, label, extra)=>`<li>${tag(url)}${label?`<b>${escAttr(label)}</b> · `:''}<a href="${escAttr(url)}" target="_blank" rel="noopener" class="rv-req-link">${escAttr(url.length>60?url.slice(0,57)+'…':url)} ↗</a>${extra||''}</li>`;
+  let links = r.submitted_links || null;
+  if(!links && r.submitted_at){
+    const fresh = hist.filter(h=>h.at && h.at>=from && h.at<to);
+    links = fresh.length ? fresh.map(h=>({url:h.url, label:''})) : (isLatest ? awLinkSnapshot(t) : []);
+  }
+  const parts = resent.map(h=>{ const m = String(h.comment||'').match(/^ส่งแก้\s*(.*?)\s*(?:\(.*?\))?\s*—\s*(\S+)\s*$/);
+    return m ? row(m[2], m[1].replace(/\s*ก่อน$/,''), ` <span class="hint">· ส่งทีละ AW · ${escAttr(h.by||'')} ${escAttr(fmtDateTime(h.timestamp))}</span>`) : `<li>${revLinkify(h.comment||'')}</li>`; });
+  if(!r.submitted_at && !parts.length) return '';
+  return `<div class="rvh-lbl rvh-lbl2">งานที่ส่งแก้</div>
+    <div class="rvh-handin">
+      ${r.submitted_at ? `<div class="rvh-hmeta">✓ ส่งแก้เมื่อ <b>${escAttr(fmtDateTime(r.submitted_at))}</b>${r.submitted_by?` โดย ${escAttr(r.submitted_by)}`:''}${links && links.length && known && links.every(l=>beforeUrls.has(l.url)) ? ' · <span class="hint">ใช้ลิงก์เดิมทั้งหมด (แก้ไฟล์ในลิงก์เดิม)</span>' : ''}</div>` : ''}
+      ${(links&&links.length) || parts.length ? `<ul class="rvh-resent">${parts.join('')}${(links||[]).filter(l=>!resent.some(h=>String(h.comment||'').includes(l.url))).map(l=>row(l.url, l.label)).join('')}</ul>` : ''}
+    </div>`;
+}
+// ☑ แก้แล้ว + วางลิงก์ (ถ้ามี) → the revision hand-in (Krissha: "มีให้ติ๊ก แก้แล้ว และ วางลิงก์หากมี").
+// No new link = the same link(s) are sent again (files fixed inside the same folder → ↻ ลิงก์เดิม in ประวัติการแก้);
+// a new link is added to the hand-in list (→ 🆕 ลิงก์ใหม่). Goes through the normal submitDeliveryLink (late reason,
+// qty check, QC/owner notify), so it's the same as any other hand-in.
+async function revSubmitDone(taskId){
+  const t = (STATE.tasks||[]).find(x=>x.task_id===taskId); if(!t || !awCanSubmit(t)) return;
+  const R = revOpenRound(t); if(!R) return;
+  const box = document.querySelector(`[data-rvdonebox="${taskId}"]`);
+  const nl = String(box?.querySelector('[data-rvdonelink]')?.value||'').trim();
+  if(nl && !/^https?:\/\//i.test(nl)) return toast('ลิงก์ต้องขึ้นต้นด้วย http:// หรือ https://');
+  const links = awLinksOf(t).map(l=>({url:l.url, label:l.label||''}));
+  if(nl && !links.some(l=>l.url===nl)) links.push({url:nl, label:`แก้รอบ ${R.round}`});
+  if(!links.length) return toast('ยังไม่มีลิงก์งาน — วางลิงก์ก่อนส่งแก้');
+  await submitDeliveryLink(taskId, links);
+}
+(function bindAwDoneOnce(){
+  if(window.__awDoneBound) return; window.__awDoneBound = true;
+  document.addEventListener('change', e=>{
+    const c = e.target.closest && e.target.closest('[data-awpdone]'); if(!c) return;
+    const b = document.querySelector(`[data-awpsend="${c.dataset.awpdone}"]`); if(b) b.disabled = !c.checked;
+  });
+})();
+(function bindRevDoneOnce(){
+  if(window.__rvDoneBound) return; window.__rvDoneBound = true;
+  document.addEventListener('change', e=>{
+    const c = e.target.closest && e.target.closest('[data-rvdonechk]'); if(!c) return;
+    const b = document.querySelector(`[data-rvdone="${c.dataset.rvdonechk}"]`); if(b) b.disabled = !c.checked;
+  });
+  document.addEventListener('click', e=>{
+    const b = e.target.closest && e.target.closest('[data-rvdone]'); if(!b || b.disabled) return;
+    e.preventDefault(); revSubmitDone(b.dataset.rvdone);
+  });
+})();
+async function saveRevisionFixNote(taskId, idx){
+  const t = (STATE.tasks||[]).find(x=>x.task_id===taskId); if(!t || !revCanNote(t)) return;
+  if(!Array.isArray(t.revisions)) t.revisions = taskRevisions(t).map(r=>({...r}));
+  const r = t.revisions[idx]; if(!r) return;
+  const v = prompt(`รอบที่ ${r.round} — แก้อะไรไปบ้าง? (เช่น เปลี่ยนราคา AW02 เป็น 1,290 / ขยายโลโก้)`, r.fix_note||'');
+  if(v==null) return;
+  const prev = {fix_note:r.fix_note, fix_note_by:r.fix_note_by, fix_note_at:r.fix_note_at};
+  const by = STATE.auth.user?.name || STATE.auth.identity || 'system', at = nowIso();
+  r.fix_note = v.trim(); r.fix_note_by = by; r.fix_note_at = at;
+  (t.review_history=t.review_history||[]).push({timestamp:at, action:'REVISION_FIX_NOTE', comment:`รอบ ${r.round} แก้อะไรไป: ${r.fix_note||'(ลบบันทึก)'}`, by});
+  const ok = await saveTasks();
+  if(ok===false){ Object.assign(r, prev); t.review_history.pop(); toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'); render(); return; }
+  toast('บันทึกสิ่งที่แก้แล้ว'); render();
+}
+(function bindRevNoteOnce(){
+  if(window.__rvNoteBound) return; window.__rvNoteBound = true;
+  document.addEventListener('click', e=>{
+    const b = e.target.closest && e.target.closest('[data-rvnote]'); if(!b) return;
+    e.preventDefault(); const [id, i] = b.dataset.rvnote.split('|'); saveRevisionFixNote(id, Number(i));
+  });
+})();
+// ขอแก้ราย AW (✎ ขอแก้ on one AW row) — Krissha: "ไม่ขึ้นคำสั่งแก้ รายละเอียด หรือกล่อง".
+// Shown at the top of the task (กล่องส้ม) while open, and kept in 🔁 ประวัติการแก้ with what happened after.
+function awFixEvents(t){
+  const h = t.review_history||[], out = [];
+  h.forEach((e, k)=>{
+    if(e.action!=='AW_PART_REVISION') return;
+    const m = String(e.comment||'').match(/^(.*?) ขอแก้: ([\s\S]*)$/); const lbl = m ? m[1] : '', note = m ? m[2] : (e.comment||'');
+    const after = h.slice(k+1);
+    const has = c=>{ c = String(c||''); return lbl && (c.startsWith(lbl+' ') || c.startsWith('ส่งแก้ '+lbl+' ') || c.startsWith('ส่ง '+lbl+' ')); };
+    const next = after.find(x=>has(x.comment) && ['AW_PART_SUBMIT','AW_PART_REVISION_UNDONE','AW_PART_REVISION','AW_PART_APPROVE'].includes(x.action));
+    let st = 'open', url = '', at2 = '', by2 = '';
+    if(next){
+      if(next.action==='AW_PART_SUBMIT'){ st = 'sent'; const u = String(next.comment||'').match(/—\s*(\S+)\s*$/); url = u ? u[1] : ''; }
+      else if(next.action==='AW_PART_REVISION_UNDONE') st = 'undone';
+      else if(next.action==='AW_PART_APPROVE') st = 'approved';
+      else st = 'again';
+      at2 = next.timestamp; by2 = next.by;
+    }
+    out.push({lbl, note, by:e.by, at:e.timestamp, st, url, at2, by2});
+  });
+  return out;
+}
+function awFixBoxHTML(t){
+  if(!awPartsActive(t)) return '';
+  const p = awParts(t), n = awPartsCount(t), list = [];
+  for(let i=0;i<n;i++){ const x = p[i]; if(x && x.status==='revision') list.push({i, x}); }
+  if(!list.length) return '';
+  return `<div class="taskws-card rv-undo-card rv-req-card">
+    <div class="rv-req-head"><div><b>✎ AW ที่ต้องแก้ (${list.length})</b> <span class="hint">ส่งแก้ได้ที่แถว AW นั้นในรายการ Artworks ด้านล่าง</span></div></div>
+    ${list.map(({i, x})=>`<div class="rv-awfix"><div class="rv-awfix-h"><b>${escAttr(awPartLabel(t,i))}</b>${x.rv_by?` <span class="hint">ขอแก้โดย ${escAttr(x.rv_by)}${x.rv_at?' · '+escAttr(fmtDateTime(x.rv_at)):''}</span>`:''}</div>
+      <div class="rv-req-text">${x.comment ? revLinkify(x.comment) : '<span class="hint">ไม่มีรายละเอียด</span>'}</div></div>`).join('')}
+  </div>`;
+}
+function renderAwFixHistoryHTML(t){
+  const ev = awFixEvents(t); if(!ev.length) return '';
+  const stTxt = e=> e.st==='sent' ? `<span class="rvh-chip done">✓ ส่งแก้แล้ว ${escAttr(fmtDateTime(e.at2))}${e.by2?' · '+escAttr(e.by2):''}</span>`
+    : e.st==='approved' ? `<span class="rvh-chip done">✓ ผ่านแล้ว</span>`
+    : e.st==='undone' ? `<span class="rvh-chip">↩ ยกเลิกคำขอแก้</span>`
+    : e.st==='again' ? `<span class="rvh-chip">ขอแก้ซ้ำ</span>` : `<span class="rvh-chip open">กำลังแก้</span>`;
+  return `<div class="rvh-round"><div class="rvh-head"><b>ขอแก้ราย AW</b><span class="hint">${ev.length} ครั้ง</span></div>
+    ${ev.slice().reverse().map(e=>`<div class="rvh-awrow">
+      <div class="rvh-awh"><b>${escAttr(e.lbl||'AW')}</b>${stTxt(e)}</div>
+      <div class="rvh-meta">ขอโดย <b>${escAttr(e.by||'-')}</b> · ${escAttr(fmtDateTime(e.at))}</div>
+      <div class="rvh-text">${revLinkify(e.note)}</div>
+      ${e.url ? `<div class="rvh-ev">ลิงก์ที่ส่งแก้: <a href="${escAttr(e.url)}" target="_blank" rel="noopener" class="rv-req-link">${escAttr(e.url.length>60?e.url.slice(0,57)+'…':e.url)} ↗</a></div>` : ''}
+    </div>`).join('')}</div>`;
+}
+function revOpenRound(t){
+  if(!t || t.review_status!=='revision') return null;
+  const last = Array.isArray(t.revisions) ? t.revisions[t.revisions.length-1] : null;
+  if(last && last.submitted_at) return null;
+  const hist = (t.review_history||[]).filter(h=>h.action==='REQUEST_REVISION').pop();
+  let reason = (last && last.reason) || t.review_comment || '';
+  if(!reason && hist && hist.comment){ const k = hist.comment.lastIndexOf(' — '); reason = k>=0 ? hist.comment.slice(k+3) : hist.comment; }
+  return {round:(last&&last.round)||t.revision_count||1, reason, last:last||{}, hist};
+}
 function revUndoHTML(t){
-  if(!revUndoValid(t)) return '';
-  const u = revUndoData(t);
-  return `<div class="taskws-card rv-undo-card"><div><b>🔁 ขอแก้รอบที่ ${u.round}</b> <span class="hint">โดย ${escAttr(u.by||'-')}${u.at?` · ${escAttr(fmtDateTime(u.at))}`:''}</span>
-      <div class="hint">กดผิด / ไม่ต้องแก้แล้ว? เจ้าของงาน ดีไซน์เนอร์ หรือ Lead ยกเลิกได้ จนกว่าดีไซน์เนอร์จะส่งงานแก้ — งานจะกลับไปรอตรวจเหมือนเดิม</div></div>
-    <button type="button" class="btn btn-sm rv-undo-btn" data-revundo="${t.task_id}">↩ ยกเลิกคำขอแก้</button></div>`;
+  const R = revOpenRound(t); if(!R) return '';
+  const canUndo = revUndoValid(t), u = canUndo ? revUndoData(t) : null, L = R.last;
+  const by = L.requested_by || L.by || (u&&u.by) || (R.hist&&R.hist.by) || '-';
+  const at = L.at || (u&&u.at) || (R.hist&&R.hist.timestamp) || '';
+  const src = L.source ? (REV_SOURCES.find(x=>x[0]===L.source)||[,''])[1] : '';
+  const dl = L.deadline ? `${fmtDate(L.deadline)}${L.deadline_time?` ${escAttr(L.deadline_time)} น.`:''}` : '';
+  const meta = [L.pieces?`แก้ ${L.pieces} AW`:'', dl?`ส่งแก้ภายใน <b>${dl}</b>`:'', src?escAttr(src):''].filter(Boolean).join(' · ');
+  return `<div class="taskws-card rv-undo-card rv-req-card">
+    <div class="rv-req-head"><div><b>🔁 ขอแก้รอบที่ ${R.round}</b> <span class="hint">โดย ${escAttr(by)}${at?` · ${escAttr(fmtDateTime(at))}`:''}</span></div>
+      ${canUndo?`<button type="button" class="btn btn-sm rv-undo-btn" data-revundo="${t.task_id}">↩ ยกเลิกคำขอแก้</button>`:''}</div>
+    <div class="rv-req-lbl">ต้องแก้อะไร</div>
+    <div class="rv-req-text">${R.reason ? revLinkify(R.reason) : '<span class="hint">ไม่มีรายละเอียด — สอบถามเจ้าของบรีฟ</span>'}</div>
+    ${L.evidence?`<div class="rv-req-ev">📎 หลักฐาน / คอมเมนต์: ${revLinkify(L.evidence)}</div>`:''}
+    ${meta?`<div class="rv-req-meta">${meta}</div>`:''}
+    ${awCanSubmit(t) ? `<div class="rv-done" data-rvdonebox="${t.task_id}">
+      <label class="rv-done-chk"><input type="checkbox" data-rvdonechk="${t.task_id}"> แก้แล้ว</label>
+      <input type="url" class="rv-done-link" data-rvdonelink="${t.task_id}" placeholder="วางลิงก์ใหม่ (ถ้ามี) — ไม่ใส่ = ใช้ลิงก์เดิม">
+      <button type="button" class="btn btn-sm rv-done-btn" data-rvdone="${t.task_id}" disabled>ส่งแก้รอบ ${R.round}</button>
+    </div>` : ''}
+    ${canUndo?`<div class="hint rv-req-hint">กดผิด / ไม่ต้องแก้แล้ว? เจ้าของงาน ดีไซน์เนอร์ หรือ Lead ยกเลิกได้ จนกว่าดีไซน์เนอร์จะส่งงานแก้</div>`:''}
+  </div>`;
 }
 async function undoRevision(taskId){
   const t = STATE.tasks.find(x=>x.task_id===taskId);
@@ -23572,7 +23888,7 @@ function applyRevisionRequest(t, d){
   if(!Array.isArray(t.revisions)) t.revisions=taskRevisions(t).map(r=>({...r}));
   const round=(t.revision_count||0)+1;
   t.revisions.push({round, pieces:d.pieces, totalPieces:d.totalPieces, rate:REVISION_FLAT_RATE, date:d.deadline, deadline:d.deadline, deadline_time:d.deadlineTime,
-    at:nowIso(), by:actor, reason:d.comment, requested_by:requestedBy, source:d.source, evidence:d.evidence||'', self_logged:selfLogged,
+    at:nowIso(), by:actor, reason:d.comment, requested_by:requestedBy, links_before:awLinkSnapshot(t), source:d.source, evidence:d.evidence||'', self_logged:selfLogged,
     logged_hours_at_request:taskLoggedHours(t.task_id)});
   // Revising a task that was already Completed re-opens it the same way reopenTask does (completion fields
   // cleared so it leaves Completed lists/metrics until it's approved again), with the old completion kept in history.
@@ -24456,7 +24772,7 @@ function renderArtworkChecklistCard(t){
         <span class="aw-status-chip ${meta.cls}">${meta.icon} ${meta.label}</span>
         ${parts && pIdx>=0 ? `<div class="aw-part" onclick="event.stopPropagation()">
           ${px && px.status ? awPartChipHTML(px) : ''}
-          ${px&&px.status==='revision'&&px.comment ? `<span class="awp-note">ต้องแก้: ${escAttr(px.comment)}</span>` : ''}
+          ${px&&px.status==='revision'&&px.comment ? `<span class="awp-note awp-fixnote"><b>ต้องแก้:</b> ${revLinkify(px.comment)}${px.rv_by?` <em>— ${escAttr(px.rv_by)}${px.rv_at?' · '+escAttr(fmtDateTime(px.rv_at)):''}</em>`:''}</span>` : ''}
           ${px&&px.at ? `<span class="awp-meta">${px.status==='approved'&&px.rv_by?`ผ่านโดย ${escAttr(px.rv_by)} · `:''}ส่ง ${escAttr(fmtDateTime(px.at))}</span>` : ''}
           ${awResizeCellHTML(t, aw, i)}
           ${awHelperCellHTML(t, aw, i, pIdx)}
@@ -24980,6 +25296,7 @@ function renderTaskWorkspacePage(t){
     <div class="taskws-body">
       <div class="taskws-panel-col${CANVAS_EDITOR_ENABLED?'':' taskws-panel-col-full'}">
         ${revUndoHTML(t)}
+        ${awFixBoxHTML(t)}
         ${renderFinalWorkFolderCard(t)}
         <!-- Artwork Link hero (DEV SPEC point 7): "ต้องเด่นและอยู่บนสุด" — the single primary link a
              Reviewer must open goes above Brief Links / Brief / Reference Links / Images. Hidden
@@ -25024,6 +25341,7 @@ function renderTaskWorkspacePage(t){
         </div>` : ''}
         ${renderCollapsibleSection('taskinfo', 'Task Info', renderTaskWsInfoCard(t, isPOView), {defaultOpen:true, badge: t.is_backdated ? '<span style="color:#a15c00;font-weight:800;letter-spacing:.03em">BACKDATED</span>' : null})}
         ${renderTaskCcCard(t)}
+        ${(taskRevisions(t).length || awFixEvents(t).length) ? renderCollapsibleSection('revhistory', `🔁 ประวัติการแก้ (${[taskRevisions(t).length?taskRevisions(t).length+' รอบ':'', awFixEvents(t).length?'ราย AW '+awFixEvents(t).length+' ครั้ง':''].filter(Boolean).join(' · ')})`, renderRevisionHistoryCard(t), {defaultOpen:true}) : ''}
         <!-- DEV FIX — Backdated Preview = Normal Task Preview: the ONLY Backdated-only section — everything
              else on this page below is the exact same shared cards/order Normal Task uses. -->
         ${t.is_backdated ? renderCollapsibleSection('backdatedhistory', 'Backdated / Historical Record', renderBackdatedHistoryCard(t), {defaultOpen:true}) : ''}
@@ -36191,7 +36509,7 @@ function ftDrawCompositeBase(ctx, w, h, opts){
       ctx.fillStyle = '#64748B';
       ctx.font = `${Math.round(w*0.032)}px Arial`;
       ctx.textAlign = 'center';
-      ctx.fillText(opts.noFrameLabel || 'เลือกแถวที่จับคู่แล้วจาก CSV', w/2, h/2);
+      ctx.fillText(opts.noFrameLabel || 'เลือกแถวที่จับคู่แล้วจาก CSV', w/2, h*0.075);
     }
   } else { // whitebg
     ctx.fillStyle = '#ffffff';
@@ -36304,10 +36622,46 @@ function ftPriceDefaultLayout(kind){
 // Frames on the same Platform share a "Platform default" (set by “ใช้กับทุกเฟรม”) — a frame that has never been adjusted
 // starts from it instead of the built-in position.
 function ftPricePlatformOfFrame(frameId){ const m = String(frameId||'').match(/^platform:([^:]+):/); return m ? m[1] : ''; }
+// ===== ชุดตำแหน่งราคา (Krissha: "อยากได้แบบแยกเลย เฟรม platform ปกติ กับ เฟรม FS — ไม่อยากเลื่อนตำแหน่งเลข
+// ระบบเหมือนเดิม ต่างกันแค่ตำแหน่ง") — each Platform keeps several named position sets (ปกติ, FS, …). Every set
+// stores its own price position/size/colour for every frame; switching the set swaps all positions at once.
+// The 'normal' set uses the original storage keys, so positions saved before this feature stay in “ปกติ”.
+function ftPriceSets(pid){
+  const P = ftPriceState(); P.sets = P.sets || {};
+  const s = P.sets[pid] || (P.sets[pid] = {active:'normal', list:[{id:'normal', name:'ปกติ'}]});
+  if(!Array.isArray(s.list) || !s.list.length) s.list = [{id:'normal', name:'ปกติ'}];
+  if(!s.list.some(x=>x.id===s.active)) s.active = s.list[0].id;
+  return s;
+}
+function ftPriceActiveSet(pid){ return pid ? ftPriceSets(pid).active : 'normal'; }
+function ftPriceSetOfKey(key){ const i = String(key).indexOf('#'); return i<0 ? 'normal' : String(key).slice(i+1); }
+function ftPriceLayoutKey(frameId){ const a = ftPriceActiveSet(ftPricePlatformOfFrame(frameId)); return a==='normal' ? frameId : frameId+'#'+a; }
+function ftPriceDefKey(pid){ const a = ftPriceActiveSet(pid); return a==='normal' ? pid : pid+'#'+a; }
+function ftPriceSetAdd(pid, name){
+  const P = ftPriceState(), S = ftPriceSets(pid), from = S.active;
+  const id = 's'+Date.now().toString(36);
+  S.list.push({id, name}); 
+  // start from the set that's open now (then drag once to the new spot)
+  const keyIn = (k, set)=> set==='normal' ? k : k+'#'+set;
+  Object.keys(P.layouts).forEach(k=>{ if(k.indexOf('#')<0 || ftPriceSetOfKey(k)===from){ const base = k.split('#')[0];
+    if(ftPricePlatformOfFrame(base)===pid && ftPriceSetOfKey(k)===from) P.layouts[keyIn(base, id)] = JSON.parse(JSON.stringify(P.layouts[k])); } });
+  const D = P.platformDefaults = P.platformDefaults || {}, dFrom = from==='normal' ? pid : pid+'#'+from;
+  if(D[dFrom]) D[pid+'#'+id] = JSON.parse(JSON.stringify(D[dFrom]));
+  S.active = id; saveFtPrice(); return id;
+}
+function ftPriceSetDelete(pid, id){
+  if(id==='normal') return;
+  const P = ftPriceState(), S = ftPriceSets(pid);
+  S.list = S.list.filter(x=>x.id!==id);
+  Object.keys(P.layouts).forEach(k=>{ if(ftPriceSetOfKey(k)===id && ftPricePlatformOfFrame(k)===pid) delete P.layouts[k]; });
+  if(P.platformDefaults) delete P.platformDefaults[pid+'#'+id];
+  if(S.active===id) S.active = 'normal';
+  saveFtPrice();
+}
 function ftPriceLayoutFor(frameId, kind){
-  const P = ftPriceState(), k = kind==='sale' ? 'sale' : 'both';
-  const byFrame = P.layouts[frameId] || (P.layouts[frameId] = {});
-  if(!byFrame[k]){ const d = ((P.platformDefaults||{})[ftPricePlatformOfFrame(frameId)]||{})[k];
+  const P = ftPriceState(), k = kind==='sale' ? 'sale' : 'both', lk = ftPriceLayoutKey(frameId);
+  const byFrame = P.layouts[lk] || (P.layouts[lk] = {});
+  if(!byFrame[k]){ const d = ((P.platformDefaults||{})[ftPriceDefKey(ftPricePlatformOfFrame(frameId))]||{})[k];
     byFrame[k] = d ? JSON.parse(JSON.stringify(d)) : ftPriceDefaultLayout(k); }
   return byFrame[k];
 }
@@ -36316,9 +36670,10 @@ function ftPriceLayoutFor(frameId, kind){
 function ftPriceApplyToAllFrames(frameId){
   const P = ftPriceState(), k = P.mode==='sale' ? 'sale' : 'both', src = ftPriceLayoutFor(frameId, P.mode);
   const pid = ftPricePlatformOfFrame(frameId), copy = ()=>JSON.parse(JSON.stringify(src));
+  const me = ftPriceLayoutKey(frameId), set = ftPriceSetOfKey(me);
   let n = 0;
-  Object.keys(P.layouts).forEach(fid=>{ if(fid!==frameId && (pid ? ftPricePlatformOfFrame(fid)===pid : true)){ (P.layouts[fid] = P.layouts[fid]||{})[k] = copy(); n++; } });
-  if(pid){ P.platformDefaults = P.platformDefaults || {}; (P.platformDefaults[pid] = P.platformDefaults[pid] || {})[k] = copy(); }
+  Object.keys(P.layouts).forEach(fid=>{ if(fid!==me && ftPriceSetOfKey(fid)===set && (pid ? ftPricePlatformOfFrame(fid)===pid : true)){ (P.layouts[fid] = P.layouts[fid]||{})[k] = copy(); n++; } });
+  if(pid){ P.platformDefaults = P.platformDefaults || {}; const dk = ftPriceDefKey(pid); (P.platformDefaults[dk] = P.platformDefaults[dk] || {})[k] = copy(); }
   saveFtPrice();
   return n;
 }
@@ -36654,7 +37009,7 @@ function ftCollapseBtn(key){ const c = ftCollapseState()[key]; return `<button t
   }, true);
   document.addEventListener('toggle', e=>{ const d = e.target; if(d && d.dataset && d.dataset.ftcolkey) ftCollapseSet(d.dataset.ftcolkey, !d.open); }, true);
 })();
-function renderFtPriceSection(mode){
+function renderFtPriceSection(mode, part){
   const P = ftPriceState(), st = ftStateFor(mode), items = st.items||[], cur = items[st.currentIndex] || null;
   const frameId = ftFrameIdFor(mode, st, cur);
   const nList = Object.keys(P.list).length;
@@ -36684,11 +37039,19 @@ function renderFtPriceSection(mode){
         <label>ความหนา<select class="ftp-select" data-ftprf="${key}:weight">${[400,500,600,700,800,900].map(v=>`<option value="${v}" ${Number(L.weight)===v?'selected':''}>${v}</option>`).join('')}</select></label>
       </div></details></details>`;
   };
-  return `<div class="ft-sec ftpr ${ftCollapseState().price?'is-collapsed':''}" data-ftprice="${mode}">
-    <div class="ft-sec-title"><span>ราคาบนเฟรม <span class="ft-colsum">· ${{off:'ไม่ใส่ราคา', sale:'ราคาลดอย่างเดียว', both:'ราคาลด + ราคาปกติ'}[P.mode]}</span></span>${ftCollapseBtn('price')}</div>
+  // Platform Run splits this box in two (Krissha's menu order): part 'top' = แบบราคา + ชุดตำแหน่ง + ชีท/CSV + ข้าม SKU
+  // (right under Frame Mode); part 'pos' = ราคารูปนี้ + ตำแหน่งตัวเลข (under Import Product Images). Other modes: one box.
+  const wrapSec = (key, title, sum, inner)=>`<div class="ft-sec ftpr ${ftCollapseState()[key]?'is-collapsed':''}" data-ftprice="${mode}" data-ftprpart="${part||'all'}">
+    <div class="ft-sec-title"><span>${title} <span class="ft-colsum">· ${sum}</span></span>${ftCollapseBtn(key)}</div>
+    ${inner}
+  </div>`;
+  const modeSum = {off:'ไม่ใส่ราคา', sale:'ราคาลดอย่างเดียว', both:'ราคาลด + ราคาปกติ'}[P.mode];
+  const secModes = `
     <div class="ftpr-modes">${modeBtn('off','ไม่ใส่ราคา')}${modeBtn('sale','ราคาลดอย่างเดียว')}${modeBtn('both','ราคาลด + ราคาปกติ')}</div>
     ${mode==='platform' && !(st.items||[]).length && P.mode!=='off' ? `<div class="ftpr-warn" style="color:#B45309;margin-bottom:6px">ยังไม่มีรูปใน Live Preview — Import รูปสินค้า (หรือดูแท็บ Issues / All) แล้วราคาจะขึ้นบนภาพ</div>` : ''}
-    ${P.mode==='off' ? `<div class="ft-hint">เลือกแบบเฟรม — ระบบพิมพ์เฉพาะ “ตัวเลขราคา” ลงบนเฟรม (คำว่า ลดเหลือเพียง / ราคาปกติ อยู่ในเฟรมอยู่แล้ว)</div>` : `
+`;
+  const offHint = `<div class="ft-hint">เลือกแบบเฟรม — ระบบพิมพ์เฉพาะ “ตัวเลขราคา” ลงบนเฟรม (คำว่า ลดเหลือเพียง / ราคาปกติ อยู่ในเฟรมอยู่แล้ว)</div>`;
+  const secPlat = `
     ${plat ? `<div class="ftpr-blk">
       <div class="ftpr-lbl">ราคา ${escAttr(plat.name)} <span class="ftpr-count">${nPlat}${nSel?'/'+nSel:''} SKU</span>${missing?` <span class="ftpr-miss">ไม่มีราคา ${missing} รูป</span>`:''}</div>
       <div class="ftpr-acts"><button type="button" class="ft-btn ft-btn-secondary" data-ftpraction="sheet">📄 ดาวน์โหลดชีทราคา</button><button type="button" class="ft-btn ft-btn-primary" data-ftpraction="csv">⬆ นำเข้า CSV ราคา</button></div>
@@ -36700,6 +37063,8 @@ function renderFtPriceSection(mode){
       <div class="ftpr-acts"><button type="button" class="ft-btn ft-btn-secondary" data-ftpraction="import">⬇ นำเข้า / อัปเดตราคา</button>${nList?`<button type="button" class="ft-btn ft-btn-secondary" data-ftpraction="clear">ล้างรายการ</button>`:''}</div>
       <div class="ft-hint">1 บรรทัด = 1 SKU · คอลัมน์ 3 (ราคาปกติ) เว้นว่างได้ · SKU ต้องตรงกับชื่อไฟล์รูป / SKU ในระบบ</div>
     </div>`}
+`;
+  const secCur = `
     ${cur ? `<div class="ftpr-blk ftpr-cur">
       <div class="ftpr-lbl">รูปนี้: <b>${escAttr(cur.sku || cur.name || '')}</b> ${pr?'<span class="ftpr-ok">✓ มีราคา</span>':'<span class="ftpr-miss">ยังไม่มีราคา</span>'}</div>
       <div class="ftpr-grid2">
@@ -36708,27 +37073,45 @@ function renderFtPriceSection(mode){
       </div>
       ${P.mode==='both' && pr && pr.regular!=null && pr.sale!=null && pr.regular<=pr.sale ? `<div class="ftpr-warn">⚠ ราคาปกติต้องมากกว่าราคาลด</div>` : ''}
     </div>` : ''}
+`;
+  const secSkip = `
     <label class="ft-checkline ftpr-skip"><input type="checkbox" id="ftPrSkip" ${P.skipIncomplete!==false?'checked':''}> ข้าม SKU ที่ราคาไม่ครบ (ไม่รัน / ไม่ Export)${(()=>{ if(P.skipIncomplete===false) return '';
       const n = mode==='platform' ? ftPlatformComputeMatches().filter(m=>m.result.noPrice).length : items.filter(it=>ftPriceIncomplete(it, platId)).length;
       return n ? ` <span class="ftpr-miss">ข้าม ${n}</span>` : ''; })()}</label>
+`;
+  const secSets = `
+    ${(()=>{ const fpid = ftPricePlatformOfFrame(frameId); if(!fpid) return ''; const S = ftPriceSets(fpid);
+      return `<div class="ftpr-sets"><div class="ftpr-lbl">ชุดตำแหน่งราคา <span class="ft-hint" style="display:inline">· เช่น เฟรมปกติ / เฟรม FS</span></div>
+        <div class="ftpr-setrow">${S.list.map(x=>`<button type="button" class="ftpr-set ${x.id===S.active?'on':''}" data-ftpraction="set:${escAttr(x.id)}">${escAttr(x.name)}</button>`).join('')}<button type="button" class="ftpr-set ftpr-set-add" data-ftpraction="setadd" title="เพิ่มชุดตำแหน่งใหม่ (เริ่มจากตำแหน่งของชุดที่เปิดอยู่)">＋ เพิ่มชุด</button></div>
+        ${S.active!=='normal' ? `<div class="ftpr-setacts"><button type="button" class="ftpr-link" data-ftpraction="setren">✎ เปลี่ยนชื่อชุด</button><button type="button" class="ftpr-link ftpr-link-del" data-ftpraction="setdel">ลบชุดนี้</button></div>` : ''}
+      </div>`; })()}
+`;
+  const secPos = `
     ${posBlock('sale', 'ตำแหน่ง “ราคาลด”')}
     ${P.mode==='both' ? posBlock('regular', 'ตำแหน่ง “ราคาปกติ”') : ''}
     ${P.mode==='both' ? `<label class="ft-checkline" style="margin-top:8px"><input type="checkbox" id="ftPrStrike" ${P.strike?'checked':''}> ขีดฆ่าราคาปกติ</label>` : ''}
     <button type="button" class="ft-btn ft-btn-primary ft-btn-block" data-ftpraction="applyall" style="margin-top:10px" title="คัดลอกตำแหน่ง ขนาด สี จัดชิด ความหนา ของเฟรมนี้ ไปทุกเฟรมของ Platform เดียวกัน (Main / Warranty / Gift / แท็ก)">⧉ ใช้ตำแหน่ง + สีนี้กับทุกเฟรม</button>
     <button type="button" class="ft-btn ft-btn-secondary ft-btn-block" data-ftpraction="resetpos" style="margin-top:6px">↺ รีเซ็ตตำแหน่งราคา</button>
-    <div class="ft-hint">ลากตัวเลขบนภาพเพื่อย้ายได้เลย · ตำแหน่งบันทึกแยกต่อเฟรม และแยกแบบ มี / ไม่มีราคาปกติ · ใช้ร่วมกันทั้งทีม</div>`}
-  </div>`;
+    <div class="ft-hint">ลากตัวเลขบนภาพเพื่อย้ายได้เลย · ตำแหน่งบันทึกแยกต่อเฟรม และแยกแบบ มี / ไม่มีราคาปกติ · ใช้ร่วมกันทั้งทีม</div>`;
+  if(part==='top') return wrapSec('price', 'ราคาบนเฟรม', modeSum, secModes + (P.mode==='off' ? offHint : secSets + secPlat + secSkip));
+  if(part==='pos'){ if(P.mode==='off') return '';
+    const S = ftPricePlatformOfFrame(frameId) ? ftPriceSets(ftPricePlatformOfFrame(frameId)) : null, sn = S ? (S.list.find(x=>x.id===S.active)||{}).name : '';
+    return wrapSec('pricepos', 'ตำแหน่งราคา', sn ? `ชุด ${escAttr(sn)}` : modeSum, secCur + secPos); }
+  return wrapSec('price', 'ราคาบนเฟรม', modeSum, secModes + (P.mode==='off' ? offHint : secPlat + secCur + secSkip + secSets + secPos));
 }
 function ftPriceRefresh(mode){
-  const wrap = document.querySelector(`[data-ft-price-wrap="${mode}"]`);
-  if(!wrap){ refreshFtAdjustSection(mode); return; }
-  const sc = wrap.closest('.ft-sidebar'), top = sc ? sc.scrollTop : null;
-  wrap.innerHTML = renderFtPriceSection(mode); bindFtPriceSection(mode);
+  const wraps = [...document.querySelectorAll(`[data-ft-price-wrap="${mode}"]`)];
+  if(!wraps.length){ refreshFtAdjustSection(mode); return; }
+  const sc = wraps[0].closest('.ft-sidebar'), top = sc ? sc.scrollTop : null;
+  wraps.forEach(w=>{ w.innerHTML = renderFtPriceSection(mode, w.dataset.ftpart || undefined); });
+  bindFtPriceSection(mode);
   if(sc && top!=null) sc.scrollTop = top;
   ftRedrawCanvas();
 }
 function bindFtPriceSection(mode){
-  const root = document.querySelector(`[data-ftprice="${mode}"]`); if(!root) return;
+  document.querySelectorAll(`[data-ftprice="${mode}"]`).forEach(root=>bindFtPriceRoot(mode, root));
+}
+function bindFtPriceRoot(mode, root){
   const P = ftPriceState(), st = ftStateFor(mode), cur = (st.items||[])[st.currentIndex] || null;
   const frameId = ftFrameIdFor(mode, st, cur);
   const lay = ()=>ftPriceLayoutFor(frameId, P.mode);
@@ -36773,6 +37156,16 @@ function bindFtPriceSection(mode){
   root.querySelectorAll('[data-ftpraction]').forEach(b=>b.addEventListener('click', ()=>{
     const a = b.dataset.ftpraction;
     if(a==='sheet'){ ftPriceDownloadSheet(ftPricePlatformFor(mode, st)); return; }
+    { const fpid = ftPricePlatformOfFrame(frameId);
+      const after = ()=>{ st.previewCache = {}; if(mode==='platform') render(); else ftPriceRefresh(mode); };
+      if(fpid && a.startsWith('set:')){ ftPriceSets(fpid).active = a.slice(4); saveFtPrice(); after(); return; }
+      if(fpid && a==='setadd'){ const nm = (prompt('ชื่อชุดตำแหน่งใหม่ (เช่น FS, Mega Sale)', 'FS')||'').trim(); if(!nm) return;
+        ftPriceSetAdd(fpid, nm); toast(`สร้างชุด “${nm}” แล้ว — ลากตัวเลขไปตำแหน่งใหม่ แล้วกด “ใช้ตำแหน่ง + สีนี้กับทุกเฟรม”`); after(); return; }
+      if(fpid && a==='setren'){ const S = ftPriceSets(fpid), x = S.list.find(y=>y.id===S.active); if(!x) return;
+        const nm = (prompt('เปลี่ยนชื่อชุด', x.name)||'').trim(); if(!nm) return; x.name = nm; saveFtPrice(); after(); return; }
+      if(fpid && a==='setdel'){ const S = ftPriceSets(fpid), x = S.list.find(y=>y.id===S.active); if(!x || x.id==='normal') return;
+        if(!confirm(`ลบชุดตำแหน่ง “${x.name}”? (ตำแหน่งราคาของชุดนี้จะหายทั้งหมด)`)) return; ftPriceSetDelete(fpid, x.id); after(); return; }
+    }
     if(a==='csv'){ openFtPriceImport(ftPricePlatformFor(mode, st), ()=>{ if(mode==='platform') render(); else ftPriceRefresh(mode); }); return; }
     if(a==='import'){
       const r = ftPriceParse(root.querySelector('#ftPrPaste')?.value);
@@ -36789,7 +37182,7 @@ function bindFtPriceSection(mode){
       const n = ftPriceApplyToAllFrames(frameId); st.previewCache = {};
       toast(`ใช้กับทุกเฟรมแล้ว${n?` (${n} เฟรมที่เคยตั้งไว้ถูกแทนที่)`:''}`); ftPriceRefresh(mode);
     } else if(a==='resetpos'){
-      const byFrame = P.layouts[frameId] || (P.layouts[frameId] = {});
+      const lk = ftPriceLayoutKey(frameId), byFrame = P.layouts[lk] || (P.layouts[lk] = {});
       byFrame[P.mode==='sale'?'sale':'both'] = ftPriceDefaultLayout(P.mode==='sale'?'sale':'both');
       saveFtPrice(); ftPriceRefresh(mode);
     }
@@ -37341,6 +37734,15 @@ function renderSkuManageAssetsModal(){
 // WARRANTY_1Y) is the real key everywhere else in the app; Label is just display text and can be renamed
 // freely without breaking any existing SKU/Platform assignment. Archiving hides an entry from both
 // dropdowns going forward but never touches a SKU that already has it set.
+function frameProfileInUse(id){
+  return (STATE.skuMaster||[]).some(p=>p.frameProfileId===id || Object.values(p.platformWarranty||{}).includes(id));
+}
+function deleteFrameProfile(f){
+  if(!f || frameProfileInUse(f.id)){ toast('ลบไม่ได้ — ยังมี SKU ใช้ Warranty นี้อยู่'); return false; }
+  STATE.frameProfiles = STATE.frameProfiles.filter(x=>x.id!==f.id);
+  saveKey('wt_frame_profiles', STATE.frameProfiles);
+  return true;
+}
 function renderWarrantyMasterModal(){
   const ui = STATE.frameProfileUI;
   if(!ui.manageOpen) return '';
@@ -37369,6 +37771,7 @@ function renderWarrantyMasterModal(){
             ${f.status==='ARCHIVED'?`<span class="chip">Archived</span>`:''}
             <button type="button" class="btn btn-sm btn-ghost" data-warrantyedit="${f.id}">Edit</button>
             <button type="button" class="btn btn-sm btn-ghost" data-warrantyarchive="${f.id}">${f.status==='ARCHIVED'?'Restore':'Archive'}</button>
+            ${f.status==='ARCHIVED' && !frameProfileInUse(f.id) ? `<button type="button" class="btn btn-sm btn-ghost" style="color:#B42318" data-warrantydelete="${f.id}" title="ลบถาวร (ไม่มี SKU ใช้แล้ว)">ลบ</button>` : ''}
           </span>
         </div>`).join('') || `<div class="hint">ยังไม่มี Warranty</div>`}
       </div>
@@ -37407,6 +37810,10 @@ function bindWarrantyMasterModal(){
   document.querySelectorAll('[data-warrantyarchive]').forEach(b=>b.addEventListener('click', ()=>{
     const f = skuFindFrameProfile(b.getAttribute('data-warrantyarchive'));
     if(f){ archiveFrameProfile(f); render(); }
+  }));
+  document.querySelectorAll('[data-warrantydelete]').forEach(b=>b.addEventListener('click', ()=>{
+    const f = skuFindFrameProfile(b.getAttribute('data-warrantydelete'));
+    if(f && confirm(`ลบ "${f.label}" ออกถาวร?`) && deleteFrameProfile(f)){ toast('ลบแล้ว'); render(); }
   }));
 }
 function renderSkuAddModal(){
@@ -38522,12 +38929,10 @@ function renderFrameTool(){
   ];
   return `
   <div class="ft-page">
-    <div class="ui-eyebrow">Tools / Frame${section==='run'?' / '+({manual:'Manual',whitebg:'White Background',csv:'Automation CSV',platform:'Platform Frame'}[ftCurrentSub()]||''):''}</div>
     <div class="ft-shell">
       <div class="ft-topbar">
         <div>
-          <h2>🖼️ Frame Tool</h2>
-          <div class="ft-sub">รวมรูปสินค้าเข้ากรอบ Warranty Frame หรือพื้นหลังขาวมาตรฐาน · SKU Automation</div>
+          <h2>🖼️ Frame Tool${section==='run' ? ` <span class="ft-topmode">· ${({manual:'Manual',whitebg:'White Background',csv:'Automation CSV',platform:'Platform Frame'}[ftCurrentSub()]||'')}</span>` : ''}</h2>
         </div>
         <div class="ft-tabs">
           ${sections.map(s=>`<button class="ft-tab ${section===s.id?'active':''}" data-ftsection="${s.id}">${s.label}</button>`).join('')}
@@ -38538,6 +38943,54 @@ function renderFrameTool(){
     </div>
   </div>`;
 }
+// ===== Run Frame UX (Krissha: "ปรับ UXUI ให้ใช้งานง่าย หน้ารันเฟรม ทั้งหมด") =====
+// ① numbered, collapsible steps in the left panel (✓ when done) · ② one sticky action bar at the bottom
+// of the left panel (Ready count + Run / Save / ZIP) so the main action never needs a long scroll.
+function ftStepOpen(mode, key, num, title, status, done){
+  const ck = 'step_'+mode+'_'+key, closed = !!ftCollapseState()[ck];
+  return `<details class="ftstep ${done?'is-done':''}" data-ftcolkey="${ck}" ${closed?'':'open'}>
+    <summary class="ftstep-h"><span class="ftstep-n">${done?'✓':num}</span><span class="ftstep-t">${title}</span>${status?`<span class="ftstep-s">${status}</span>`:''}<span class="ftstep-chev" aria-hidden="true"></span></summary>
+    <div class="ftstep-b">`;
+}
+function ftStepClose(){ return `</div></details>`; }
+function ftRunBarHTML(mode, o){
+  o = o || {};
+  if(mode==='platform'){
+    const st = ftPlatformState(), lr = st.lastRun && st.lastRun.platformId===st.platformId ? st.lastRun : null;
+    if(!st.platformId) return '';
+    const run = st.runInProgress
+      ? `<button type="button" class="ftbar-btn ftbar-run" disabled>กำลัง Run ${st.runProgress.done}/${st.runProgress.total}…</button>`
+      : `<button type="button" class="ftbar-btn ftbar-run" data-ftbar="run" ${o.ready?'':'disabled'}>▶ Run ${o.ready||0} รูป</button>`;
+    return `<div class="ftbar">
+      <div class="ftbar-stat"><span><b class="ok">${o.ready||0}</b> Ready</span><span class="sep">/</span><span>${o.total||0} รูปทั้งหมด</span>${o.issues?`<button type="button" class="ftbar-iss" data-ftbar="issues">⚠ ${o.issues} ต้องแก้</button>`:''}</div>
+      <div class="ftbar-acts">
+        <button type="button" class="ftbar-btn ftbar-sec" data-ftbar="savecur" ${o.canSave?'':'disabled'} title="บันทึกเฉพาะรูปที่เปิดอยู่">บันทึกรูปนี้</button>
+        ${run}
+      </div>
+      ${lr && lr.zipUrl && !st.runInProgress ? `<a class="ftbar-btn ftbar-zip" href="${lr.zipUrl}" download="Platform_Run_${escAttr(o.zipName||'')}.zip">⬇ ดาวน์โหลด ZIP (${lr.completed} รูป)</a>` : ''}
+    </div>`;
+  }
+  const n = o.count||0;
+  return `<div class="ftbar">
+    <div class="ftbar-stat"><span><b class="ok">${n}</b> รูปพร้อมส่งออก</span></div>
+    <div class="ftbar-acts">
+      <button type="button" class="ftbar-btn ftbar-sec" data-ftbar="savecur" data-ftbarmode="${mode}" ${o.canSave?'':'disabled'}>บันทึกรูปนี้</button>
+      <button type="button" class="ftbar-btn ftbar-run" data-ftbar="zip" data-ftbarmode="${mode}" ${n?'':'disabled'}>⬇ ZIP ทั้งหมด (${n})</button>
+    </div>
+  </div>`;
+}
+(function bindFtBarOnce(){
+  if(window.__ftBarBound) return; window.__ftBarBound = true;
+  document.addEventListener('click', e=>{
+    const b = e.target.closest && e.target.closest('[data-ftbar]'); if(!b || b.disabled) return;
+    const a = b.dataset.ftbar, mode = b.dataset.ftbarmode || 'platform';
+    e.preventDefault();
+    if(a==='run') return ftPlatformRunAll();
+    if(a==='savecur') return ftExportCurrent(mode);
+    if(a==='zip') return ftExportAll(mode);
+    if(a==='issues'){ const st = ftPlatformState(); st.previewFilter = 'issues'; st.issuesOpen = true; render(); }
+  });
+})();
 // The original single-level Frame Tool page — Manual/White Background/CSV/Platform Run — now nested one
 // level deeper as the "Run Frame" section's own sub-tab bar. Behavior of all 4 modes is byte-for-byte
 // unchanged from before this restructure, only where their tab bar is rendered moved.
@@ -38549,10 +39002,8 @@ function renderFtRunFrame(){
     {id:'csv', label:'CSV'},
     {id:'platform', label:'Platform Run'},
   ];
+  void tabs; // mode is picked from the left menu (Frame ▸ Platform Frame / White Background / Automation CSV / Manual) — one place only
   return `
-  <div class="ft-subtabbar">
-    ${tabs.map(t=>`<button class="ft-tab ft-subtab ${sub===t.id?'active':''}" data-ftsub="${t.id}">${t.label}</button>`).join('')}
-  </div>
   ${sub==='manual' ? renderFtManual() : sub==='whitebg' ? renderFtWhiteBG() : sub==='csv' ? renderFtCSV() : renderFtPlatform()}
   `;
 }
@@ -38566,6 +39017,7 @@ function renderFtManual(){
   return `
   <div class="ft-layout">
     <div class="ft-sidebar">
+      ${ftStepOpen('manual','frame',1,'เฟรม', m.frameName ? 'อัปแล้ว' : 'ยังไม่อัปเฟรม', !!m.frameName)}
       <div class="ft-sec">
         <div class="ft-sec-title">Frame</div>
         <label class="ft-upload ft-upload-strong" data-ftmanualframelabel>
@@ -38574,6 +39026,8 @@ function renderFtManual(){
         <input type="file" id="ftManualFrameInput" accept="image/*" style="display:none">
       </div>
 
+      ${ftStepClose()}
+      ${ftStepOpen('manual','images',2,'รูปสินค้า', items.length ? items.length+' รูป' : 'ยังไม่นำเข้า', items.length>0)}
       <div data-ft-import="manual">${renderFtImportSection('manual')}</div>
 
       <div class="ft-sec">
@@ -38590,7 +39044,11 @@ function renderFtManual(){
         </div>
       </div>
 
+      ${ftStepClose()}
+      ${ftStepOpen('manual','adjust',3,'ปรับตำแหน่ง', '', false)}
       <div data-ft-adjust="manual">${renderFtAdjustSection('manual')}</div>
+      ${ftStepClose()}
+      ${ftStepOpen('manual','export',4,'ส่งออก', (m.exportFormat||'jpg').toUpperCase()+' · '+(m.exportSize||'')+'²', false)}
 
       <div class="ft-sec">
         <div class="ft-sec-title">Export</div>
@@ -38608,9 +39066,9 @@ function renderFtManual(){
           <button class="ft-flb ${m.exportLimit==='500kb'?'on':''}" data-ftmanuallimit="500kb">500KB</button>
           <button class="ft-flb ${m.exportLimit==='1.5mb'?'on':''}" data-ftmanuallimit="1.5mb">1.5MB</button>
         </div>
-        <button class="ft-btn ft-btn-primary ft-btn-block" id="ftManualExportCurrent" ${current?'':'disabled'} style="margin-top:8px">บันทึกรูปนี้</button>
-        <button class="ft-btn ft-btn-block" id="ftManualExportAll" ${items.length?'':'disabled'} style="margin-top:6px;background:#16a34a;color:#fff">ZIP ทั้งหมด (${items.length})</button>
       </div>
+      ${ftStepClose()}
+      ${ftRunBarHTML('manual', {count: ftExportableItems('manual').length, canSave: !!current})}
     </div>
     ${renderFtWorkspace('manual')}
   </div>`;
@@ -38706,7 +39164,13 @@ function renderFtImportSection(mode){
         </div>
       </div>
 
-      <div class="ft-sec">
+      ${mode==='platform' ? '' : renderFtReferenceSection(mode)}`;
+}
+// Platform Run shows Reference & Working Files lower down (after Product Area — Krissha's menu order), in its own
+// `[data-ft-ref="platform"]` wrapper; other modes keep it inside the import box.
+function renderFtReferenceSection(mode){
+  const st = ftStateFor(mode);
+  return `      <div class="ft-sec">
         <div class="ft-sec-title">Reference & Working Files</div>
         <div class="ft-reference-card">
           <div class="ft-reference-icon">📁</div>
@@ -38862,6 +39326,7 @@ function renderFtWhiteBG(){
   return `
   <div class="ft-layout">
     <div class="ft-sidebar">
+      ${ftStepOpen('whitebg','bg',1,'พื้นหลัง', wbg?.url ? 'ตั้งค่าแล้ว' : 'พื้นหลังขาวมาตรฐาน', true)}
       <div class="ft-sec">
         <div class="ft-sec-title">Background Preset</div>
         <div class="ft-reference-card">
@@ -38881,9 +39346,14 @@ function renderFtWhiteBG(){
         ` : ''}
       </div>
 
+      ${ftStepClose()}
+      ${ftStepOpen('whitebg','images',2,'รูปสินค้า', ftWbgState().items.length ? ftWbgState().items.length+' รูป' : 'ยังไม่นำเข้า', ftWbgState().items.length>0)}
       <div data-ft-import="whitebg">${renderFtImportSection('whitebg')}</div>
-
+      ${ftStepClose()}
+      ${ftStepOpen('whitebg','adjust',3,'ปรับตำแหน่ง', '', false)}
       <div data-ft-adjust="whitebg">${renderFtAdjustSection('whitebg')}</div>
+      ${ftStepClose()}
+      ${ftRunBarHTML('whitebg', {count: ftExportableItems('whitebg').length, canSave: !!ftWbgState().items[ftWbgState().currentIndex]})}
     </div>
     ${renderFtWorkspace('whitebg')}
   </div>`;
@@ -38931,11 +39401,7 @@ function renderFtWorkspace(mode, extra){
           <div class="ft-ncf">${current ? escapeFtHtml(current.name) : ''}</div>
         </div>
         <button class="ft-navbtn" id="ftNavNext" ${items.length>1?'':'disabled'}>ถัดไป →</button>
-        ${mode==='whitebg' ? `
-          <div class="ft-export-actions">
-            <button class="ft-btn ft-btn-primary" id="ftWbgExportCurrent" ${current?'':'disabled'}>บันทึกรูปนี้</button>
-            <button class="ft-btn" id="ftWbgExportAll" ${items.length?'':'disabled'} style="background:#16a34a;color:#fff">Export ทั้งหมด (${items.length})</button>
-          </div>` : ''}
+
       </div>
     </div>`;
 }
@@ -38961,8 +39427,9 @@ function renderFtCSV(){
   return `
   <div class="ft-layout">
     <div class="ft-sidebar">
+      ${ftStepOpen('csv','setup',1,'CSV + เฟรม', c.csvName ? `${c.rows.length} แถว · ${frameCount} เฟรม` : 'ยังไม่อัป CSV', !!(c.csvName && frameCount))}
       <div class="ft-sec">
-        <div class="ft-sec-title">1. ไฟล์ CSV</div>
+        <div class="ft-sec-title">ไฟล์ CSV</div>
         <label class="ft-upload ft-upload-strong" data-ftcsvcsvlabel>
           <span>⬆</span><span>${c.csvName ? escapeFtHtml(c.csvName)+` (${c.rows.length} แถว) · เปลี่ยนไฟล์` : 'อัปโหลดไฟล์ CSV'}</span>
         </label>
@@ -38971,13 +39438,15 @@ function renderFtCSV(){
       </div>
 
       <div class="ft-sec">
-        <div class="ft-sec-title">2. Warranty Frame (หลายไฟล์)</div>
+        <div class="ft-sec-title">Warranty Frame (หลายไฟล์)</div>
         <label class="ft-upload ft-upload-strong" data-ftcsvframeslabel>
           <span>⬆</span><span>${frameCount ? frameCount+' เฟรม · อัปโหลดเพิ่ม / เปลี่ยนเฟรม' : 'อัปโหลดเฟรม (Warranty Frame)'}</span>
         </label>
         <input type="file" id="ftCsvFramesInput" accept="image/*" multiple style="display:none">
       </div>
 
+      ${ftStepClose()}
+      ${ftStepOpen('csv','images',2,'รูปสินค้า', c.rows.length ? `จับคู่ ${matchedCount}/${c.rows.length}` : '', !!(c.rows.length && matchedCount===c.rows.length))}
       <div data-ft-import="csv">${renderFtImportSection('csv')}</div>
 
       <div class="ft-sec">
@@ -39000,7 +39469,11 @@ function renderFtCSV(){
         <button class="ft-btn ft-btn-block" id="ftCsvRun" style="margin-top:9px;background:#16a34a;color:#fff" ${matchedCount?'':'disabled'}>▶ Run ${matchedCount} รายการ (ZIP)</button>
       </div>
 
+      ${ftStepClose()}
+      ${ftStepOpen('csv','adjust',3,'ปรับตำแหน่ง', '', false)}
       <div data-ft-adjust="csv">${renderFtAdjustSection('csv')}</div>
+      ${ftStepClose()}
+      ${ftStepOpen('csv','export',4,'ส่งออก', (c.exportFormat||'jpg').toUpperCase()+' · '+(c.exportSize||'')+'²', false)}
 
       <div class="ft-sec">
         <div class="ft-sec-title">Export</div>
@@ -39018,8 +39491,9 @@ function renderFtCSV(){
           <button class="ft-flb ${c.exportLimit==='500kb'?'on':''}" data-ftcsvlimit="500kb">500KB</button>
           <button class="ft-flb ${c.exportLimit==='1.5mb'?'on':''}" data-ftcsvlimit="1.5mb">1.5MB</button>
         </div>
-        <button class="ft-btn ft-btn-primary ft-btn-block" id="ftCsvExportCurrent" ${current?'':'disabled'} style="margin-top:8px">บันทึกรูปนี้</button>
       </div>
+      ${ftStepClose()}
+      ${ftRunBarHTML('csv', {count: ftExportableItems('csv').length, canSave: !!current})}
     </div>
     ${renderFtWorkspace('csv')}
   </div>`;
@@ -39270,6 +39744,7 @@ function refreshFtImportSection(mode){
   const scrollParent = root.closest('.ft-sidebar');
   const sidebarTop = scrollParent ? scrollParent.scrollTop : null;
   root.innerHTML = renderFtImportSection(mode);
+  const refRoot = document.querySelector(`[data-ft-ref="${mode}"]`); if(refRoot) refRoot.innerHTML = renderFtReferenceSection(mode);
   bindFtImportSection(mode);
   if(scrollParent && sidebarTop!=null) scrollParent.scrollTop = sidebarTop;
   // A couple of these actions (Retry finishing, Local Upload finishing) change an item's decoded bitmap
@@ -39544,6 +40019,9 @@ function refreshFtAdjustSection(mode){
   const scrollParent = root.closest('.ft-sidebar');
   const sidebarTop = scrollParent ? scrollParent.scrollTop : null;
   root.innerHTML = renderFtAdjustSection(mode);
+  // price boxes that live outside this wrapper (Platform Run) are re-rendered too, so bindFtPriceSection below
+  // never stacks a second set of listeners on the old elements
+  document.querySelectorAll(`[data-ft-price-wrap="${mode}"]`).forEach(w=>{ if(!root.contains(w)) w.innerHTML = renderFtPriceSection(mode, w.dataset.ftpart || undefined); });
   bindFtAdjustSection(mode);
   if(scrollParent && sidebarTop!=null) scrollParent.scrollTop = sidebarTop;
   ftRedrawCanvas();
@@ -39799,13 +40277,22 @@ function ftPlatformComputeMatches(){
     const tags = ftProductTags(p);
     if(scope==='notag') return !tags.length;
     return scope.startsWith('tag:') ? tags.includes(scope.slice(4)) : true;
-  }).map(p=>{
-    let result = skuComputeRunStatus(p, st.fileMap, platform, mgr);
+  }).flatMap(p=>{
+    // Krissha: "Gift Frame คือของแถม (GWP) — เพิ่มอีกรูป ชื่อ GWP_ตามด้วย SKU โดยไม่แทนที่เฟรมปกติ"
+    // → every SKU always gets its normal frame row; each Gift Frame it's assigned to adds one extra GWP row.
+    const noGift = Object.assign({}, mgr, {giftFrames:[]});
+    const rows = [{product:p, rowKey:p.id, mgr:noGift}];
+    (mgr.giftFrames||[]).filter(g=>Array.isArray(g.productIds) && g.productIds.includes(p.id))
+      .forEach(g=>rows.push({product:p, rowKey:p.id+'#gwp_'+g.id, gwp:g, mgr:Object.assign({}, mgr, {giftFrames:[g]})}));
+    return rows;
+  }).map(row=>{
+    const p = row.product;
+    let result = skuComputeRunStatus(p, st.fileMap, platform, row.mgr);
     if(result.status==='READY' && ftPriceSkipOn()){
       const why = ftPriceIncomplete({productId:p.id, id:p.id, sku:p.primarySku}, st.platformId);
       if(why) result = Object.assign({}, result, {status:'CHECK_REQUIRED', noPrice:true, reason:`ราคาไม่ครบ (${why}) — ข้ามไม่รัน · ปิดได้ที่ “ราคาบนเฟรม”`});
     }
-    return {product:p, result};
+    return {product:p, result, rowKey:row.rowKey, gwp:row.gwp||null, label:(row.gwp?'GWP_':'')+(p.primarySku||'')};
   });
 }
 function ftPlatformCounts(matches){
@@ -39872,7 +40359,7 @@ function renderFtPlatformIssuesPanel(matches){
     ${issues.map(m=>`<div class="ftp-issue-row">
       <span class="ftp-badge ftp-badge-${m.result.status==='MISSING'?'missing':m.result.status==='NEEDS_SETUP'?'setup':'check'}">${RUN_STATUS_LABEL[m.result.status]}</span>
       <div class="ftp-issue-body">
-        <div class="ftp-issue-sku">${escAttr(m.product.primarySku)}${(m.product.aliases&&m.product.aliases.length) ? ` <span class="hint">(${m.product.aliases.map(escAttr).join(', ')})</span>` : ''}</div>
+        <div class="ftp-issue-sku">${escAttr(m.label||m.product.primarySku)}${(m.product.aliases&&m.product.aliases.length) ? ` <span class="hint">(${m.product.aliases.map(escAttr).join(', ')})</span>` : ''}</div>
         <div class="hint">${escAttr(m.result.reason||'')}</div>
       </div>
     </div>`).join('')}
@@ -39895,10 +40382,10 @@ function renderFtPlatformPreview(groups){
       <div class="ftp-previewgroup-title">${isGift?'🎁 ':''}${escAttr(g.profile.label)} <span class="hint">(${g.items.length})</span></div>
       <div class="ftp-previewgrid">
         ${sample.map(m=>{
-          const cacheKey = m.product.id;
+          const cacheKey = m.rowKey||m.product.id;
           const dataUrl = st.previewCache[cacheKey];
-          return `<div class="ftp-prevthumb" title="${escAttr(m.product.primarySku)}">
-            ${dataUrl ? `<img src="${dataUrl}">` : `<div class="ftp-prevthumb-empty">${escAttr(m.product.primarySku)}</div>`}
+          return `<div class="ftp-prevthumb" title="${escAttr(m.label||m.product.primarySku)}">
+            ${dataUrl ? `<img src="${dataUrl}">` : `<div class="ftp-prevthumb-empty">${escAttr(m.label||m.product.primarySku)}</div>`}
           </div>`;
         }).join('')}
       </div>
@@ -39947,9 +40434,11 @@ function renderFtPlatform(){
   const toPreviewItem = (m)=>{
     const ready = m.result.status==='READY';
     return {
-      id: m.product.id,
+      id: m.rowKey||m.product.id,
+      productId: m.product.id,
+      gwp: !!m.gwp,
       sku: m.product.primarySku,
-      name: m.product.primarySku,
+      name: m.label||m.product.primarySku,
       status: m.result.status,
       previewUrl: ready ? m.result.file.url : '',
       frameUrl: (m.result.profile && m.result.profile.frameUrl) || '',
@@ -39957,7 +40446,7 @@ function renderFtPlatform(){
       // actually draws with — Main / a specific Warranty Frame Profile / a specific Gift Frame each keep
       // separate settings, so this must follow the SKU's real resolved routing, never default to Main.
       frameId: ftPlatformFrameIdFor(st, m),
-      transform: ftPlatformTransformFor(st, m.product.id),
+      transform: ftPlatformTransformFor(st, m.rowKey||m.product.id),
       _bitmap: ready ? m.result.file._bitmap : undefined, // set only for Drive-loaded files (ftpLoadCampaignImages) — undefined for local-folder files, which fall back to ftEnsureImage(previewUrl) like before
     };
   };
@@ -39978,9 +40467,15 @@ function renderFtPlatform(){
   const current = st.items[st.currentIndex] || null;
   const tr = current ? current.transform : st.global;
 
+  const nWarrUp = mgr ? frameProfilesForPlatform(platform).filter(f=>(mgr.warrantyFrames||{})[f.id]).length : 0;
+  const nWarr = mgr ? frameProfilesForPlatform(platform).length : 0;
+  const frameDone = mgr ? (mgr.mode==='single' ? !!mgr.mainFrameUrl : nWarrUp>0) : false;
+  const nImgs = Object.keys(st.fileMap||{}).length;
+  const P_ = ftPriceState(), setS = platform ? ftPriceSets(platform.id) : null, setName = setS ? (setS.list.find(x=>x.id===setS.active)||{}).name : '';
   return `
   <div class="ft-layout">
     <div class="ft-sidebar">
+      ${ftStepOpen('platform','setup',1,'ตั้งค่า', platform ? escAttr(platform.name)+(P_.mode!=='off'?' · มีราคา':'') : 'เลือก Platform', !!platform)}
       <div class="ft-sec">
         <div class="ft-sec-title">Platform</div>
         <select id="ftpPlatformSelect" class="ftp-select">
@@ -39991,7 +40486,7 @@ function renderFtPlatform(){
         ${!platforms.length ? `<div class="ft-hint" style="margin-top:6px">ยังไม่มี Platform — กด "Manage Platforms" เพื่อเพิ่ม (เช่น Shopee, Lazada, TikTok)</div>` : ''}
       </div>
 
-      ${!platform ? `<div class="ft-hint" style="padding:18px 4px">เลือก Platform ด้านบนเพื่อเริ่ม — ระบบจะดึงรายการ SKU ที่ Platform Product List เลือกไว้ให้อัตโนมัติ ไม่ต้องเลือกซ้ำ</div>` : `
+      ${!platform ? `<div class="ft-hint" style="padding:18px 4px">เลือก Platform ด้านบนเพื่อเริ่ม — ระบบจะดึงรายการ SKU ที่ Platform Product List เลือกไว้ให้อัตโนมัติ ไม่ต้องเลือกซ้ำ</div>`+ftStepClose() : `
 
       <div class="ft-sec">
         <div class="ft-sec-title">Frame Mode</div>
@@ -40001,20 +40496,22 @@ function renderFtPlatform(){
         </div>
       </div>
 
-      <div data-ft-price-wrap="platform">${renderFtPriceSection('platform')}</div>
+      <div data-ft-price-wrap="platform" data-ftpart="top">${renderFtPriceSection('platform','top')}</div>
+      ${ftStepClose()}
+      ${ftStepOpen('platform','frames',2,'เฟรม', mgr.mode==='single' ? (mgr.mainFrameUrl?'Main Frame ✓':'ยังไม่อัปเฟรม') : `${nWarrUp}/${nWarr} Warranty`, frameDone)}
 
       ${mgr.mode==='single' ? `
       <div class="ft-sec">
         <div class="ft-sec-title">Main Frame</div>
-        <div class="ft-hint" style="margin-bottom:8px">ทุก SKU ปกติใช้ Frame นี้ Frame เดียว (SKU ที่อยู่ใน Gift Frame ด้านล่างจะใช้ Gift Frame แทน)</div>
+        <div class="ft-hint" style="margin-bottom:8px">ทุก SKU ใช้ Frame นี้ Frame เดียว</div>
         ${mgr.mainFrameUrl ? `<img src="${mgr.mainFrameUrl}" style="max-width:160px;max-height:160px;border:1px solid var(--line);border-radius:8px;display:block;margin-bottom:8px">` : ''}
         <label class="ft-upbtn" id="fmMainFrameUpload">⬆ ${mgr.mainFrameUrl?'อัปโหลด / เปลี่ยนเฟรม':'อัปโหลดเฟรม'}</label>
       </div>
       ` : `
       <div class="ft-sec">
         <div class="ft-sec-title">Warranty Frames</div>
-        <div class="ft-hint" style="margin-bottom:8px">ไม่บังคับอัปครบทุกแบบ — อัปเฉพาะ Warranty ที่ Campaign นี้ใช้จริง (SKU ที่อยู่ใน Gift Frame ด้านล่างจะใช้ Gift Frame แทน)</div>
-        <div class="ftp-platlist">
+        <div class="ft-hint" style="margin-bottom:8px">ไม่บังคับอัปครบทุกแบบ — อัปเฉพาะ Warranty ที่ Campaign นี้ใช้จริง</div>
+        <div class="ftp-platlist ftp-platlist-full">
           ${frameProfilesForPlatform(platform).map(f=>{
             const url = (mgr.warrantyFrames||{})[f.id] || '';
             const tgt = ftFrameRouteTarget(platform, f.id);
@@ -40023,7 +40520,7 @@ function renderFtPlatform(){
             const gb = !url ? ftWarrantyFallback(f) : null;
             return `<div class="ftp-platrow ${ftIsGroupWarranty(f)?'ftp-grouprow':''}">
               <span>${url?`<img src="${url}" style="width:28px;height:28px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:8px">`:''}${ftIsGroupWarranty(f)?'🔖 ':''}${escAttr(f.label)}${gb?`<small class="ftp-gfb">ไม่มีเฟรมนี้ → ใช้เฟรม ${escAttr(gb.label)}</small>`:''}</span>
-              <label class="btn btn-sm btn-ghost" data-fmwfupload="${f.id}" style="cursor:pointer;background:#1B76FF;color:#fff;border-color:#1B76FF;font-weight:700">⬆ ${url?'เปลี่ยนเฟรม':'อัปโหลด'}</label>
+              <label class="btn btn-sm ft-rowup ${url?'is-set':''}" data-fmwfupload="${f.id}">⬆ ${url?'เปลี่ยนเฟรม':'อัปโหลด'}</label>
             </div>`;
           }).join('') || `<div class="hint">ยังไม่มี Warranty ที่ Active</div>`}
         </div>
@@ -40034,18 +40531,18 @@ function renderFtPlatform(){
       ${renderFtTagFramesSection(st, platform, mgr)}
 
       <div class="ft-sec">
-        <div class="ft-sec-title">Gift Frames</div>
-        <div class="ft-hint" style="margin-bottom:8px">Gift Frame เป็น Override เฉพาะ SKU ที่เลือก ใช้ได้ทั้ง Single Frame และ Warranty Routing — ไม่ใช่ Frame Mode แยกต่างหาก</div>
+        <div class="ft-sec-title">Gift Frames (GWP · ของแถม)</div>
+        <div class="ft-hint" style="margin-bottom:8px">SKU ที่เลือกจะได้รูป <b>เพิ่มอีก 1 รูป</b> เป็นเฟรมของแถม ชื่อไฟล์ <b>GWP_ชื่อSKU</b> — รูปเฟรมปกติยังรันครบเหมือนเดิม ไม่ถูกแทนที่</div>
         <!-- §Make Gift Frame Upload UI Match Warranty Frame UI: same .ftp-platrow row (border/spacing/
              height/button style) as Warranty Frames above — just stacked two lines per Gift Frame since
              it also carries a SKU assignment: line 1 = name + Upload/Replace (same "Upload / Replace"
              wording and .btn.btn-sm.btn-ghost style as the Warranty row), line 2 = SKU count + Edit SKUs. -->
-        <div class="ftp-platlist">
+        <div class="ftp-platlist ftp-platlist-full">
           ${(mgr.giftFrames||[]).map(g=>`<div class="ftp-platrow" style="flex-direction:column;align-items:stretch;gap:6px">
             <div style="display:flex;justify-content:space-between;align-items:center">
               <span>${g.frameUrl?`<img src="${g.frameUrl}" style="width:28px;height:28px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:8px">`:''}🎁 ${escAttr(g.name||'(no name)')}</span>
               <span style="display:flex;gap:6px;align-items:center">
-                <label class="btn btn-sm btn-ghost" data-fmgiftupload="${g.id}" style="cursor:pointer;background:#1B76FF;color:#fff;border-color:#1B76FF;font-weight:700">⬆ ${g.frameUrl?'เปลี่ยนเฟรม':'อัปโหลด'}</label>
+                <label class="btn btn-sm ft-rowup ${g.frameUrl?'is-set':''}" data-fmgiftupload="${g.id}">⬆ ${g.frameUrl?'เปลี่ยนเฟรม':'อัปโหลด'}</label>
                 <button type="button" class="btn btn-sm btn-ghost" data-fmgiftdelete="${g.id}" title="Delete">✕</button>
               </span>
             </div>
@@ -40055,32 +40552,34 @@ function renderFtPlatform(){
             </div>
           </div>`).join('') || `<div class="hint">ยังไม่มี Gift Frame</div>`}
         </div>
-        <button type="button" class="btn btn-primary" style="margin-top:10px" id="fmAddGiftFrame">+ Add Gift Frame</button>
+        <button type="button" class="ft-addbtn" id="fmAddGiftFrame">＋ เพิ่ม Gift Frame (GWP)</button>
       </div>
 
-      <div class="ft-sec">
-        <div class="ft-sec-title">Product Summary</div>
-        <div class="ftp-countrow">
-          <div class="ftp-countbox"><div class="ftp-countnum">${matches.length}</div><div class="ftp-countlbl">Products Selected</div></div>
-          <div class="ftp-countbox"><div class="ftp-countnum" style="color:#0f9d6c">${counts.READY}</div><div class="ftp-countlbl">Ready</div></div>
-          <div class="ftp-countbox"><div class="ftp-countnum" style="color:#c9820a">${counts.HOLD}</div><div class="ftp-countlbl">Hold</div></div>
-          <div class="ftp-countbox"><div class="ftp-countnum" style="color:#d7373f">${needAttention}</div><div class="ftp-countlbl">Need Attention</div></div>
-        </div>
-        <div class="ft-hint">Designer ไม่ต้องเลือก SKU ซ้ำ — ถ้าต้องแก้รายการ กลับไปแก้ที่ Platform Product List</div>
-      </div>
-
+      ${ftStepClose()}
+      ${ftStepOpen('platform','images',3,'รูปสินค้า', nImgs ? nImgs+' รูป' : 'ยังไม่นำเข้า', nImgs>0)}
       <div data-ft-import="platform">${renderFtImportSection('platform')}</div>
+      ${ftStepClose()}
+      ${ftStepOpen('platform','adjust',4,'ปรับตำแหน่ง', P_.mode!=='off' && setName ? 'ราคา · ชุด '+escAttr(setName) : '', false)}
+      <div data-ft-price-wrap="platform" data-ftpart="pos">${renderFtPriceSection('platform','pos')}</div>
 
       ${Object.keys(st.fileMap).length ? `
+      <div data-ft-adjust="platform">${renderFtAdjustSection('platform')}</div>
+      ` : ''}
+
+      ${ftStepClose()}
+      ${ftStepOpen('platform','check',5,'ตรวจ & ส่งออก', `Ready ${counts.READY}/${matches.length}`, !!(lastRun && lastRun.platformId===st.platformId && lastRun.completed && !lastRun.failed))}
+      <div data-ft-ref="platform">${renderFtReferenceSection('platform')}</div>
+
       <div class="ft-sec">
         <div class="ft-sec-title">Match Result</div>
-        <div class="ftp-matchgrid">
+        <div class="ftp-matchgrid ftp-matchgrid5">
           <div class="ftp-matchbox"><div class="ftp-countnum">${matches.length}</div><div class="ftp-countlbl">Required</div></div>
           <div class="ftp-matchbox"><div class="ftp-countnum" style="color:#0f9d6c">${counts.READY}</div><div class="ftp-countlbl">Ready</div></div>
+          <div class="ftp-matchbox"><div class="ftp-countnum" style="color:${counts.HOLD?'#c9820a':'#94a3b8'}">${counts.HOLD}</div><div class="ftp-countlbl">Hold</div></div>
           <div class="ftp-matchbox"><div class="ftp-countnum" style="color:${counts.MISSING?'#d7373f':'#94a3b8'}">${counts.MISSING}</div><div class="ftp-countlbl">Missing</div></div>
           <div class="ftp-matchbox"><div class="ftp-countnum" style="color:${needAttention?'#d7373f':'#94a3b8'}">${needAttention}</div><div class="ftp-countlbl">Issues</div></div>
         </div>
-        <div class="ft-hint" style="margin-top:4px">${Object.keys(st.fileMap).length} ไฟล์รูปโหลดเข้าระบบแล้ว</div>
+        <div class="ft-hint" style="margin-top:4px">${Object.keys(st.fileMap).length ? `${Object.keys(st.fileMap).length} ไฟล์รูปโหลดเข้าระบบแล้ว` : 'ยังไม่ได้นำเข้ารูป — Import Product Images ด้านบน'} · แก้รายการ SKU ที่ Platform Product List</div>
         ${st.pimgRestoring ? `<div class="ftp-pimg">⏳ กำลังโหลดรูปที่นำเข้าไว้…</div>` : Object.values(st.fileMap).some(f=>f && f.source==='Local') ? `<div class="ftp-pimg">💾 จำรูปที่นำเข้าจากคอมไว้ ${Object.values(st.fileMap).filter(f=>f && f.source==='Local').length} รูป — เปิดใหม่ไม่ต้องนำเข้าซ้ำ${st.pimgSavedAt?` · นำเข้า ${escAttr(fmtDateTime(st.pimgSavedAt))}`:''}<span class="ftp-pimg-exp">ลบอัตโนมัติถ้าไม่ได้เปิดใช้ ${FT_PIMG_KEEP_DAYS} วัน${st.pimgLastUsed?` (${escAttr(fmtDate(ftPimgExpiry(st.pimgLastUsed).toISOString()))})`:''}</span><button type="button" class="ftp-pimg-clear" id="ftpPimgClear">ล้างรูปจากคอม</button></div>` : ''}
         ${needAttention ? `<button type="button" class="ft-btn ft-btn-secondary" id="ftpToggleIssues">${st.issuesOpen?'Hide':'View'} ${needAttention} Issue${needAttention>1?'s':''}</button>` : ''}
         ${st.issuesOpen ? renderFtPlatformIssuesPanel(matches) : ''}
@@ -40088,8 +40587,8 @@ function renderFtPlatform(){
         <div class="ftp-routelist">${renderFtPlatformRoutingSummary(groups)}</div>
       </div>
 
-      <div data-ft-adjust="platform">${renderFtAdjustSection('platform')}</div>
 
+      ${Object.keys(st.fileMap).length ? `
       <div class="ft-sec">
         <div class="ft-sec-title">Export</div>
         <div class="ft-efmt">
@@ -40106,7 +40605,6 @@ function renderFtPlatform(){
           <button class="ft-flb ${st.exportLimit==='500kb'?'on':''}" data-ftplimit="500kb">500KB</button>
           <button class="ft-flb ${st.exportLimit==='1.5mb'?'on':''}" data-ftplimit="1.5mb">1.5MB</button>
         </div>
-        <button class="ft-btn ft-btn-primary ft-btn-block" id="ftpExportCurrent" ${current && (!current.status || current.status==='READY')?'':'disabled'} style="margin-top:8px">บันทึกรูปนี้</button>
         <!-- ZIP ทั้งหมด removed (Krissha) — same job as ▶ Run Ready below, which also gives the ZIP -->
       </div>
 
@@ -40118,7 +40616,7 @@ function renderFtPlatform(){
           <div class="ft-hint" id="ftpRunProgressText" style="margin-top:8px">กำลัง Run... ${st.runProgress.done}/${st.runProgress.total}${st.runProgress.failed?` (Failed ${st.runProgress.failed})`:''}</div>
           <div class="ftp-progressbar"><div class="ftp-progressbar-fill" id="ftpRunProgressFill" style="width:${st.runProgress.total?Math.round(st.runProgress.done/st.runProgress.total*100):0}%"></div></div>
         ` : `
-          <button type="button" class="ft-btn ft-btn-block" id="ftpRunAll" ${counts.READY?'':'disabled'} style="margin-top:8px;background:#16a34a;color:#fff">▶ Run ${counts.READY} Ready</button>
+          <div class="ft-hint" style="margin-top:8px">กด <b>▶ Run</b> ที่แถบล่างซ้าย — ไฟล์ ZIP จะขึ้นที่นี่และที่แถบล่าง</div>
           ${needAttention ? `<div class="ft-hint" style="margin-top:6px">Hold / Missing / Check Required จะไม่ถูก Run โดยอัตโนมัติ</div>` : ''}
         `}
         ${lastRun && lastRun.platformId===st.platformId ? `
@@ -40132,6 +40630,8 @@ function renderFtPlatform(){
         ` : ''}
       </div>
       ` : '' /* end fileMap-loaded block */}
+      ${ftStepClose()}
+      ${ftRunBarHTML('platform', {ready:counts.READY, total:matches.length, issues:needAttention, canSave: !!(current && (!current.status || current.status==='READY')), zipName: platform.code||platform.name})}
       `}
     </div>
     ${renderFtWorkspace('platform', {readyCount: readyMatches.length, issueCount: issueMatches.length})}
@@ -40203,7 +40703,7 @@ async function ftPlatformGeneratePreview(){
   const ready = ftPlatformRunReady();
   const groups = ftPlatformRoutingGroups(ftPlatformComputeMatches());
   const targets = [];
-  groups.forEach(g=> g.items.slice(0,6).forEach(m=>{ if(!st.previewCache[m.product.id]) targets.push(m); }));
+  groups.forEach(g=> g.items.slice(0,6).forEach(m=>{ if(!st.previewCache[m.rowKey||m.product.id]) targets.push(m); }));
   if(!targets.length){ render(); return; }
   toast('กำลังสร้าง Preview...');
   const frameUrls = [...new Set(targets.map(m=>m.result.profile.frameUrl).filter(Boolean))];
@@ -40215,12 +40715,12 @@ async function ftPlatformGeneratePreview(){
       await ftLoadImagePromise(m.result.file.url);
       // §DEV FIX P0-1/P1-10: the product's actual saved Scale/X/Y — never a hardcoded default — so the
       // 220px sample looks exactly like what Run All will actually produce for this SKU.
-      const item = {productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.product.id)};
-      st.previewCache[m.product.id] = ftPlatformComposeDataUrl(item, m.result.profile.frameUrl, 220, 'jpg');
+      const item = {productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.rowKey||m.product.id)};
+      st.previewCache[m.rowKey||m.product.id] = ftPlatformComposeDataUrl(item, m.result.profile.frameUrl, 220, 'jpg');
     }catch(e){
       // §DEV FIX P0-2: decode failure → no placeholder cached for this SKU; leave previewCache empty so
       // the sample grid can show its own "โหลดรูปไม่สำเร็จ" state instead of a fake success thumbnail.
-      st.previewCache[m.product.id] = null;
+      st.previewCache[m.rowKey||m.product.id] = null;
     }
   }
   render();
@@ -40269,13 +40769,13 @@ async function ftPlatformRunAll(){
       await ftLoadImagePromise(m.result.file.url);
       // §DEV FIX P0-1/P1-9/P1-10: the Designer's actual saved Scale/X/Y for this SKU — the single source
       // of truth shared with Live Preview/Preview Sample/Retry Failed — never a hardcoded default.
-      const item = {productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.product.id)};
+      const item = {productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.rowKey||m.product.id)};
       const dataUrl = ftPlatformComposeDataUrl(item, m.result.profile.frameUrl, st.exportSize, st.exportFormat);
-      files.push({productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, dataUrl, status:'DONE'});
+      files.push({productId:m.product.id, rowKey:m.rowKey||m.product.id, sku:m.label||m.product.primarySku, name:m.result.file.name, dataUrl, status:'DONE'});
     }catch(e){
       // §DEV FIX P0-2: a decode failure (product OR frame) is a real FAILED result — never a placeholder
       // output file quietly marked DONE.
-      files.push({productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, dataUrl:null, status:'FAILED', error:String((e&&e.message)||e)});
+      files.push({productId:m.product.id, rowKey:m.rowKey||m.product.id, sku:m.label||m.product.primarySku, name:m.result.file.name, dataUrl:null, status:'FAILED', error:String((e&&e.message)||e)});
       st.runProgress.failed++;
     }
     st.runProgress.done++;
@@ -40331,18 +40831,18 @@ async function ftPlatformRetryFailed(){
   if(!st.lastRun || !st.lastRun.failed) return;
   const platform = skuFindPlatform(st.lastRun.platformId);
   const matches = ftPlatformComputeMatches();
-  const failedIds = new Set(st.lastRun.files.filter(f=>f.status==='FAILED').map(f=>f.productId));
+  const failedIds = new Set(st.lastRun.files.filter(f=>f.status==='FAILED').map(f=>f.rowKey||f.productId));
   toast('กำลัง Retry รายการที่ Failed...');
   for(const f of st.lastRun.files){
-    if(!failedIds.has(f.productId)) continue;
-    const m = matches.find(x=>x.product.id===f.productId);
+    if(!failedIds.has(f.rowKey||f.productId)) continue;
+    const m = matches.find(x=>(x.rowKey||x.product.id)===(f.rowKey||f.productId));
     if(!m || m.result.status!=='READY'){ f.error = m ? (m.result.reason||'ยังไม่ Ready') : 'ไม่พบสินค้านี้แล้ว'; continue; }
     try{
       await ftLoadImagePromise(m.result.profile.frameUrl);
       await ftLoadImagePromise(m.result.file.url);
       // §DEV FIX P0-1/P1-10: same saved-transform lookup as Preview/Run All — Retry must never fall back
       // to a hardcoded default either, or a retried SKU would silently reposition itself.
-      const item = {productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.product.id)};
+      const item = {productId:m.product.id, sku:m.product.primarySku, name:m.result.file.name, previewUrl:m.result.file.url, _bitmap:m.result.file._bitmap, frameId: ftPlatformFrameIdFor(st, m), transform: ftPlatformTransformFor(st, m.rowKey||m.product.id)};
       f.dataUrl = ftPlatformComposeDataUrl(item, m.result.profile.frameUrl, st.exportSize, st.exportFormat);
       f.status = 'DONE'; f.error = null;
     }catch(e){
@@ -40626,7 +41126,17 @@ function bindFtManagePlatformsModal(){
     if(p){ archiveSkuPlatform(p); render(); }
   }));
 }
+// The Frame Tool shell used a fixed calc(100vh - 64px) height, but the page has more above it (back/home bar,
+// banners) — so the bottom of the left panel (Run bar) and the ← ก่อนหน้า / ถัดไป → bar fell below the screen.
+// Fit the shell to whatever space is really left in the window.
+function ftFitShell(){
+  const sh = document.querySelector('.ft-shell'); if(!sh) return;
+  const top = sh.getBoundingClientRect().top + window.scrollY;
+  sh.style.height = Math.max(520, window.innerHeight - top - 4) + 'px';
+}
+if(!window.__ftFitBound){ window.__ftFitBound = true; window.addEventListener('resize', ()=>ftFitShell()); }
 function bindFrameTool(){
+  try{ ftFitShell(); }catch(e){}
   if(!document.querySelector('.ft-page')) return;
 
   document.querySelectorAll('[data-ftsection]').forEach(el=>{
@@ -40687,7 +41197,7 @@ function ftOptsForBase(mode, st, item){
       ...layout,
       brandmark: false,
       // Platform Run has no per-row CSV to point back to, so its own no-Frame placeholder reads correctly.
-      noFrameLabel: mode==='platform' ? 'ยังไม่มี Frame ให้แสดง — ตั้งค่า Main/Warranty/Gift Frame ในแถบซ้าย' : undefined,
+      noFrameLabel: mode==='platform' ? 'ยังไม่มีเฟรม — อัปโหลดที่ขั้น ② เฟรม' : undefined,
     };
   }
   const wbg = ftWhiteBgAsset();
