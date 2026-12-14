@@ -4044,6 +4044,12 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
 .rvh-awrow{padding:10px 0;border-top:1px dashed #E5E7EB}
 .rvh-awrow:first-of-type{border-top:0}
 .rvh-awh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.pb3-card[draggable="true"]{cursor:grab}
+.pb3-card.pb-dragging{opacity:.45;transform:rotate(1.5deg)}
+body.pb-dnd .pb3-lane .col{transition:background .12s,box-shadow .12s}
+.pb3-lane .col.pb-dropover{background:#EEF2FF!important;box-shadow:inset 0 0 0 2px #818CF8;border-radius:12px}
+.rv-back{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed #E5E7EB}
+.rv-back-btn{background:#fff!important;border:1px solid #C7D2FE!important;color:#4338CA!important;font-weight:800}
 .rvh-undone{font-size:12px;color:#667085;margin-top:4px;line-height:1.6}
 .rv-req-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .rv-req-lbl{margin-top:10px;font-size:12px;font-weight:800;color:#9A3412;letter-spacing:.02em}
@@ -23059,6 +23065,92 @@ function renderColumn(status, tasks, stepNo){
     </div>
   </div>`;
 }
+// ===== Process Board drag & drop (Krissha: "อยากให้ย้ายการ์ดกลับไปที่กำลังทำได้ ง่ายๆ เหมือน Trello") =====
+// Drag a card onto another column. Each allowed move runs the SAME action the buttons already use, so all
+// the usual rules (preflight, timer, late reason, notifications) still apply; any other move explains why not.
+// Krissha — only these 4 moves: บรีฟใหม่ → กำลังทำ · กำลังทำ → QC/รอตรวจ (ตามขั้นตอน) · รอ QC/รอพรูฟ → กำลังทำ ·
+// กำลังทำ → บรีฟใหม่. Dropping "กำลังทำ" on either review column hands in normally — the system routes it to the right
+// one (Lead's own work skips QC).
+const BOARD_DND_MOVES = {
+  'new>in_progress':                    {who:'assignee', label:'เริ่มทำ'},
+  'in_progress>new':                    {who:'assignee', label:'ย้อนกลับไปบรีฟใหม่'},
+  'in_progress>pending_review':         {who:'assignee', label:'ส่งตรวจ'},
+  'in_progress>pending_client_review':  {who:'assignee', label:'ส่งตรวจ'},
+  'pending_review>in_progress':         {who:'back',     label:'กลับไปทำต่อ'},
+  'pending_client_review>in_progress':  {who:'back',     label:'กลับไปทำต่อ'},
+};
+function boardCanBackToWork(t){
+  if(!t || t.cancelled || !['pending_review','pending_client_review'].includes(t.review_status)) return false;
+  return isLead() || t.assigned_user_name===STATE.auth.identity || extIsBriefOwner(t);
+}
+function boardCanDragAny(t){
+  if(!t || t.cancelled || !STATE.auth.identity) return false;
+  if(['new','in_progress'].includes(t.review_status)) return t.assigned_user_name===STATE.auth.identity;
+  return boardCanBackToWork(t);
+}
+async function boardMoveBackToWork(taskId){
+  const t = (STATE.tasks||[]).find(x=>x.task_id===taskId);
+  if(!boardCanBackToWork(t)) return toast('ย้ายกลับได้เฉพาะงานที่รอตรวจ โดยดีไซเนอร์ เจ้าของบรีฟ หรือ Lead');
+  const why = prompt(`ย้าย "${taskDisplayName(t)}" กลับไป "กำลังทำ"\nมีอะไรเพิ่ม / ต้องทำอะไรต่อ? (ไม่บังคับ — ดีไซเนอร์จะเห็นข้อความนี้)`, '');
+  if(why===null) return;
+  const snap = JSON.stringify({review_status:t.review_status, approval_waiting_at:t.approval_waiting_at, approval_due_at:t.approval_due_at, approval_remind_at:t.approval_remind_at, approval_window_h:t.approval_window_h, designer_active_started_at:t.designer_active_started_at, back_to_work:t.back_to_work});
+  const by = STATE.auth.user?.name || STATE.auth.identity || 'system', at = nowIso(), from = t.review_status;
+  t.review_status = 'in_progress';
+  ['approval_waiting_at','approval_due_at','approval_remind_at','approval_window_h'].forEach(k=>delete t[k]);
+  t.designer_active_started_at = at;
+  t.back_to_work = {at, by, from, note:String(why||'').trim()};
+  (t.review_history=t.review_history||[]).push({timestamp:at, action:'MOVED_BACK_TO_WORK', comment:`ย้ายกลับไป "กำลังทำ" จาก "${STATUS_LABEL[from]||from}"${why.trim()?` — ${why.trim()}`:''}`, by});
+  const ok = await saveTasks();
+  if(ok===false){ Object.assign(t, JSON.parse(snap)); t.review_history.pop(); toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'); render(); return; }
+  notifyUsers([t.assigned_user_name, t.project_owner_email, ...leadNames()], 'งานย้ายกลับไปกำลังทำ', `${taskDisplayName(t)} — ${by} ย้ายกลับไปทำต่อ${why.trim()?`: ${why.trim()}`:''}`, t.task_id, {excludeActor:true});
+  toast('↩ ย้ายกลับไป "กำลังทำ" แล้ว'); render();
+}
+function boardTryMove(taskId, to){
+  const t = (STATE.tasks||[]).find(x=>x.task_id===taskId); if(!t) return;
+  const from = t.review_status; if(from===to) return;
+  const mv = BOARD_DND_MOVES[`${from}>${to}`];
+  const L = s=>STATUS_LABEL[s]||s;
+  if(!mv) return toast(`ย้ายจาก "${L(from)}" ไป "${L(to)}" ด้วยการลากไม่ได้ — เปิดการ์ดแล้วกดปุ่มในหน้างานแทน`);
+  const me = STATE.auth.identity, isAssignee = t.assigned_user_name===me;
+  if(mv.who==='assignee' && !isAssignee) return toast('เฉพาะดีไซเนอร์เจ้าของงานเท่านั้นที่ย้ายช่องนี้ได้');
+  if(mv.who==='back') return boardMoveBackToWork(taskId);
+  if(to==='in_progress') return handleAction('start', taskId);
+  if(to==='new') return handleAction('undoStart', taskId);
+  if(to==='pending_review' || to==='pending_client_review'){
+    const links = awLinksOf(t);
+    if(links.length && confirm(`ส่งตรวจ "${taskDisplayName(t)}" ด้วยลิงก์เดิม?\n${links.map(l=>l.url).join('\n')}\n\n(ถ้าจะใช้ลิงก์ใหม่ กด Cancel แล้ววางลิงก์ที่การ์ด)`)) return submitDeliveryLink(taskId, links);
+    if(!links.length) return handleAction('submitReview', taskId);
+  }
+}
+(function bindBoardDndOnce(){
+  if(window.__pbDndBound) return; window.__pbDndBound = true;
+  let dragId = null;
+  const colOf = e=>e.target.closest && e.target.closest('.pb3-lane [data-boardcol]');
+  document.addEventListener('dragstart', e=>{
+    const c = e.target.closest && e.target.closest('[data-pbcard]'); if(!c) return;
+    dragId = c.dataset.pbcard; e.dataTransfer.setData('text/plain', dragId); e.dataTransfer.effectAllowed = 'move';
+    c.classList.add('pb-dragging'); document.body.classList.add('pb-dnd');
+  });
+  document.addEventListener('dragend', e=>{
+    const c = e.target.closest && e.target.closest('[data-pbcard]'); if(c) c.classList.remove('pb-dragging');
+    document.body.classList.remove('pb-dnd'); document.querySelectorAll('.pb-dropover').forEach(x=>x.classList.remove('pb-dropover')); dragId = null;
+  });
+  document.addEventListener('dragover', e=>{
+    if(!dragId) return; const col = colOf(e); if(!col) return;
+    e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+    const box = col.closest('.col'); if(box && !box.classList.contains('pb-dropover')){ document.querySelectorAll('.pb-dropover').forEach(x=>x.classList.remove('pb-dropover')); box.classList.add('pb-dropover'); }
+  });
+  document.addEventListener('drop', e=>{
+    if(!dragId) return; const col = colOf(e); if(!col) return;
+    e.preventDefault(); const id = e.dataTransfer.getData('text/plain') || dragId;
+    document.querySelectorAll('.pb-dropover').forEach(x=>x.classList.remove('pb-dropover'));
+    boardTryMove(id, col.dataset.boardcol);
+  });
+  document.addEventListener('click', e=>{
+    const b = e.target.closest && e.target.closest('[data-backtowork]'); if(!b) return;
+    e.preventDefault(); e.stopPropagation(); boardMoveBackToWork(b.dataset.backtowork);
+  }, true);
+})();
 function priorityBadge(p){ return `<span class="badge b-${p}">${p==='CRITICAL'?'🔴':p==='URGENT'?'🟠':p==='PRIORITY'?'🟡':'🔵'} ${p}</span>`; }
 // Compact corner badge for the Board card (DEV REQUEST — Compact Kanban Card §6 "Priority ใช้ badge เล็ก
 // ไม่เพิ่มความสูง Card") — same colors/emoji as priorityBadge(), just small enough to sit inline in the
@@ -23244,7 +23336,7 @@ function taskCardHTML(t){
   const actions = linkPill || pz;
   return `<div class="taskcard pb3-card${paused?' is-paused':''}${mine?' is-mine':''}${(()=>{ if(!STATE.auth.identity) return ''; if(boardProofKind(t)) return ' tint-proof'; if(assignee===STATE.auth.identity) return STATE.board?.proofMarks ? '' : ' tint-mine'; const r = boardRelation(t); return (r==='owner'||r==='creator') ? ' tint-owner' : ''; })()}${hotPri?' is-hot':''}${(()=>{ // urgency strip on top (Krissha): red = today/overdue, orange = 1 day, yellow = 2 days
       if(designerHandoff(t) || isBoardTaskTerminal(t) || due.days===null) return '';
-      return due.days<=0 ? ' urg-red' : due.days===1 ? ' urg-orange' : due.days===2 ? ' urg-yellow' : ''; })()}" data-opentask="${t.task_id}" style="--pc:${paused?'#94A3B8':priorityAccentColor(t.priority)}">
+      return due.days<=0 ? ' urg-red' : due.days===1 ? ' urg-orange' : due.days===2 ? ' urg-yellow' : ''; })()}" data-opentask="${t.task_id}" ${boardCanDragAny(t)?`draggable="true" data-pbcard="${t.task_id}"`:''} style="--pc:${paused?'#94A3B8':priorityAccentColor(t.priority)}">
     ${canEditBriefTask(t) ? `<button type="button" class="iconbtn tc2-edit" data-editbrief="${t.task_id}" title="Edit Brief" onclick="event.stopPropagation()">✎</button>` : ''}
     ${(k=>{ // Tags show on EVERY board view (Krissha: "ติดแท็กการ์ดว่างานไหนเป็นของฉัน จากบอร์ดรวม")
         const isMineT = !!STATE.auth.identity && t.assigned_user_name===STATE.auth.identity;
@@ -25297,6 +25389,7 @@ function renderTaskWorkspacePage(t){
       <div class="taskws-panel-col${CANVAS_EDITOR_ENABLED?'':' taskws-panel-col-full'}">
         ${revUndoHTML(t)}
         ${awFixBoxHTML(t)}
+        ${t.review_status==='in_progress' && t.back_to_work ? `<div class="taskws-card rv-undo-card rv-req-card" style="border-color:#C7D2FE!important;background:#F5F7FF!important"><div><b>↩ ย้ายกลับมาทำต่อ</b> <span class="hint">โดย ${escAttr(t.back_to_work.by||'-')} · ${escAttr(fmtDateTime(t.back_to_work.at))} · จาก "${escAttr(STATUS_LABEL[t.back_to_work.from]||t.back_to_work.from||'')}"</span></div>${t.back_to_work.note?`<div class="rv-req-lbl" style="color:#4338CA">มีอะไรเพิ่ม / ต้องทำอะไรต่อ</div><div class="rv-req-text" style="border-color:#C7D2FE">${revLinkify(t.back_to_work.note)}</div>`:''}</div>` : ''}
         ${renderFinalWorkFolderCard(t)}
         <!-- Artwork Link hero (DEV SPEC point 7): "ต้องเด่นและอยู่บนสุด" — the single primary link a
              Reviewer must open goes above Brief Links / Brief / Reference Links / Images. Hidden
@@ -25313,6 +25406,7 @@ function renderTaskWorkspacePage(t){
         ${reviewActionsHTML ? `<div class="taskws-card rv-panel">
           <div class="rv-panel-head"><span class="rv-panel-ic">✅</span><div><div class="rv-panel-title">ตรวจงานนี้</div><div class="rv-panel-sub">เปิดลิงก์งานด้านบนดูก่อน แล้วเลือกผลการตรวจ</div></div></div>${approvalDuePanelHTML(t)}
           <div class="rv-panel-acts">${reviewActionsHTML}</div>
+          ${boardCanBackToWork(t) ? `<div class="rv-back"><button type="button" class="btn btn-sm rv-back-btn" data-backtowork="${t.task_id}">↩ ย้ายกลับไป "กำลังทำ"</button><span class="hint">บรีฟมีเพิ่ม / ต้องทำต่อ — ไม่นับเป็นรอบแก้</span></div>` : ''}
         </div>` : ''}
         <!-- DEV FIX (Krissha — "ลิงก์บรีฟ เอาไปไว้บนสุด ดีไซนเนอร์จะได้ไม่ต้องหา รวมถึงลิงค์เรฟด้วย" +
              "Link KV ด้วย เอาไว้ด้านบน" + "กล่องลิงก์ทุกกล่อง ห้ามมีลูกศรย่อหุบกล่อง ใช้โชว์ขึ้นมาเลย"):
