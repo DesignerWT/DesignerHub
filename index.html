@@ -3429,6 +3429,34 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
 .cp-ct i{width:8px;height:8px;border-radius:50%;background:var(--ct)}
 .cp-proj{--pc:#94A3B8;padding:0;overflow:hidden;margin-bottom:14px}
 .cp-proj-head{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid #EEF0F3}
+.cp-addtop{margin-left:8px;white-space:nowrap}
+.cp-editbtn{margin-left:8px;border:1px solid #D0D5DD;background:#fff;border-radius:7px;padding:1px 8px;font:inherit;font-size:11.5px;font-weight:700;color:#475467;cursor:pointer;vertical-align:1px}
+.cp-editbtn:hover{border-color:#818CF8;color:#4338CA}
+.cp-log{margin-top:4px;font-size:11.5px;color:#9A3412;background:#FFF7ED;border:1px solid #FED7AA;border-radius:7px;padding:3px 8px;display:inline-block;max-width:100%}
+.cp-log-add{color:#1D4ED8;background:#EFF6FF;border-color:#BFDBFE;margin-right:6px}
+.cp-addrow td{padding:0!important;border:0!important;background:transparent!important}
+.cp-addbtn{width:100%;min-height:40px;border:1.5px dashed #A5B4FC;border-radius:10px;background:#F8F9FF;color:#4338CA;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.cp-addbtn:hover{background:#EEF2FF}
+.cp-dayadd{margin-left:auto;width:20px;height:20px;border-radius:6px;border:1px solid #C7D2FE;background:#fff;color:#4338CA;font-size:13px;line-height:1;cursor:pointer;opacity:0;transition:opacity .12s}
+.cp-cell:hover .cp-dayadd{opacity:1}
+.cpe{max-width:640px!important;width:100%;padding:0!important}
+.cpe-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #EEF0F3;font-size:16px}
+.cpe-x{border:0;background:none;font-size:16px;cursor:pointer;color:#667085}
+.cpe-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 20px;max-height:66vh;overflow:auto}
+.cpe-f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#475467}
+.cpe-f input,.cpe-f select,.cpe-f textarea{font:inherit;font-size:13.5px;font-weight:500;padding:8px 10px;border:1px solid #D0D5DD;border-radius:8px;background:#fff;color:#101828;width:100%;box-sizing:border-box}
+.cpe-f input:disabled,.cpe-f select:disabled{background:#F2F4F7;color:#98A2B3}
+.cpe-wide{grid-column:1/-1}
+.cpe-ro{font-size:14px;font-weight:700;color:#101828;padding:6px 0}
+.cpe-pri{font-size:12.5px;padding:8px 10px;background:#F8FAFC;border:1px solid #EEF0F3;border-radius:8px}
+.cpe-warn{margin-top:4px;color:#B42318;font-weight:700}
+.cpe-dup{font-size:12.5px;color:#9A3412;background:#FFF7ED;border:1px solid #FED7AA;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cpe-dup .btn{background:#fff;border:1px solid #FDBA74;color:#C2410C;font-weight:800}
+.cpe-note{font-size:12px;color:#475467;background:#F8FAFC;border:1px dashed #D0D5DD;border-radius:8px;padding:7px 10px}
+.cpe-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;border-top:1px solid #EEF0F3}
+.cpe-acts{display:flex;gap:8px}
+.cpe-del{color:#B42318!important}
+
 .cp-proj-head i{width:10px;height:10px;border-radius:50%;background:var(--pc)}
 .cp-proj-head b{font-size:14px;color:#101828}
 .cp-table-wrap{overflow-x:auto;background:#F8FAFC;padding:0 12px 12px}
@@ -8770,7 +8798,7 @@ function renderSysTeam(){
     <div class="ss-ch"><b>สิทธิ์พิเศษ</b><span>นอกจาก Lead แล้ว ใครทำสิ่งเหล่านี้ได้บ้าง</span></div>
     ${ssPermBlock('productManagers','จัดการสินค้า (Products Assets Directory)','เพิ่ม/แก้ชื่อสินค้า SKU และโฟลเดอร์')}
     ${ssPermBlock('platformManagers','จัดการ Platforms Directory','แก้ข้อมูลขนาดแบนเนอร์/แพลตฟอร์ม')}
-    ${ssPermBlock('postEditors','แก้วันโพสต์ใน Content Planner','นอกจากดีไซเนอร์เจ้าของงานและ Owner')}
+    ${ssPermBlock('postEditors','แก้ Content Planner','เพิ่ม / แก้ / ลบโพสต์ และปรับวันโพสต์ — นอกจากดีไซเนอร์เจ้าของโปรเจกต์และ Lead')}
   </div>
 
   ${isAdminModeOn() ? `<div class="ss-card">
@@ -28540,7 +28568,7 @@ function cpCanEdit(t){
 function cpUI(){ return STATE.contentPlannerUI || (STATE.contentPlannerUI = {ym: todayISO().slice(0,7), view:'table', person:'ALL', proj:'ALL', types:[], q:''}); }
 function cpTasks(ym){
   const projs = (STATE.myProjects||[]);
-  return (STATE.tasks||[]).filter(t=>t.task_category==='Content' && t.my_project_id && !t.cancelled && t.review_status!=='rejected')
+  return (STATE.tasks||[]).filter(t=>t.task_category==='Content' && t.my_project_id && !t.cancelled && !t.deleted && t.review_status!=='rejected')
     .map(t=>({t, p: projs.find(p=>p.id===t.my_project_id)})).filter(x=>x.p && cpProjStatus(x.p)==='approved' && cpMonthOf(x.t, x.p)===ym);
 }
 function cpFiltered(ym){
@@ -28727,6 +28755,7 @@ function renderContentPlannerPage(){
       <button type="button" class="${ui.view==='cal'?'on':''}" data-cpview="cal">▦ ปฏิทินโพสต์</button>
       <button type="button" class="${ui.view==='hist'?'on':''}" data-cpview="hist">🗂 ประวัติแผน</button>
     </div>
+    ${ui.view!=='hist' && cpCanAddAny() ? `<button type="button" class="btn btn-primary cp-addtop" data-cpadd="">＋ เพิ่มโพสต์</button>` : ''}
     <div class="cp2-filters">
       <input id="cpSearch" class="cp2-search" placeholder="🔍 ค้นหางาน / หัวข้อ…" value="${escAttr(ui.q||'')}">
       <select id="cpPerson" class="${ui.person!=='ALL'?'set':''}"><option value="ALL">ดีไซเนอร์: ทุกคน</option>${people.map(n=>`<option value="${escAttr(n)}" ${ui.person===n?'selected':''}>${escAttr(n)}</option>`).join('')}</select>
@@ -28741,6 +28770,7 @@ function renderContentPlannerPage(){
       return `<div class="cx-card mp-empty">ยังไม่มีแผนคอนเทนต์ที่อนุมัติใน${lbl(ym)}${ms.length ? `<div class="cp-goto">มีแผนในเดือน: ${ms.map(m=>`<button type="button" class="cp-gotob" data-cpym="${m}">${lbl(m)} · ${cpTasks(m).length} โพสต์</button>`).join('')}</div>` : '<div class="cx-muted" style="margin-top:6px">ใน My Project กด “ส่งเข้า Content Planner” ที่โปรเจกต์ แล้วรอ Lead อนุมัติ</div>'}</div>`; })()
     : !list.length ? `<div class="cx-card mp-empty">ไม่พบงานที่ตรงกับตัวกรอง<div style="margin-top:10px"><button type="button" class="cp2-clear" data-cpclearall="1">✕ ล้างตัวกรองทั้งหมด</button></div></div>`
     : ui.view==='cal' ? renderCpCalendar(list, ym) : renderCpTable(list)}
+  ${renderCpEditModal()}
   </div>`;
 }
 // Content Planner — post-date tile (Krissha: "วันที่โพสต์ ขอให้ดูแตกต่างหน่อย"): instead of a plain date input that
@@ -28797,15 +28827,16 @@ function renderCpTable(list){
         <tbody>${rows.map(t=>{ const ct = cpTypeOf(t), st = mpStatus(t), post = cpPost(t), can = cpCanEdit(t);
           const early = post && t.prefer_delivery_date && post < t.prefer_delivery_date && !designerHandoff(t);
           return `<tr class="cp-gap"><td colspan="7"></td></tr><tr class="cp-row${t.cp_posted_at?' is-posted':''}" style="--ct:${cpColor(ct)}" data-cphover="${t.task_id}">
-            <td class="tl" data-opentask="${t.task_id}"><span class="todo-link mp-tname">${escAttr(taskDisplayName(t))}</span>${cpNoteTag(t)}
-              <div class="cx-muted">${t.mp_details?.topic?`${escAttr(t.mp_details.topic)} · `:''}${escAttr(t.assigned_user_name||'—')}</div>${cpNotePreview(t)}</td>
+            <td class="tl" data-opentask="${t.task_id}"><span class="todo-link mp-tname">${escAttr(taskDisplayName(t))}</span>${cpNoteTag(t)}${cpCanManage(p) && !['delivered','rejected'].includes(t.review_status) ? `<button type="button" class="cp-editbtn" data-cpeditpost="${t.task_id}" title="แก้ / ลบโพสต์">✎ แก้</button>` : ''}
+              <div class="cx-muted">${t.mp_details?.topic?`${escAttr(t.mp_details.topic)} · `:''}${escAttr(t.assigned_user_name||'—')}</div>${cpNotePreview(t)}${cpChangeLogHTML(t)}</td>
             <td data-opentask="${t.task_id}"><span class="cx-type">${escAttr(t.task_type||'')}</span></td>
             <td data-opentask="${t.task_id}">${cpTypeChip(ct)}</td>
             <td data-opentask="${t.task_id}" class="cp-sku">${escAttr(t.mp_details?.product||'') || '<span class="cp-dash">—</span>'}</td>
             <td data-opentask="${t.task_id}" class="cp-tg">${t.mp_details?.target_main||t.mp_details?.target_sub ? `${t.mp_details?.target_main?`<b>${escAttr(t.mp_details.target_main)}</b>`:''}${t.mp_details?.target_sub?`<span>${escAttr(t.mp_details.target_sub)}</span>`:''}` : '<span class="cp-dash">—</span>'}</td>
             <td data-opentask="${t.task_id}"><span class="cx-chip ${st.c}">${st.l}</span></td>
             <td class="cp-postcell">${cpPostTileHTML(t, post, early, can, today)}${cpPostedCheckHTML(t, cpCanTickPosted(t))}</td>
-          </tr>`; }).join('')}</tbody>
+          </tr>`; }).join('')}
+        ${cpCanManage(p) ? `<tr class="cp-gap"><td colspan="7"></td></tr><tr class="cp-addrow"><td colspan="7"><button type="button" class="cp-addbtn" data-cpadd="${p.id}">＋ เพิ่มโพสต์ใน “${escAttr(p.name)}”</button></td></tr>` : ''}</tbody>
       </table></div>
     </div>`; }).join('');
 }
@@ -28814,6 +28845,7 @@ function renderCpCalendar(list, ym){
   const dim = new Date(first.getFullYear(), first.getMonth()+1, 0).getDate(), weeks = Math.ceil((lead+dim)/7), today = todayISO();
   const byDay = {}; list.forEach(x=>{ const d = cpPost(x.t); if(d) (byDay[d] = byDay[d]||[]).push(x); });
   const unsched = list.filter(x=>!cpPost(x.t));
+  const canAddCal = cpCanAddAny();
   const item = ({t,p}, small)=>{ const ct = cpTypeOf(t), can = cpCanEdit(t), early = cpPost(t) && t.prefer_delivery_date && cpPost(t) < t.prefer_delivery_date && !designerHandoff(t);
     return `<div class="cp-item ${early?'is-bad':''} ${designerHandoff(t)?'done':''} ${t.cp_posted_at?'is-posted':''}" data-opentask="${t.task_id}" data-cphover="${t.task_id}" ${can?`draggable="true" data-cpdrag="${t.task_id}"`:''} style="--ct:${cpColor(ct)}" title="${escAttr(taskDisplayName(t))} · ${escAttr(ct||'ไม่ระบุประเภท')} · ${escAttr(p.name)} · DL ส่งงาน ${fmtDate(t.prefer_delivery_date)} · ${mpStatus(t).l}${early?' · ⚠ โพสต์ก่อน DL ส่งงาน':''}${can?' · ลากเพื่อเปลี่ยนวันโพสต์':''}">
       <span class="cp-item-n">${t.cp_posted_at?'<span class="cp-item-ok" title="โพสต์แล้ว">✓</span>':''}${cpNote(t)?'<span class="cp-item-note" title="มีโน้ต">📝</span>':''}${escAttr(taskDisplayName(t))}</span>${small?'':`<span class="cp-item-m">${escAttr(t.task_type||'')} · DL ${fmtDateShort(t.prefer_delivery_date)}</span>`}</div>`; };
@@ -28823,7 +28855,7 @@ function renderCpCalendar(list, ym){
       ${['จ','อ','พ','พฤ','ศ','ส','อา'].map((d,i)=>`<div class="mpc-dow ${i>=5?'is-wknd':''}">${d}</div>`).join('')}
       ${cells.map(ds=>{ const items = byDay[ds]||[];
         return `<div class="mpc-cell cp-cell ${ds.slice(0,7)===ym?'':'out'} ${isWeekend(ds)||isPublicHoliday(ds)?'wknd':''} ${ds===today?'today':''}" data-cpdrop="${ds}">
-          <div class="mpc-top"><span class="mpc-day">${Number(ds.slice(8))}</span>${items.length?`<span class="cp-cnt">${items.length}</span>`:''}</div>
+          <div class="mpc-top"><span class="mpc-day">${Number(ds.slice(8))}</span>${items.length?`<span class="cp-cnt">${items.length}</span>`:''}${canAddCal && ds>=today ? `<button type="button" class="cp-dayadd" data-cpaddday="${ds}" title="เพิ่มโพสต์วันนี้">＋</button>` : ''}</div>
           ${items.map(x=>item(x, true)).join('')}</div>`; }).join('')}
     </div></div>
     <div class="cx-card cp-tray" data-cpdrop="">
@@ -28847,6 +28879,235 @@ function cpHoverHTML(t){
     <dl>${rows.map(([k,v])=>`<dt>${escAttr(k)}</dt><dd>${escAttr(String(v))}</dd>`).join('')}</dl>
     <div class="cp-pop-f">คลิกเพื่อเปิดการ์ดงาน</div>`;
 }
+// ===== Content Planner: เพิ่ม / แก้ / ลบโพสต์ได้ที่หน้านี้ (Krissha) =====
+// Who: Lead · the project's designer · anyone Lead adds in ตั้งค่าระบบ → ทีมและสิทธิ์ → "แก้ Content Planner".
+// A post added here goes straight into the designer's queue (same task as one added in My Project), Priority from
+// the deadline like every brief (≥3 วันทำการ = STANDARD …). Edits/deletes by someone else notify the designer + Lead
+// and are shown on the card: "✎ แก้โดย … — อะไรเปลี่ยน".
+function cpCanManage(p){
+  if(!p || !STATE.auth.identity) return false;
+  return isLead() || cpIsPostEditor() || p.person===STATE.auth.identity;
+}
+function cpProjectsFor(ym){
+  return (STATE.myProjects||[]).filter(p=>cpProjStatus(p)==='approved' && (p.ym===ym || cpTasks(ym).some(x=>x.p.id===p.id)) && cpCanManage(p));
+}
+// Krissha: ดีไซเนอร์ / Lead / คนที่มีสิทธิ์ สร้างโพสต์ที่นี่ได้เลยโดยไม่ต้องสร้างโปรเจกต์ก่อน — ไม่มีโปรเจกต์ของเดือนนั้น
+// → ระบบสร้างให้ (ขึ้น Planner ทันที + แจ้ง Lead ให้เข้าไปเช็ค). Existing projects of that designer/month are always
+// listed first so nobody creates a duplicate by accident.
+function cpCanAddAny(){ return !!STATE.auth.identity && (isLead() || cpIsPostEditor() || STATE.auth.role==='designer'); }
+function cpCanAddFor(person){ return isLead() || cpIsPostEditor() || person===STATE.auth.identity; }
+function cpDesignerList(){
+  const names = (STATE.users||[]).filter(u=>u.status!=='inactive' && u.role==='designer' && u.name).map(u=>u.name);
+  const all = [...new Set([...names, ...(STATE.myProjects||[]).map(p=>p.person).filter(Boolean)])].sort();
+  return (isLead() || cpIsPostEditor()) ? all : all.filter(n=>n===STATE.auth.identity);
+}
+function cpPersonProjects(person, ym){ return (STATE.myProjects||[]).filter(p=>p.person===person && p.ym===ym).sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||'')); }
+function cpDefaultProjName(ym){ return new Date(ym+'-01T00:00:00').toLocaleDateString('en-US',{month:'long'})+' Content planner'; }
+function cpNameKey(n){ return String(n||'').toLowerCase().replace(/[\s_\-·.]+/g,''); }
+function cpSimilarProject(person, ym, name){ const k = cpNameKey(name); if(!k) return null;
+  return cpPersonProjects(person, ym).find(p=>{ const pk = cpNameKey(p.name); return pk===k || (k.length>=5 && (pk.includes(k) || k.includes(pk))); }) || null; }
+function cpEditMonth(E){ return (E.f.post||'').slice(0,7) || cpUI().ym; }
+function cpAutoPriority(deadline){ return deadline ? priorityFromDiff(workingDaysBetween(todayISO(), deadline)) : 'STANDARD'; }
+function cpContentTypes(){ return Object.keys(MASTER_TABLE.Content?.types||{}).filter(k=>!MASTER_TABLE.Content.types[k].custom); }
+function cpOpenEdit(opts){
+  const ui = cpUI();
+  if(opts.taskId){
+    const t = STATE.tasks.find(x=>x.task_id===opts.taskId); if(!t) return;
+    const p = (STATE.myProjects||[]).find(x=>x.id===t.my_project_id);
+    if(!cpCanManage(p)) return toast('ไม่มีสิทธิ์แก้โพสต์นี้ — ให้ Lead เพิ่มสิทธิ์ “แก้ Content Planner” ในตั้งค่าระบบ');
+    const d = t.mp_details||{};
+    STATE.cpEdit = {taskId:t.task_id, pid:p.id, f:{name:t.task_name||'', type:t.task_type||'Content Single Post', content_type:d.content_type||'', topic:d.topic||'', product:d.product||'',
+      target_main:d.target_main||'', target_sub:d.target_sub||'', note:d.note||'', post:cpPost(t), date:t.prefer_delivery_date||'', aw:Number(t.deliverables)||1}};
+  } else {
+    if(!cpCanAddAny()) return toast('ไม่มีสิทธิ์เพิ่มโพสต์ — ให้ Lead เพิ่มสิทธิ์ “แก้ Content Planner” ในตั้งค่าระบบ');
+    const people = cpDesignerList(); if(!people.length) return toast('ยังไม่มีรายชื่อดีไซเนอร์');
+    const fromP = opts.pid ? (STATE.myProjects||[]).find(x=>x.id===opts.pid) : null;
+    const person = fromP ? fromP.person : people.includes(STATE.auth.identity) ? STATE.auth.identity : (ui.person!=='ALL' && people.includes(ui.person) ? ui.person : people[0]);
+    STATE.cpEdit = {taskId:null, person, pid: fromP ? fromP.id : '', newName:'', f:{name:'', type:'Content Single Post', content_type:'', topic:'', product:'', target_main:'', target_sub:'', note:'', post:opts.post||'', date:opts.post||'', aw:1}};
+    cpFixEditProject(STATE.cpEdit);
+  }
+  render();
+  setTimeout(()=>document.getElementById('cpeName')?.focus(), 30);
+}
+function cpFixEditProject(E){
+  const ym = cpEditMonth(E), ps = cpPersonProjects(E.person, ym);
+  if(E.pid!=='__new' && !ps.some(p=>p.id===E.pid)) E.pid = ps.length ? (ps.find(p=>cpProjStatus(p)==='approved')||ps[0]).id : '__new';
+  if(E.pid==='__new' && !E.newName) E.newName = cpDefaultProjName(ym);
+}
+function cpEditLocked(t){ return !!t && t.review_status!=='new'; } // type / AW / deadline only while the post hasn't started
+function renderCpEditModal(){
+  const E = STATE.cpEdit; if(!E) return '';
+  const t = E.taskId ? STATE.tasks.find(x=>x.task_id===E.taskId) : null, f = E.f, lock = cpEditLocked(t);
+  const ps = t ? [(STATE.myProjects||[]).find(x=>x.id===t.my_project_id)].filter(Boolean) : cpProjectsFor(cpUI().ym);
+  const p = ps.find(x=>x.id===E.pid) || ps[0];
+  const pri = cpAutoPriority(f.date), wd = f.date ? workingDaysBetween(todayISO(), f.date) : null;
+  const opt = (arr, v)=>arr.map(x=>`<option value="${escAttr(x)}" ${x===v?'selected':''}>${escAttr(x)}</option>`).join('');
+  const ctList = Object.keys(CP_TYPE_COLORS);
+  return `<div class="modal-bg cpe-bg" id="cpeBg"><div class="modal cpe" role="dialog" aria-label="${t?'แก้โพสต์':'เพิ่มโพสต์'}">
+    <div class="cpe-h"><b>${t?'✎ แก้โพสต์':'＋ เพิ่มโพสต์'}</b><button type="button" class="cpe-x" data-cpe="close" aria-label="ปิด">✕</button></div>
+    <div class="cpe-body">
+      ${t ? `<label class="cpe-f cpe-wide">โปรเจกต์<div class="cpe-ro">${escAttr(p?p.name:'-')} <span class="hint">· ดีไซเนอร์ ${escAttr(p?p.person:'-')}</span></div></label>` : (()=>{
+        const ym = cpEditMonth(E), mine = cpPersonProjects(E.person, ym), people = cpDesignerList();
+        const stl = x=>{ const st = cpProjStatus(x); return st==='approved' ? 'อยู่ใน Planner ✓' : st==='submitted' ? 'รอ Lead อนุมัติ' : 'ร่างแผน'; };
+        const sim = E.pid==='__new' ? cpSimilarProject(E.person, ym, E.newName) : null, cur = mine.find(x=>x.id===E.pid);
+        return `<label class="cpe-f">ดีไซเนอร์ที่รับงาน<select data-cpef="person">${people.map(n=>`<option value="${escAttr(n)}" ${n===E.person?'selected':''}>${escAttr(n)}${n===STATE.auth.identity?' (ฉัน)':''}</option>`).join('')}</select></label>
+        <label class="cpe-f">โปรเจกต์ (${new Date(ym+'-01T00:00:00').toLocaleDateString('th-TH',{month:'short',year:'2-digit'})})<select data-cpef="pid">
+          ${mine.map(x=>`<option value="${x.id}" ${x.id===E.pid?'selected':''}>${escAttr(x.name)} · ${cpContentTasksOf(x.id).length} โพสต์ · ${stl(x)}</option>`).join('')}
+          <option value="__new" ${E.pid==='__new'?'selected':''}>＋ สร้างโปรเจกต์ใหม่</option></select></label>
+        ${E.pid==='__new' ? `<label class="cpe-f cpe-wide">ชื่อโปรเจกต์ใหม่<input data-cpef="newName" value="${escAttr(E.newName||'')}"></label>
+          ${sim ? `<div class="cpe-dup cpe-wide">⚠ ${escAttr(E.person)} มีโปรเจกต์ “<b>${escAttr(sim.name)}</b>” ในเดือนนี้อยู่แล้ว (${cpContentTasksOf(sim.id).length} โพสต์) <button type="button" class="btn btn-sm" data-cpusepj="${sim.id}">ใส่ในโปรเจกต์เดิม</button></div>`
+            : mine.length ? `<div class="cpe-note cpe-wide">มีโปรเจกต์ของ ${escAttr(E.person)} เดือนนี้อยู่แล้ว ${mine.length} โปรเจกต์ — สร้างใหม่เฉพาะเมื่อต้องการแยกจริง เช่น แคมเปญพิเศษ</div>`
+            : `<div class="cpe-note cpe-wide">${escAttr(E.person)} ยังไม่มีโปรเจกต์เดือนนี้ — ระบบสร้างให้ ขึ้น Planner ทันที และแจ้ง Lead ให้เช็ค</div>`}`
+          : cur && cpProjStatus(cur)!=='approved' ? `<div class="cpe-note cpe-wide">โปรเจกต์นี้ยังไม่อยู่ใน Planner (${stl(cur)}) — โพสต์จะขึ้นที่นี่เมื่อ Lead อนุมัติแผน</div>` : ''}`; })()}
+      <label class="cpe-f cpe-wide">ชื่องาน *<input id="cpeName" data-cpef="name" value="${escAttr(f.name)}" placeholder="เช่น ไฟดับกลางดึก ของในตู้แช่อยู่ได้นานแค่ไหน"></label>
+      <label class="cpe-f">ประเภทงาน<select data-cpef="type" ${lock?'disabled':''}>${opt(cpContentTypes(), f.type)}</select></label>
+      <label class="cpe-f">ประเภทคอนเทนต์<select data-cpef="content_type"><option value="">— ไม่ระบุ —</option>${opt(ctList, f.content_type)}${f.content_type && !ctList.includes(f.content_type)?opt([f.content_type], f.content_type):''}</select></label>
+      <label class="cpe-f cpe-wide">หัวข้อโพสต์<input data-cpef="topic" value="${escAttr(f.topic)}" placeholder="เช่น ฮาโลวีนลดแรง 50%"></label>
+      <label class="cpe-f">สินค้า / SKU<input data-cpef="product" value="${escAttr(f.product)}" placeholder="เช่น FZ150"></label>
+      <label class="cpe-f">จำนวน AW<input type="number" min="1" data-cpef="aw" value="${Number(f.aw)||1}" ${lock?'disabled':''}></label>
+      <label class="cpe-f">Target หลัก<input data-cpef="target_main" value="${escAttr(f.target_main)}"></label>
+      <label class="cpe-f">Target รอง<input data-cpef="target_sub" value="${escAttr(f.target_sub)}"></label>
+      <label class="cpe-f">วันโพสต์<input type="date" data-cpef="post" value="${escAttr(f.post)}"></label>
+      <label class="cpe-f">กำหนดส่งงาน *<input type="date" data-cpef="date" value="${escAttr(f.date)}" min="${todayISO()}" ${lock?'disabled':''}></label>
+      <div class="cpe-pri cpe-wide">${f.date ? `Priority: ${priorityBadgeSm(pri)} <span class="hint">อีก ${wd} วันทำการ · ตั้งให้อัตโนมัติตามกำหนดส่ง (≥ 3 วัน = ปกติ)</span>` : '<span class="hint">เลือกกำหนดส่ง — ระบบตั้ง Priority ให้อัตโนมัติ</span>'}
+        ${f.post && f.date && f.post < f.date ? `<div class="cpe-warn">⚠ วันโพสต์มาก่อนกำหนดส่งงาน</div>` : ''}
+        ${lock ? `<div class="hint">ดีไซเนอร์เริ่มทำแล้ว — ประเภทงาน / จำนวน AW / กำหนดส่ง แก้ที่หน้างานแทน</div>` : ''}</div>
+      <label class="cpe-f cpe-wide">Note ถึงดีไซเนอร์<textarea rows="3" data-cpef="note" placeholder="รายละเอียดเพิ่ม / ลิงก์อ้างอิง">${escAttr(f.note)}</textarea></label>
+    </div>
+    <div class="cpe-foot">
+      ${t ? `<button type="button" class="btn btn-ghost cpe-del" data-cpe="delete">${t.review_status==='new'?'🗑 ลบโพสต์':'✕ ยกเลิกโพสต์'}</button>` : '<span></span>'}
+      <span class="cpe-acts"><button type="button" class="btn btn-ghost" data-cpe="close">ยกเลิก</button><button type="button" class="btn btn-primary" data-cpe="save">${t?'บันทึก':'＋ เพิ่มโพสต์'}</button></span>
+    </div>
+  </div></div>`;
+}
+function cpReadEdit(){
+  const E = STATE.cpEdit; if(!E) return;
+  document.querySelectorAll('[data-cpef]').forEach(el=>{ const k = el.dataset.cpef; if(k==='pid') E.pid = el.value; else if(k==='person') E.person = el.value; else if(k==='newName') E.newName = el.value; else E.f[k] = el.value; });
+  if(!E.taskId) cpFixEditProject(E);
+}
+async function cpSaveEdit(){
+  const E = STATE.cpEdit; if(!E) return; cpReadEdit();
+  const f = E.f, by = STATE.auth.user?.name || STATE.auth.identity || 'system', now = nowIso();
+  const name = String(f.name||'').trim(); if(!name) return toast('กรุณาใส่ชื่องาน');
+  const det = {topic:f.topic, content_type:f.content_type, product:f.product, target_main:f.target_main, target_sub:f.target_sub, note:f.note};
+  Object.keys(det).forEach(k=>{ det[k] = String(det[k]||'').trim(); if(!det[k]) delete det[k]; });
+  if(!E.taskId){
+    if(!cpCanAddFor(E.person)) return toast('ไม่มีสิทธิ์เพิ่มโพสต์ให้ดีไซเนอร์คนนี้');
+    if(!f.date) return toast('กรุณาเลือกกำหนดส่งงาน');
+    if(f.date < todayISO()) return toast('กำหนดส่งต้องไม่ก่อนวันนี้');
+    let p, newProj = false;
+    if(E.pid==='__new'){
+      const ym = cpEditMonth(E), pname = String(E.newName||'').trim() || cpDefaultProjName(ym);
+      if(cpPersonProjects(E.person, ym).some(x=>cpNameKey(x.name)===cpNameKey(pname))) return toast(`มีโปรเจกต์ชื่อ “${pname}” ของ ${E.person} เดือนนี้อยู่แล้ว — เลือกโปรเจกต์เดิม หรือตั้งชื่อใหม่`);
+      const id = `MP-${Date.now().toString(36)}`, color = MP_COLORS[cpPersonProjects(E.person, ym).length % MP_COLORS.length];
+      const okP = await mpUpsert(id, ()=>({id, person:E.person, ym, name:pname, color, createdAt:now, createdBy:STATE.auth.identity, created_from:'content_planner',
+        cp_status:'approved', cp_approved_at:now, cp_approved_by:by, cp_auto:true, cp_return_reason:''}));
+      if(!okP) return;
+      p = (STATE.myProjects||[]).find(x=>x.id===id); newProj = true;
+      if(!p) return toast('สร้างโปรเจกต์ไม่สำเร็จ ลองใหม่อีกครั้ง');
+    } else p = (STATE.myProjects||[]).find(x=>x.id===E.pid);
+    if(!p || !cpCanManage(p)) return toast('ไม่มีสิทธิ์เพิ่มโพสต์ในโปรเจกต์นี้');
+    const d = {type:'Content||'+f.type, aw:Math.max(1, parseInt(f.aw)||1), rs:0, kv:'HAS_WORKING_FILE', custom:'', date:f.date, pri:cpAutoPriority(f.date), owner:'', state:'plan', link:'', det};
+    const t = mpBuildTask(p, p.person, d, name, mpTasks(p.id).length);
+    if(Object.keys(det).length){ t.mp_details = {...det}; const text = mpDetailsText(t); t.brief_details = {mode:'unified', header: det.topic || '', detail: text, brief: text}; }
+    if(f.post) t.content_post_date = f.post;
+    t.cp_added = {by, at:now};
+    t.review_history.push({timestamp:now, action:'CP_ADD_FROM_PLANNER', comment:`เพิ่มจาก Content Planner โดย ${by} · Priority ${d.pri}${f.post?` · โพสต์ ${fmtDate(f.post)}`:''}`, by});
+    STATE.tasks.push(t);
+    cpOnTasksAdded(p, [t]);
+    const ok = await saveTasks();
+    if(ok===false){ STATE.tasks = STATE.tasks.filter(x=>x!==t); toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'); render(); return; }
+    if(newProj) notifyUsers(leadNames(), '🆕 โปรเจกต์ใหม่จาก Content Planner', `${by} สร้าง “${p.name}” (${p.person} · ${new Date(p.ym+'-01T00:00:00').toLocaleDateString('th-TH',{month:'long',year:'numeric'})}) — ขึ้น Planner แล้ว กรุณาเข้าไปเช็ค`, t.task_id, {excludeActor:true});
+    if(p.person!==STATE.auth.identity) notifyUsers([p.person], d.pri==='STANDARD'?'มีโพสต์ใหม่ในแผนคอนเทนต์':'⚡ มีโพสต์ด่วนในแผนคอนเทนต์', `${by} เพิ่ม “${name}” ใน “${p.name}” · ส่ง ${fmtDate(f.date)} (${d.pri})${f.post?` · โพสต์ ${fmtDate(f.post)}`:''}`, t.task_id, {excludeActor:true});
+    STATE.cpEdit = null; toast(`${newProj?`สร้างโปรเจกต์ “${p.name}” + `:'+ '}เพิ่มโพสต์แล้ว — เข้าคิว ${p.person} (${d.pri})${cpProjStatus(p)!=='approved'?' · ขึ้น Planner เมื่อ Lead อนุมัติแผน':''}`); render(); return;
+  }
+  const t = STATE.tasks.find(x=>x.task_id===E.taskId); if(!t) return;
+  const p = (STATE.myProjects||[]).find(x=>x.id===t.my_project_id); if(!cpCanManage(p)) return toast('ไม่มีสิทธิ์แก้โพสต์นี้');
+  const before = JSON.parse(JSON.stringify(t)), lock = cpEditLocked(t), ch = [];
+  const fmtV = (k,v)=>!v ? '—' : (k==='post'||k==='date') ? fmtDate(v) : String(v);
+  const set = (label, k, oldV, newV, apply)=>{ if(String(oldV||'')!==String(newV||'')){ ch.push({l:label, from:fmtV(k,oldV), to:fmtV(k,newV)}); apply(); } };
+  set('ชื่องาน','name', t.task_name, name, ()=>{ t.task_name = name; });
+  if(!lock){
+    if(f.type!==t.task_type){ ch.push({l:'ประเภทงาน', from:t.task_type||'—', to:f.type}); t.task_type = f.type; t.base_points = mpPoints('Content', f.type, Math.max(1, parseInt(f.aw)||1), Number(t.resize_quantity)||0, t.kv_status_check, t.customPoints); }
+    const aw = Math.max(1, parseInt(f.aw)||1);
+    if(aw!==Number(t.deliverables)){ ch.push({l:'จำนวน AW', from:String(t.deliverables), to:String(aw)}); t.deliverables = aw; t.original_deliverables = aw;
+      t.scope = {...(t.scope||{}), brief:{artwork_count:aw, resize_count:Number(t.resize_quantity)||0}, confirmed:{artwork_count:aw, resize_count:Number(t.resize_quantity)||0, confirmedBy:by, confirmedAt:now}};
+      t.base_points = mpPoints('Content', t.task_type, aw, Number(t.resize_quantity)||0, t.kv_status_check, t.customPoints); }
+    if(f.date && f.date!==t.prefer_delivery_date){ if(f.date < todayISO()){ Object.assign(t, before); return toast('กำหนดส่งต้องไม่ก่อนวันนี้'); }
+      ch.push({l:'กำหนดส่ง', from:fmtV('date', t.prefer_delivery_date), to:fmtV('date', f.date)}); t.prefer_delivery_date = f.date; t.sla_date = f.date; t.capacity_allocation = null;
+      const np = cpAutoPriority(f.date); if(np!==t.priority){ ch.push({l:'Priority', from:t.priority, to:np}); t.priority = np; } }
+  }
+  set('วันโพสต์','post', cpPost(t), f.post, ()=>{ t.content_post_date = f.post||''; });
+  const od = t.mp_details||{}, labels = {topic:'หัวข้อโพสต์', content_type:'ประเภทคอนเทนต์', product:'สินค้า / SKU', target_main:'Target หลัก', target_sub:'Target รอง', note:'Note'};
+  const nd = {...od};
+  Object.keys(labels).forEach(k=>{ const nv = det[k]||''; if(String(od[k]||'')!==nv){ ch.push({l:labels[k], from:od[k]||'—', to:nv||'—'}); if(nv) nd[k] = nv; else delete nd[k]; } });
+  if(!ch.length){ STATE.cpEdit = null; toast('ไม่มีอะไรเปลี่ยน'); render(); return; }
+  t.mp_details = nd;
+  if(Object.keys(nd).length){ const text = mpDetailsText(t); const bd = (t.brief_details && typeof t.brief_details==='object') ? t.brief_details : {mode:'unified'}; t.brief_details = {...bd, header: nd.topic||bd.header||'', detail:text, brief:text}; }
+  t.cp_edits = (t.cp_edits||[]).concat([{at:now, by, changes:ch}]).slice(-20);
+  (t.review_history = t.review_history||[]).push({timestamp:now, action:'CP_EDIT', comment:`แก้จาก Content Planner — ${ch.map(c=>`${c.l}: ${c.from} → ${c.to}`).join(' · ')}`, by});
+  const ok = await saveTasks();
+  if(ok===false){ Object.keys(t).forEach(k=>{ if(!(k in before)) delete t[k]; }); Object.assign(t, before); toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'); render(); return; }
+  notifyUsers([t.assigned_user_name, ...leadNames()], 'โพสต์ในแผนคอนเทนต์ถูกแก้', `${by} แก้ “${taskDisplayName(t)}” — ${ch.map(c=>`${c.l}: ${c.from} → ${c.to}`).join(' · ')}`, t.task_id, {excludeActor:true});
+  STATE.cpEdit = null; toast(`บันทึกแล้ว (${ch.length} รายการ)`); render();
+}
+async function cpDeletePost(){
+  const E = STATE.cpEdit; if(!E || !E.taskId) return;
+  const t = STATE.tasks.find(x=>x.task_id===E.taskId); if(!t) return;
+  const p = (STATE.myProjects||[]).find(x=>x.id===t.my_project_id); if(!cpCanManage(p)) return toast('ไม่มีสิทธิ์ลบโพสต์นี้');
+  const by = STATE.auth.user?.name || STATE.auth.identity || 'system', now = nowIso(), nm = taskDisplayName(t);
+  if(t.review_status==='new'){
+    if(!confirm(`ลบโพสต์ “${nm}”?\n(ยังไม่เริ่มทำ — ลบออกจากแผนและจากโปรเจกต์ของ ${t.assigned_user_name})`)) return;
+    STATE.tasks = STATE.tasks.filter(x=>x.task_id!==t.task_id);
+    const ok = await saveTasks([t.task_id]);
+    if(ok===false){ STATE.tasks.push(t); toast('ลบไม่สำเร็จ ลองใหม่อีกครั้ง'); render(); return; }
+  } else {
+    const why = prompt(`ยกเลิกโพสต์ “${nm}”?\nดีไซเนอร์เริ่มทำแล้ว — งานจะถูกยกเลิก (Capacity คืน) และแจ้งดีไซเนอร์\n\nเหตุผล:`, 'ยกเลิกจาก Content Planner');
+    if(why===null) return;
+    const before = JSON.parse(JSON.stringify(t));
+    if(t.designer_active_started_at) t.designer_work_ms = (Number(t.designer_work_ms)||0) + Math.max(0, new Date(now) - new Date(t.designer_active_started_at));
+    t.designer_active_started_at = null;
+    t.cancelled = {by, role: isLead()?'lead':'owner', at:now, reason:'ยกเลิกจาก Content Planner', note:String(why||'').trim(), prev_status:t.review_status};
+    t.review_status = 'rejected'; t.review_comment = `ยกเลิกงาน — ${String(why||'').trim()}`;
+    (t.review_history = t.review_history||[]).push({timestamp:now, action:'CANCEL_TASK', comment:`ยกเลิกจาก Content Planner โดย ${by}${why?` — ${why}`:''}`, by});
+    const ok = await saveTasks();
+    if(ok===false){ Object.assign(t, before); toast('บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'); render(); return; }
+  }
+  await cpOnTaskRemoved(t, t.review_status==='rejected' ? 'ยกเลิก' : 'ลบ');
+  if(t.assigned_user_name!==STATE.auth.identity) notifyUsers([t.assigned_user_name], 'โพสต์ถูกลบจากแผนคอนเทนต์', `${by} ${t.review_status==='rejected'?'ยกเลิก':'ลบ'} “${nm}” ออกจาก “${p?p.name:''}”`, t.task_id, {excludeActor:true});
+  STATE.cpEdit = null; toast(t.review_status==='rejected' ? 'ยกเลิกโพสต์แล้ว' : 'ลบโพสต์แล้ว'); render();
+}
+function cpChangeLogHTML(t){
+  const out = [];
+  if(t.cp_added && t.cp_added.by && t.cp_added.by!==t.assigned_user_name) out.push(`<div class="cp-log cp-log-add">🆕 เพิ่มโดย <b>${escAttr(t.cp_added.by)}</b> · ${escAttr(fmtDateTime(t.cp_added.at))}</div>`);
+  const e = (t.cp_edits||[]).slice(-1)[0];
+  if(e) out.push(`<div class="cp-log" title="${escAttr((t.cp_edits||[]).map(x=>`${fmtDateTime(x.at)} ${x.by}: ${x.changes.map(c=>`${c.l} ${c.from} → ${c.to}`).join(', ')}`).join('\n'))}">✎ แก้โดย <b>${escAttr(e.by)}</b> · ${escAttr(fmtDateTime(e.at))} — ${e.changes.slice(0,3).map(c=>`${escAttr(c.l)}: ${escAttr(c.from)} → <b>${escAttr(c.to)}</b>`).join(' · ')}${e.changes.length>3?` · +${e.changes.length-3}`:''}${(t.cp_edits||[]).length>1?` <span class="cx-muted">(แก้ ${(t.cp_edits||[]).length} ครั้ง)</span>`:''}</div>`);
+  return out.join('');
+}
+(function bindCpEditOnce(){
+  if(window.__cpEditBound) return; window.__cpEditBound = true;
+  document.addEventListener('click', e=>{
+    const u = e.target.closest && e.target.closest('[data-cpusepj]');
+    if(u && STATE.cpEdit){ e.preventDefault(); cpReadEdit(); STATE.cpEdit.pid = u.dataset.cpusepj; render(); return; }
+    const a = e.target.closest && e.target.closest('[data-cpadd],[data-cpaddday],[data-cpeditpost],[data-cpe]'); if(!a) return;
+    if(a.dataset.cpe){ e.preventDefault();
+      if(a.dataset.cpe==='close'){ STATE.cpEdit = null; render(); }
+      else if(a.dataset.cpe==='save') cpSaveEdit();
+      else if(a.dataset.cpe==='delete') cpDeletePost();
+      return; }
+    e.preventDefault(); e.stopPropagation();
+    if(a.dataset.cpeditpost) return cpOpenEdit({taskId:a.dataset.cpeditpost});
+    if(a.dataset.cpaddday!==undefined) return cpOpenEdit({post:a.dataset.cpaddday});
+    cpOpenEdit({pid:a.dataset.cpadd||''});
+  }, true);
+  document.addEventListener('change', e=>{
+    const el = e.target.closest && e.target.closest('[data-cpef]'); if(!el || !STATE.cpEdit) return;
+    const k = el.dataset.cpef;
+    if(k==='person' && STATE.cpEdit){ STATE.cpEdit.pid = ''; STATE.cpEdit.newName = ''; }
+    cpReadEdit(); if(['pid','date','post','person','newName'].includes(k)) render();
+  });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && STATE.cpEdit){ STATE.cpEdit = null; render(); } });
+})();
 function bindContentPlanner(){
   // BUG FIX — the hover card lives on <body>; leaving the page while it was showing left it stuck on screen.
   const oldPop = document.getElementById('cpPop'); if(oldPop) oldPop.style.display = 'none';
