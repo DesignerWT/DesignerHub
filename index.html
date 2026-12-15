@@ -6679,7 +6679,8 @@ function awCanSetHelper(t){
   if(!STATE.auth.loggedIn || !t || isBoardTaskTerminal(t) || t.cancelled) return false;
   return isLead() || extIsBriefOwner(t) || (STATE.auth.role==='designer' && t.assigned_user_name===STATE.auth.identity);
 }
-function awCanSubmitPart(t, i){ return awCanSubmit(t) || (STATE.auth.role==='designer' && !!STATE.auth.identity && awHelperOf(t, i)===STATE.auth.identity); }
+// Lead can also paste / fix an AW link on the designer's behalf (Krissha: รีเซ็ตเพราะใส่ลิงก์ผิด แล้วหาช่องใส่ลิงก์ไม่เจอ)
+function awCanSubmitPart(t, i){ return awCanSubmit(t) || isLead() || (STATE.auth.role==='designer' && !!STATE.auth.identity && awHelperOf(t, i)===STATE.auth.identity); }
 function awHelperCellHTML(t, aw, rawIdx, i){
   const cur = awHelperOf(t, i), hrs = awPartHours(t, i), approved = awParts(t)[i]?.status==='approved';
   if(awCanSetHelper(t) && !approved){
@@ -6749,7 +6750,7 @@ function awPartChipHTML(x){
 }
 // Krissha — "โดนสั่งแก้ แล้วจะส่งงานยังไง": an AW sent back with "ขอแก้" after the whole task was handed in can be
 // re-sent on its own row (the rest of the task stays in review).
-function awRowCanSend(t, s2, i){ return (i===undefined ? awCanSubmit(t) : awCanSubmitPart(t, i)) && (['new','in_progress','revision'].includes(t.review_status) || (s2==='revision' && designerHandoff(t))); }
+function awRowCanSend(t, s2, i){ return (i===undefined ? awCanSubmit(t) : awCanSubmitPart(t, i)) && (['new','in_progress','revision'].includes(t.review_status) || ((s2==='revision' || s2==='todo') && designerHandoff(t))); }
 function awOpenLinkHTML(t, i){ const x = awParts(t)[i]||{}; return x.url ? `<a class="btn btn-sm awp-open" href="${escAttr(x.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="${escAttr(x.url)}">🔗 เปิดลิงก์ AW ↗</a>` : ''; }
 function awPartActionsHTML(t, i, noOpen){
   const x = awParts(t)[i]||{}, s2 = x.status||'todo';
@@ -6983,7 +6984,7 @@ function bindAwParts(){
       const [rid, ri] = rs.dataset.awpreset.split('|'), idx = Number(ri), t = STATE.tasks.find(x=>x.task_id===rid); if(!t) return;
       if(!(isLead() || extIsBriefOwner(t) || t.assigned_user_name===STATE.auth.identity)) return toast('รีเซ็ตได้เฉพาะ Lead, เจ้าของบรีฟ หรือ Designer ของงานนี้');
       const lbl = awPartLabel(t, idx), cur = awParts(t)[idx]; if(!cur) return;
-      if(!confirm(`รีเซ็ต ${lbl} กลับเป็น “ยังไม่ส่ง”?\nสถานะเดิม: ${cur.status==='approved'?'ผ่านแล้ว':'ส่งแล้ว'}${cur.url?`\nลิงก์เดิม: ${cur.url}`:''}`)) return;
+      if(!confirm(`รีเซ็ต ${lbl} กลับเป็น “ยังไม่ส่ง”?\n${cur.status==='submitted'?'(ถ้าแค่ใส่ลิงก์ผิด ใช้ปุ่ม “✎ แก้ไขลิงก์” แทนได้ — ไม่ต้องรีเซ็ต)\n':''}สถานะเดิม: ${cur.status==='approved'?'ผ่านแล้ว':'ส่งแล้ว'}${cur.url?`\nลิงก์เดิม: ${cur.url}`:''}`)) return;
       const by = STATE.auth.user?.name || STATE.auth.identity || 'system';
       awPartsSave(t, ()=>{ const np = Object.assign({}, awParts(t)); np[idx] = {status:'todo', reset_at:new Date().toISOString(), reset_by:by}; t.aw_parts = np;
         (t.review_history=t.review_history||[]).push({timestamp:new Date().toISOString(), action:'AW_PART_RESET', comment:`${lbl} รีเซ็ตเป็น “ยังไม่ส่ง” (เดิม: ${cur.status}${cur.url?` · ${cur.url}`:''})`, by}); }, `↺ รีเซ็ต ${lbl} แล้ว`);
@@ -6994,7 +6995,7 @@ function bindAwParts(){
     const t = STATE.tasks.find(x=>x.task_id===id); if(!t) return;
     const by = STATE.auth.user?.name || STATE.auth.identity || 'system', now = new Date().toISOString(), lbl = awPartLabel(t,i);
     if(b.dataset.awpsend){
-      if(!awCanSubmitPart(t, i)) return toast('ส่งได้เฉพาะดีไซเนอร์เจ้าของงาน หรือผู้ช่วยของ AW นี้');
+      if(!awCanSubmitPart(t, i)) return toast('ส่งได้เฉพาะดีไซเนอร์เจ้าของงาน ผู้ช่วยของ AW นี้ หรือ Lead');
       let url = String(document.getElementById(`awp_${id}_${i}`)?.value||'').trim();
       // ☑ แก้แล้ว without a new link → same link re-sent (files fixed inside the same folder)
       if(!url && b.dataset.awpfixdone) url = String(awParts(t)[i]?.url||'');
@@ -7006,7 +7007,9 @@ function bindAwParts(){
       // who did it + hours (+ day), and the hours go into THAT person's My To-do (not whoever pressed the button).
       let hrs = null, logPerson = STATE.auth.identity, logDay = todayISO();
       const helper = (typeof awHelperOf==='function') ? awHelperOf(t, i) : '';
-      if(helper){
+      const onBehalf = isLead() && t.assigned_user_name!==STATE.auth.identity && helper!==STATE.auth.identity;
+      if(onBehalf){ /* Lead pasting / fixing the link for the designer — no hours logged */ }
+      else if(helper){
         const r = await awAskHoursModal({lbl, est, helper, owner:t.assigned_user_name, me:STATE.auth.identity});
         if(!r) return; // cancelled → nothing sent
         hrs = r.hrs; logPerson = r.person; logDay = r.day;
