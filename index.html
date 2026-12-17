@@ -3430,6 +3430,9 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
 .cp-proj{--pc:#94A3B8;padding:0;overflow:hidden;margin-bottom:14px}
 .cp-proj-head{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid #EEF0F3}
 .cp-addtop{margin-left:8px;white-space:nowrap}
+.mp-albumlbl{font-size:10.5px;color:#667085;font-weight:600;margin-top:2px;white-space:nowrap}
+.cp-permbtn{margin-left:4px;white-space:nowrap}
+.ss-perm.ss-flash{outline:2px solid #818CF8;outline-offset:4px;border-radius:10px;transition:outline-color 1.5s}
 .cp-editbtn{margin-left:8px;border:1px solid #D0D5DD;background:#fff;border-radius:7px;padding:1px 8px;font:inherit;font-size:11.5px;font-weight:700;color:#475467;cursor:pointer;vertical-align:1px}
 .cp-editbtn:hover{border-color:#818CF8;color:#4338CA}
 .cp-log{margin-top:4px;font-size:11.5px;color:#9A3412;background:#FFF7ED;border:1px solid #FED7AA;border-radius:7px;padding:3px 8px;display:inline-block;max-width:100%}
@@ -6029,7 +6032,7 @@ const MASTER_TABLE = {
     "อื่นๆ ระบุ":{custom:true},
   }},
   "Content": { role:"Content Designer", types:{
-    "Content Single Post":{base:3.0}, "Content Album Post":{base:1.0}, "Video Content":{base:6.0},
+    "Content Single Post":{base:3.0}, "Content Album Post":{base:3.0, album:true, perExtra:0.5}, "Video Content":{base:6.0},
     "Facebook Ads":{base:3.0}, "Cover FB":{base:3.0}, "Frame Live Motion":{base:1.0},
     "Banner Campaign Post":{base:3.0}, "Promotion Platform (Content)":{base:3.0},
     "Planner Content":{base:8.0}, "Apply Frame Automation (→ Product)":{base:1.0, reroute:"Product"},
@@ -10504,6 +10507,23 @@ function resizePoints(qty){ return Math.ceil((Number(qty)||0)/4); }
 // exactly 0.25 ชม. per piece (no rounding up). Not split per AW → the task total, rounded up as before.
 function awResizeSum(t){ return (Array.isArray(t?.artworks) ? t.artworks : []).filter(a=>a.status!=='cancelled').reduce((n,a)=>n+(Number(a.resize_count)||0),0); }
 function taskResizePoints(t){ const s = awResizeSum(t); return s>0 ? Math.round(s*0.25*100)/100 : resizePoints(t?.resize_quantity); }
+function albumImagesOf(t){ return Math.max(1, Number(t.album_images) || Number(t.deliverables) || 1); }
+function albumHours(t, def){ def = def || {base:3, perExtra:0.5}; return Math.round(((def.base||3) + (def.perExtra??0.5) * (albumImagesOf(t)-1))*100)/100; }
+function isAlbumTask(t){ return !!(t && MASTER_TABLE[t.task_category]?.types?.[t.task_type]?.album); }
+// turn "AW = จำนวนรูป" into "1 AW · album_images = n" (new tasks + this month's existing ones)
+function albumNormalize(t){
+  if(!isAlbumTask(t)) return false;
+  if(Number(t.album_images)>0 && Number(t.deliverables)===1) return false;
+  const n = Number(t.album_images)>0 ? Number(t.album_images) : Math.max(1, Number(t.deliverables)||1);
+  t.album_images = n; t.deliverables = 1; t.original_deliverables = 1;
+  if(t.scope){ ['brief','confirmed'].forEach(k=>{ if(t.scope[k]) t.scope[k] = {...t.scope[k], artwork_count:1}; }); }
+  if(Array.isArray(t.artworks) && t.artworks.length>1){ const a0 = {...t.artworks[0]}; a0.name = a0.name || `อัลบั้ม ${n} รูป`; t.artworks = [a0]; }
+  if(t.aw_parts && typeof t.aw_parts==='object' && Object.keys(t.aw_parts).length>1){ const ps = Object.values(t.aw_parts).filter(Boolean);
+    const all = st=>ps.length && ps.every(x=>x.status===st); const p0 = {...(t.aw_parts[0]||ps[0]||{})};
+    if(all('approved')) p0.status = 'approved'; else if(ps.some(x=>x.status==='revision')) p0.status = 'revision';
+    t.aw_parts = {0:p0}; }
+  return true;
+}
 function pointsForTask(t){
   // legacy tasks without production_type keep their old math (applyProductionRate returns as-is)
   return applyProductionRate(normalPointsForTask(t), t.production_type);
@@ -10513,6 +10533,10 @@ function normalPointsForTask(t){
   const def = cat.types[t.task_type]; if(!def) return 0;
   const deliverables = Number(t.deliverables)||1;
   if(def.custom) return Number(t.customPoints)||0; // Lead Designer sets the final total directly
+  // Krissha — Content Album Post: 1 อัลบั้ม = 1 AW (ไม่นับรูปเป็นชิ้น) · ชม. = 3 (รูปแรก) + 0.5 × รูปถัดไป
+  // (1 รูป 3 · 3 รูป 4 · 5 รูป 5 · 6 รูป 5.5). album_images = จำนวนรูป; before a task is normalised the AW/qty
+  // field carries the image count, so fall back to deliverables.
+  if(def.album) return albumHours(t, def);
   // E-Commerce + "ไม่มี KV — ต้องสร้างใหม่" only: the first deliverable is a full new-KV build (3pt),
   // every additional deliverable reuses that same new KV so it's cheaper (1pt each) — this replaces
   // the normal per-deliverable kv/noKv math for this one combination. Any other category (Content's
@@ -20098,6 +20122,7 @@ async function submitBackdatedTask(e){
     startApprovalWaitingTimer(task);
     notifyUsers([task.project_owner_email], 'งานรอพรูฟ', `${task.task_name} (${task.task_id}) — กรุณา Approve หรือ Request Revision`, task.task_id, {excludeActor:true, eventType:'AWAITING_APPROVAL'});
   }
+  albumNormalize(task); // Content Album Post → 1 AW · album_images = จำนวนรูป
   STATE.tasks.push(task);
   await saveTasks();
   toast(`📌 บันทึก Backdated Task แล้ว — ${taskDisplayName(task)}`);
@@ -27861,14 +27886,14 @@ function mpCanEditTask(t){
   return isLead() || !t.prefer_delivery_date || todayISO() < t.prefer_delivery_date;
 }
 function mpEditRowHTML(t, person){
-  const ui = STATE.myProjectUI, e = ui.editDraft?.[t.task_id] || {name: t.task_name||'', type:`${t.task_category}||${t.task_type}`, aw:Number(t.deliverables)||1, rs:Number(t.resize_quantity)||0, kv:t.kv_status_check||'HAS_WORKING_FILE', custom:t.customPoints||'', date:t.prefer_delivery_date||'', pri:t.priority||'STANDARD'};
+  const ui = STATE.myProjectUI, e = ui.editDraft?.[t.task_id] || {name: t.task_name||'', type:`${t.task_category}||${t.task_type}`, aw:isAlbumTask(t) ? albumImagesOf(t) : (Number(t.deliverables)||1), rs:Number(t.resize_quantity)||0, kv:t.kv_status_check||'HAS_WORKING_FILE', custom:t.customPoints||'', date:t.prefer_delivery_date||'', pri:t.priority||'STANDARD'};
   const [c, tp] = e.type.split('||'), def = MASTER_TABLE[c]?.types?.[tp] || {};
   return `<tr class="mp-trow mp-editrow" data-mpedit="${t.task_id}" style="--sc:#1B76FF">
     <td class="tl"><div class="mp-edit-lbl">กำลังแก้ไข</div><input data-mpe="name" value="${escAttr(e.name)}"></td>
     <td class="tl"><select data-mpe="type">${mpTypeOptions(e.type, mpDefaultCategory(person), ui.allTypes?.['e_'+t.task_id])}</select>
       ${def.kv!==undefined ? `<select data-mpe="kv" class="mp-kv"><option value="HAS_WORKING_FILE" ${e.kv==='HAS_WORKING_FILE'?'selected':''}>มีไฟล์/KV</option><option value="NEED_NEW_KV" ${e.kv==='NEED_NEW_KV'?'selected':''}>ทำ KV ใหม่</option></select>` : ''}
       ${def.custom ? `<input data-mpe="custom" type="number" min="0" step="0.5" placeholder="ชม." value="${escAttr(e.custom||'')}" class="mp-num">` : ''}</td>
-    <td><input data-mpe="aw" type="number" min="1" value="${e.aw}" class="mp-num"></td>
+    <td><input data-mpe="aw" type="number" min="1" value="${e.aw}" class="mp-num" ${def.album?'title="อัลบั้ม: ใส่จำนวนรูป — นับเป็น 1 AW"':''}>${def.album?'<div class="mp-albumlbl">จำนวนรูป</div>':''}</td>
     <td><input data-mpe="rs" type="number" min="0" value="${e.rs}" class="mp-num"></td>
     <td><b class="mp-eest">${cxFmtH(mpPoints(c, tp, e.aw, e.rs, e.kv, e.custom))}</b></td>
     <td><input data-mpe="date" type="date" value="${escAttr(e.date)}" title="${isLead()?'':'เปลี่ยนวันส่ง → ส่งคำขอให้ Lead อนุมัติ'}"></td>
@@ -27893,10 +27918,14 @@ async function mpSaveEdit(id){
   const diff = [];
   if(e.name!==t.task_name) diff.push(`ชื่อ: ${t.task_name} → ${e.name}`);
   if(cat!==t.task_category || type!==t.task_type) diff.push(`ประเภท: ${t.task_type} → ${type}`);
-  if(e.aw!==Number(t.deliverables) || e.rs!==Number(t.resize_quantity||0)) diff.push(`จำนวน: ${t.deliverables}+${t.resize_quantity||0} → ${e.aw}+${e.rs}`);
+  const albumNow = !!def.album;
+  if(albumNow){ const was = isAlbumTask(t) ? albumImagesOf(t) : Number(t.deliverables)||1; if(e.aw!==was) diff.push(`จำนวนรูปในอัลบั้ม: ${was} → ${e.aw}`); }
+  else if(e.aw!==Number(t.deliverables) || e.rs!==Number(t.resize_quantity||0)) diff.push(`จำนวน: ${t.deliverables}+${t.resize_quantity||0} → ${e.aw}+${e.rs}`);
   if(e.pri!==t.priority) diff.push(`Priority: ${t.priority} → ${e.pri}`);
   t.task_name = e.name; t.task_category = cat; t.task_type = type; t.assigned_role = MASTER_TABLE[cat]?.role || t.assigned_role;
   t.kv_status_check = def.kv!==undefined ? e.kv : null; t.customPoints = def.custom ? Number(e.custom)||0 : 0;
+  if(albumNow){ t.album_images = e.aw; t.deliverables = 1; e.aw = 1; if(t.scope){ ['brief','confirmed'].forEach(k=>{ if(t.scope[k]) t.scope[k] = {...t.scope[k], artwork_count:1}; }); } }
+  else if(isAlbumTask(before)){ delete t.album_images; }
   if(e.aw!==Number(t.deliverables) || e.rs!==Number(t.resize_quantity||0)){
     (t.quantity_change_history = t.quantity_change_history||[]).push({at:now, by, from:{aw:t.deliverables, rs:t.resize_quantity||0}, to:{aw:e.aw, rs:e.rs}, reason:'แก้ไขจาก My Project'});
     t.deliverables = e.aw; t.resize_quantity = e.rs;
@@ -27905,7 +27934,7 @@ async function mpSaveEdit(id){
       confirmed: {artwork_count:e.aw, resize_count:e.rs, confirmedBy:by, confirmedAt:now}};
   }
   t.priority = e.pri;
-  t.base_points = mpPoints(cat, type, e.aw, e.rs, t.kv_status_check, t.customPoints);
+  t.base_points = albumNow ? Math.round((albumHours(t, def) + resizePoints(e.rs))*100)/100 : mpPoints(cat, type, e.aw, e.rs, t.kv_status_check, t.customPoints);
   if(t.mp_details){ const text = mpDetailsText(t); const bd = (t.brief_details && typeof t.brief_details==='object') ? t.brief_details : {mode:'unified'}; t.brief_details = {...bd, detail:text, brief:text}; }
   let dlMsg = '';
   if(e.date && e.date!==t.prefer_delivery_date){
@@ -28087,7 +28116,7 @@ function renderMpProject(p, person, canEdit, nProjects){
         ${rows.slice(0, lim).map(t=>{ const st = mpStatus(t); if(ui.editRow===t.task_id && mpCanEditTask(t)) return `<tr class="mp-gap"><td colspan="8"></td></tr>${mpEditRowHTML(t, person)}`; return `<tr class="mp-gap"><td colspan="8"></td></tr><tr class="mp-trow" style="--sc:${mpStatusColor(t)}">
           <td class="tl"><button type="button" class="mp-dettoggle" data-mpdet="${t.task_id}" title="รายละเอียด">${ui.openDet?.[t.task_id]?'▾':'▸'}</button><span class="todo-link mp-tname" data-opentask="${t.task_id}">${escAttr(taskDisplayName(t))}</span> <span class="mp-detcount" data-mpdetcount="${t.task_id}">📝 ${mpDetailFilled(t).n}/${mpDetailFilled(t).of}</span><div class="cx-muted">ผู้ตรวจ: ${escAttr(t.mp_reviewer_default ? 'Lead Designer' : (findUserByEmail(t.project_owner_email)?.name || t.project_owner_email || '—'))}${t.record_source==='PROJECT_BACKDATED'?' · ใส่ย้อนหลัง':''}</div></td>
           <td class="tl"><span class="cx-type">${escAttr(t.task_type||'')}</span></td>
-          <td>${Number(t.deliverables)||0}</td><td>${Number(t.resize_quantity)||0}</td>
+          <td>${Number(t.deliverables)||0}${isAlbumTask(t)?`<div class="mp-albumlbl">${albumImagesOf(t)} รูป</div>`:''}</td><td>${Number(t.resize_quantity)||0}</td>
           <td><b>${cxFmtH(appliedPoints(t))}</b></td>
           <td class="nw"><span class="mp-dl">ส่งงาน ${fmtDateShort(t.prefer_delivery_date)}</span>${mpTaskOnDate(t)?`<div class="mp-ondate ${mpTaskOnDate(t)<t.prefer_delivery_date?'is-bad':''}">กำหนดส่งโปรเจกต์ ${fmtDateShort(mpTaskOnDate(t))}</div>`:(p.deadline && p.deadline<t.prefer_delivery_date && !designerHandoff(t)?`<div class="mp-ondate is-bad">หลังกำหนดส่งโปรเจกต์</div>`:'')}${t.deadline_extension_request?.status==='PENDING'?`<div class="mp-ondate pend">→ ${fmtDateShort(t.deadline_extension_request.requested_date)} รอ Lead</div>`:''}</td>
           <td><span class="cx-chip ${st.c}">${st.l}</span></td>
@@ -28103,7 +28132,7 @@ function renderMpProject(p, person, canEdit, nProjects){
           <td class="tl"><select data-mpf="type">${mpTypeOptions(d.type, mpDefaultCategory(person), ui.allTypes?.[p.id])}</select>
             ${ddef.kv!==undefined ? `<select data-mpf="kv" class="mp-kv"><option value="HAS_WORKING_FILE" ${d.kv==='HAS_WORKING_FILE'?'selected':''}>มีไฟล์/KV</option><option value="NEED_NEW_KV" ${d.kv==='NEED_NEW_KV'?'selected':''}>ทำ KV ใหม่</option></select>` : ''}
             ${ddef.custom ? `<input data-mpf="custom" type="number" min="0" step="0.5" placeholder="ชม." value="${escAttr(d.custom||'')}" class="mp-num">` : ''}</td>
-          <td><input data-mpf="aw" type="number" min="1" value="${d.aw}" class="mp-num"></td>
+          <td><input data-mpf="aw" type="number" min="1" value="${d.aw}" class="mp-num" ${ddef.album?'title="อัลบั้ม: ใส่จำนวนรูป — นับเป็น 1 AW"':''}>${ddef.album?'<div class="mp-albumlbl">จำนวนรูป</div>':''}</td>
           <td><input data-mpf="rs" type="number" min="0" value="${d.rs}" class="mp-num"></td>
           <td><b class="mp-est">${cxFmtH(est)}</b></td>
           <td><input data-mpf="date" type="date" value="${d.date||''}"></td>
@@ -28359,6 +28388,7 @@ function mpBuildTask(p, person, d, name, order){
     revise_status: 'None', aw_link: '', aw_delivery_timestamp: '',
     review_status: 'new', review_comment: '', revision_count: 0, edit_revision: 1, edit_history: [], deadline_extension_request: null,
     prioritySource: 'my_project', projectedCapacity: null, overCapacity: false,
+    ...(def.album ? {deliverables:1, original_deliverables:1, album_images:d.aw, scope:{brief:{artwork_count:1, resize_count:d.rs}, confirmed:{artwork_count:1, resize_count:d.rs, confirmedBy:person, confirmedAt:now}, changes:[]}} : {}),
     review_history: [{timestamp: now, action:'CREATE_FROM_PROJECT', comment:`เพิ่มจาก My Project “${p.name}”${d.owner?'':' · ผู้ตรวจ: Lead Designer'}`, by: STATE.auth.user?.name || STATE.auth.identity}],
   };
 }
@@ -28756,6 +28786,7 @@ function renderContentPlannerPage(){
       <button type="button" class="${ui.view==='hist'?'on':''}" data-cpview="hist">🗂 ประวัติแผน</button>
     </div>
     ${ui.view!=='hist' && cpCanAddAny() ? `<button type="button" class="btn btn-primary cp-addtop" data-cpadd="">＋ เพิ่มโพสต์</button>` : ''}
+    ${typeof canEditSysSettings==='function' && canEditSysSettings() ? `<button type="button" class="btn btn-ghost cp-permbtn" id="cpGoPerm" title="ตั้งค่าระบบ → ทีมและสิทธิ์ → แก้ Content Planner">👥 สิทธิ์แก้ Planner</button>` : ''}
     <div class="cp2-filters">
       <input id="cpSearch" class="cp2-search" placeholder="🔍 ค้นหางาน / หัวข้อ…" value="${escAttr(ui.q||'')}">
       <select id="cpPerson" class="${ui.person!=='ALL'?'set':''}"><option value="ALL">ดีไซเนอร์: ทุกคน</option>${people.map(n=>`<option value="${escAttr(n)}" ${ui.person===n?'selected':''}>${escAttr(n)}</option>`).join('')}</select>
@@ -28917,7 +28948,7 @@ function cpOpenEdit(opts){
     if(!cpCanManage(p)) return toast('ไม่มีสิทธิ์แก้โพสต์นี้ — ให้ Lead เพิ่มสิทธิ์ “แก้ Content Planner” ในตั้งค่าระบบ');
     const d = t.mp_details||{};
     STATE.cpEdit = {taskId:t.task_id, pid:p.id, f:{name:t.task_name||'', type:t.task_type||'Content Single Post', content_type:d.content_type||'', topic:d.topic||'', product:d.product||'',
-      target_main:d.target_main||'', target_sub:d.target_sub||'', note:d.note||'', post:cpPost(t), date:t.prefer_delivery_date||'', aw:Number(t.deliverables)||1}};
+      target_main:d.target_main||'', target_sub:d.target_sub||'', note:d.note||'', post:cpPost(t), date:t.prefer_delivery_date||'', aw:isAlbumTask(t) ? albumImagesOf(t) : (Number(t.deliverables)||1)}};
   } else {
     if(!cpCanAddAny()) return toast('ไม่มีสิทธิ์เพิ่มโพสต์ — ให้ Lead เพิ่มสิทธิ์ “แก้ Content Planner” ในตั้งค่าระบบ');
     const people = cpDesignerList(); if(!people.length) return toast('ยังไม่มีรายชื่อดีไซเนอร์');
@@ -28964,7 +28995,8 @@ function renderCpEditModal(){
       <label class="cpe-f">ประเภทคอนเทนต์<select data-cpef="content_type"><option value="">— ไม่ระบุ —</option>${opt(ctList, f.content_type)}${f.content_type && !ctList.includes(f.content_type)?opt([f.content_type], f.content_type):''}</select></label>
       <label class="cpe-f cpe-wide">หัวข้อโพสต์<input data-cpef="topic" value="${escAttr(f.topic)}" placeholder="เช่น ฮาโลวีนลดแรง 50%"></label>
       <label class="cpe-f">สินค้า / SKU<input data-cpef="product" value="${escAttr(f.product)}" placeholder="เช่น FZ150"></label>
-      <label class="cpe-f">จำนวน AW<input type="number" min="1" data-cpef="aw" value="${Number(f.aw)||1}" ${lock?'disabled':''}></label>
+      ${(()=>{ const alb = !!MASTER_TABLE.Content?.types?.[f.type]?.album, n = Number(f.aw)||1;
+        return `<label class="cpe-f">${alb?'จำนวนรูปในอัลบั้ม':'จำนวน AW'}<input type="number" min="1" data-cpef="aw" value="${n}" ${lock?'disabled':''}>${alb?`<span class="hint" style="font-weight:500">นับเป็น 1 AW · ${albumHours({album_images:n})} ชม. (3 + 0.5/รูปถัดไป)</span>`:''}</label>`; })()}
       <label class="cpe-f">Target หลัก<input data-cpef="target_main" value="${escAttr(f.target_main)}"></label>
       <label class="cpe-f">Target รอง<input data-cpef="target_sub" value="${escAttr(f.target_sub)}"></label>
       <label class="cpe-f">วันโพสต์<input type="date" data-cpef="post" value="${escAttr(f.post)}"></label>
@@ -29030,7 +29062,12 @@ async function cpSaveEdit(){
   if(!lock){
     if(f.type!==t.task_type){ ch.push({l:'ประเภทงาน', from:t.task_type||'—', to:f.type}); t.task_type = f.type; t.base_points = mpPoints('Content', f.type, Math.max(1, parseInt(f.aw)||1), Number(t.resize_quantity)||0, t.kv_status_check, t.customPoints); }
     const aw = Math.max(1, parseInt(f.aw)||1);
-    if(aw!==Number(t.deliverables)){ ch.push({l:'จำนวน AW', from:String(t.deliverables), to:String(aw)}); t.deliverables = aw; t.original_deliverables = aw;
+    if(MASTER_TABLE.Content?.types?.[t.task_type]?.album){
+      const was = albumImagesOf(t);
+      if(aw!==was || Number(t.deliverables)!==1){ ch.push({l:'จำนวนรูปในอัลบั้ม', from:String(was), to:String(aw)}); t.album_images = aw; t.deliverables = 1; t.original_deliverables = 1;
+        t.scope = {...(t.scope||{}), brief:{artwork_count:1, resize_count:Number(t.resize_quantity)||0}, confirmed:{artwork_count:1, resize_count:Number(t.resize_quantity)||0, confirmedBy:by, confirmedAt:now}};
+        t.base_points = Math.round((albumHours(t) + taskResizePoints(t))*100)/100; }
+    } else if(aw!==Number(t.deliverables)){ ch.push({l:'จำนวน AW', from:String(t.deliverables), to:String(aw)}); t.deliverables = aw; t.original_deliverables = aw;
       t.scope = {...(t.scope||{}), brief:{artwork_count:aw, resize_count:Number(t.resize_quantity)||0}, confirmed:{artwork_count:aw, resize_count:Number(t.resize_quantity)||0, confirmedBy:by, confirmedAt:now}};
       t.base_points = mpPoints('Content', t.task_type, aw, Number(t.resize_quantity)||0, t.kv_status_check, t.customPoints); }
     if(f.date && f.date!==t.prefer_delivery_date){ if(f.date < todayISO()){ Object.assign(t, before); return toast('กำหนดส่งต้องไม่ก่อนวันนี้'); }
@@ -29104,11 +29141,13 @@ function cpChangeLogHTML(t){
     const el = e.target.closest && e.target.closest('[data-cpef]'); if(!el || !STATE.cpEdit) return;
     const k = el.dataset.cpef;
     if(k==='person' && STATE.cpEdit){ STATE.cpEdit.pid = ''; STATE.cpEdit.newName = ''; }
-    cpReadEdit(); if(['pid','date','post','person','newName'].includes(k)) render();
+    cpReadEdit(); if(['pid','date','post','person','newName','type','aw'].includes(k)) render();
   });
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && STATE.cpEdit){ STATE.cpEdit = null; render(); } });
 })();
 function bindContentPlanner(){
+  document.getElementById('cpGoPerm')?.addEventListener('click', ()=>{ STATE.tab='workflow'; STATE.sideSection='sysSettings'; STATE.sysUI = Object.assign(STATE.sysUI||{}, {tab:'team'}); render();
+    setTimeout(()=>{ const el = document.querySelector('[data-ssperm-add="postEditors"]'); if(el){ el.closest('.ss-perm')?.scrollIntoView({block:'center'}); el.closest('.ss-perm')?.classList.add('ss-flash'); } }, 80); });
   // BUG FIX — the hover card lives on <body>; leaving the page while it was showing left it stuck on screen.
   const oldPop = document.getElementById('cpPop'); if(oldPop) oldPop.style.display = 'none';
   if(!document.querySelector('.cp-page')) return;
@@ -34537,6 +34576,7 @@ async function submitBriefInner(){
     // Draft that fails to delete after a successful Task save (see below) can be identified later by it.
     source_draft_id: submittedDraftId || null,
   };
+  albumNormalize(task); // Content Album Post → 1 AW · album_images = จำนวนรูป
   STATE.tasks.push(task);
   // BUG FIX P0 (Krissha dev-report §2/§15 — Storage Save Failure): saveTasks() now returns a real
   // success/failure boolean (see saveKey()). On a confirmed failure the just-pushed Task is popped back
@@ -41794,6 +41834,28 @@ function ftExportAllIndividually(mode){
   });
 }
 
+// Krissha — Content Album Post กติกาใหม่ (1 อัลบั้ม = 1 AW · 3 ชม. + 0.5/รูปถัดไป) "ปรับย้อนหลังเดือนนี้":
+// one-time pass over album tasks of ธ.ค. 2569 (by deadline or brief date) — not cancelled, not backdated records.
+async function migrateAlbumThisMonth(){
+  const MK = 'wt_album_rule_2026_12';
+  const mk = await window.storage.get(MK, true); if(mk) return;
+  const ym = '2026-12', at = nowIso(), changed = [];
+  (STATE.tasks||[]).forEach(t=>{
+    if(!isAlbumTask(t) || t.cancelled || t.is_backdated) return;
+    const inMonth = String(t.prefer_delivery_date||'').slice(0,7)===ym || bkkDayOf(t.brief_timestamp||'').slice(0,7)===ym;
+    if(!inMonth) return;
+    const fromAw = Number(t.deliverables)||1, fromPts = Number(t.base_points)||0;
+    albumNormalize(t);
+    const to = Math.round((albumHours(t) + taskResizePoints(t))*100)/100;
+    if(fromAw===Number(t.deliverables) && Math.abs(to-fromPts)<0.005) return;
+    t.base_points = to;
+    (t.review_history = t.review_history||[]).push({timestamp:at, action:'POINTS_RECALCULATED', comment:`กติกาอัลบั้มใหม่: ${fromAw} AW / ${fromPts} ชม. → 1 AW (${albumImagesOf(t)} รูป) / ${to} ชม.`, by:'system'});
+    changed.push(t.task_id);
+  });
+  if(changed.length){ const ok = await saveTasks(); if(ok===false) return; }
+  await saveKey(MK, true);
+  if(changed.length){ console.info('album rule applied to', changed.length, 'tasks'); render(); }
+}
 /* ============================= BOOT ============================= */
 (async function boot(){
   document.getElementById('app').innerHTML = `<div class="placeholder" style="padding-top:80px"><div class="ico">⏳</div>กำลังโหลดระบบ...</div>`;
@@ -41810,6 +41872,7 @@ function ftExportAllIndividually(mode){
   // with every browser closed; approval_due_at is the real source of truth, checked here on load/interval.
   if(processApprovalAutoCompletes()) render();
   if(processDeadlineReminders()) render();
+  try{ await migrateAlbumThisMonth(); }catch(e){ console.warn('album migration', e); }
   setInterval(()=>{
     let didChange = false;
     if(processApprovalAutoCompletes()) didChange = true;
