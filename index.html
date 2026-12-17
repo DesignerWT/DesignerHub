@@ -3430,6 +3430,7 @@ a.fwf-card:hover{border-color:#635BFF;background:#EFEDFF}
 .cp-proj{--pc:#94A3B8;padding:0;overflow:hidden;margin-bottom:14px}
 .cp-proj-head{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid #EEF0F3}
 .cp-addtop{margin-left:8px;white-space:nowrap}
+.ss-albl{display:block;font-size:10.5px;color:#667085;font-weight:700;margin-bottom:2px}
 .mp-albumlbl{font-size:10.5px;color:#667085;font-weight:600;margin-top:2px;white-space:nowrap}
 .cp-permbtn{margin-left:4px;white-space:nowrap}
 .ss-perm.ss-flash{outline:2px solid #818CF8;outline-offset:4px;border-radius:10px;transition:outline-color 1.5s}
@@ -8693,6 +8694,9 @@ function applySysRules(){
   const tbl = ss.pointTable || SYS_BASE.table;
   Object.keys(MASTER_TABLE).forEach(c=>{ const t = tbl[c] || SYS_BASE.table[c]; if(!t) return;
     const types = MASTER_TABLE[c].types; Object.keys(types).forEach(k=>delete types[k]); Object.assign(types, JSON.parse(JSON.stringify(t))); });
+  // Content Album Post: a point table saved before the album rule still says {base:1} (= 1 ชม./รูป) — upgrade it to
+  // the album rule (รูปแรก 3 + 0.5/รูปถัดไป) so an old saved table can never turn a 1-AW album into 1 ชม.
+  { const ap = MASTER_TABLE.Content?.types?.['Content Album Post']; if(ap && !ap.album && !ap.custom && ap.kv===undefined){ Object.assign(ap, {album:true, base:3, perExtra:0.5}); } }
   const put = (obj, src, base)=>{ Object.keys(obj).forEach(k=>delete obj[k]); Object.assign(obj, base, src||{}); };
   put(PRODUCTION_TYPE_RATE, (ss.rates||{}).prod, SYS_BASE.prod);
   put(KV_REVISE_HOURS, (ss.rates||{}).kvh, SYS_BASE.kvh);
@@ -8824,7 +8828,7 @@ function renderSysPoints(){
   const dirty = JSON.stringify(d) !== JSON.stringify({table: Object.fromEntries(Object.entries(MASTER_TABLE).map(([c,v])=>[c, v.types])), prod:PRODUCTION_TYPE_RATE, kvh:KV_REVISE_HOURS, kvp:KV_REVISE_PERCENT, revFlat:REVISION_FLAT_RATE});
   const cats = Object.keys(d.table).filter(c=>c!==OTHER_CATEGORY);
   const num = (path, v, step)=>`<input type="number" class="ss-num" step="${step||0.25}" min="0" data-sspt="${escAttr(path)}" value="${v==null?'':v}">`;
-  const methodOf = def => def.custom ? 'custom' : def.kv!==undefined ? 'kv' : 'base';
+  const methodOf = def => def.custom ? 'custom' : def.album ? 'album' : def.kv!==undefined ? 'kv' : 'base';
   const pc = ui.ptCat && cats.includes(ui.ptCat) ? ui.ptCat : cats[0];
   return `
   <div class="ss-note">🛈 Point ถูกบันทึกไว้กับงานตอนสร้าง Brief — แก้ตรงนี้แล้ว<b>มีผลกับ Brief ใหม่</b> (และงานที่ถูกแก้ Scope) งานเดิมยังเก็บ Point เดิม ไม่ทำให้ตัวเลขย้อนหลังเพี้ยน · 1 Point = 1 ชั่วโมง</div>
@@ -8834,9 +8838,9 @@ function renderSysPoints(){
     <table class="ss-table ss-pt"><thead><tr><th>ประเภทงาน</th><th>วิธีคิด</th><th>มี KV</th><th>ไม่มี KV / คงที่</th><th title="งานใหญ่ที่ทำหลายวัน">หลายวัน</th><th>งานที่ใช้</th><th></th></tr></thead><tbody>
       ${Object.entries(d.table[pc]).map(([tp,def])=>{ const m = methodOf(def), used = ssTaskUseCount(pc, tp), base = `${pc}|${tp}`;
         return `<tr><td><b>${escAttr(tp)}</b>${def.reroute?` <span class="cx-muted">→ ${escAttr(def.reroute)}</span>`:''}</td>
-          <td><select data-ssptm="${escAttr(base)}"><option value="kv" ${m==='kv'?'selected':''}>มี/ไม่มี KV</option><option value="base" ${m==='base'?'selected':''}>คงที่</option><option value="custom" ${m==='custom'?'selected':''}>Lead กำหนดเอง</option></select></td>
-          <td>${m==='kv' ? num(base+'|kv', def.kv) : '<span class="cx-muted">—</span>'}</td>
-          <td>${m==='kv' ? num(base+'|noKv', def.noKv) : m==='base' ? num(base+'|base', def.base) : '<span class="cx-muted">ใส่ตอนอนุมัติ</span>'}</td>
+          <td><select data-ssptm="${escAttr(base)}"><option value="kv" ${m==='kv'?'selected':''}>มี/ไม่มี KV</option><option value="base" ${m==='base'?'selected':''}>คงที่</option><option value="album" ${m==='album'?'selected':''}>อัลบั้ม (รูปแรก + รูปถัดไป)</option><option value="custom" ${m==='custom'?'selected':''}>Lead กำหนดเอง</option></select></td>
+          <td>${m==='kv' ? num(base+'|kv', def.kv) : m==='album' ? `<span class="ss-albl">รูปแรก</span>${num(base+'|base', def.base)}` : '<span class="cx-muted">—</span>'}</td>
+          <td>${m==='kv' ? num(base+'|noKv', def.noKv) : m==='album' ? `<span class="ss-albl">+ ต่อรูปถัดไป</span>${num(base+'|perExtra', def.perExtra??0.5)}<div class="cx-muted" style="font-size:11px">นับ 1 AW/อัลบั้ม · 5 รูป = ${Math.round(((def.base||0)+(def.perExtra??0.5)*4)*100)/100} ชม.</div>` : m==='base' ? num(base+'|base', def.base) : '<span class="cx-muted">ใส่ตอนอนุมัติ</span>'}</td>
           <td><input type="checkbox" data-ssptmd="${escAttr(base)}" ${def.multiDay?'checked':''} style="width:auto"></td>
           <td class="cx-muted">${used}</td>
           <td>${used ? '<span class="cx-muted" title="มีงานใช้อยู่ ลบไม่ได้">🔒</span>' : `<button type="button" class="ss-x" data-ssptdel="${escAttr(base)}" title="ลบ">✕</button>`}</td></tr>`; }).join('')}
@@ -9086,7 +9090,7 @@ function bindSysSettings(){
       const def = getDef(sel.dataset.ssptm); const keep = {multiDay:def.multiDay, reroute:def.reroute};
       const v = def.base ?? def.noKv ?? 1;
       Object.keys(def).forEach(k=>delete def[k]);
-      if(sel.value==='kv') Object.assign(def, {kv:Math.min(1,v), noKv:v}); else if(sel.value==='base') def.base = v; else def.custom = true;
+      if(sel.value==='kv') Object.assign(def, {kv:Math.min(1,v), noKv:v}); else if(sel.value==='base') def.base = v; else if(sel.value==='album') Object.assign(def, {album:true, base:3, perExtra:0.5}); else def.custom = true;
       if(keep.multiDay) def.multiDay = true; if(keep.reroute) def.reroute = keep.reroute; render();
     }));
     document.querySelectorAll('[data-ssptmd]').forEach(cb=>cb.addEventListener('change', ()=>{ const def = getDef(cb.dataset.ssptmd); if(cb.checked) def.multiDay = true; else delete def.multiDay; render(); }));
